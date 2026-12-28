@@ -247,5 +247,159 @@
   "tryAgain": "Try again.",
   "@tryAgain": {
     "description": "Next step after a failed save."
+  },
+  "phaseGetReady": "Get ready",
+  "@phaseGetReady": {
+    "description": "Session label during the 3 s lead-in before the first breath."
+  },
+  "phaseIn": "Breathe in",
+  "@phaseIn": {
+    "description": "Session label while breathing in."
+  },
+  "phaseTopUp": "A little more",
+  "@phaseTopUp": {
+    "description": "Session label for the sigh's second, short breath in on top of a full one."
+  },
+  "phaseHold": "Hold",
+  "@phaseHold": {
+    "description": "Session label while holding (full or empty)."
+  },
+  "phaseOut": "Breathe out",
+  "@phaseOut": {
+    "description": "Session label while breathing out."
+  },
+  "phaseAnnouncement": "{phase}, {duration}",
+  "@phaseAnnouncement": {
+    "description": "What a screen reader says once when a phase starts (\"Breathe in, 4 seconds\").",
+    "placeholders": {
+      "phase": {
+        "type": "String",
+        "example": "Breathe in"
+      },
+      "duration": {
+        "type": "String",
+        "example": "4 seconds"
+      }
+    }
+  },
+  "countdownSpoken": "{time} left in {phase}, cycle {cycle} of {cycles}",
+  "@countdownSpoken": {
+    "description": "The countdown as a screen reader reads it on focus (\"3 seconds left in Breathe in, cycle 2 of 15\").",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "3 seconds"
+      },
+      "phase": {
+        "type": "String",
+        "example": "Breathe in"
+      },
+      "cycle": {
+        "type": "int",
+        "example": "2"
+      },
+      "cycles": {
+        "type": "int",
+        "example": "15"
+      }
+    }
+  },
+  "countdownSpokenLeadIn": "{time} left in {phase}",
+  "@countdownSpokenLeadIn": {
+    "description": "The countdown during the lead-in (\"2 seconds left in Get ready\").",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "2 seconds"
+      },
+      "phase": {
+        "type": "String",
+        "example": "Get ready"
+      }
+    }
+  },
+  "cycleOf": "Cycle {cycle} of {cycles}",
+  "@cycleOf": {
+    "description": "Which cycle is running (\"Cycle 2 of 15\").",
+    "placeholders": {
+      "cycle": {
+        "type": "int",
+        "example": "2"
+      },
+      "cycles": {
+        "type": "int",
+        "example": "15"
+      }
+    }
+  },
+  "timeLeftShort": "{time} left",
+  "@timeLeftShort": {
+    "description": "Time left in the whole session, as m:ss (\"3:12 left\").",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "3:12"
+      }
+    }
+  },
+  "pausedLabel": "Paused",
+  "@pausedLabel": {
+    "description": "Shown while the session is paused by the user."
+  },
+  "pausedRestored": "Picked up where you left off",
+  "@pausedRestored": {
+    "description": "Shown, paused, when a session comes back after the phone closed the app."
+  },
+  "pausedInterrupted": "Paused: call",
+  "@pausedInterrupted": {
+    "description": "Paused because a call or another app took the sound."
+  },
+  "pausedNoisy": "Paused: headphones unplugged",
+  "@pausedNoisy": {
+    "description": "Paused because headphones were unplugged."
+  },
+  "soundsOffNotice": "Sounds are off, so the screen stays on",
+  "@soundsOffNotice": {
+    "description": "Session note when the cue volume is 0."
+  },
+  "doneSummary": "Done · {time} · {cycles}",
+  "@doneSummary": {
+    "description": "The end state: breathing time and cycles (\"Done · 3:56 · 15 cycles\"). No score.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "3:56"
+      },
+      "cycles": {
+        "type": "String",
+        "example": "15 cycles"
+      }
+    }
+  },
+  "stoppedSummary": "Stopped · {time}",
+  "@stoppedSummary": {
+    "description": "Shown after Stop: the breathing time so far (\"Stopped · 1:10\"). Nothing else.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "1:10"
+      }
+    }
+  },
+  "againButton": "Again",
+  "@againButton": {
+    "description": "Starts the same pattern and length again from the end state."
+  },
+  "stoppedToast": "Stopped",
+  "@stoppedToast": {
+    "description": "Toast after Stop."
+  },
+  "stoppedToastAnnouncement": "Stopped. Undo available",
+  "@stoppedToastAnnouncement": {
+    "description": "What a screen reader says for the Stop toast."
+  },
+  "undoButton": "Undo",
+  "@undoButton": {
+    "description": "Toast action that undoes Stop."
   }
 }

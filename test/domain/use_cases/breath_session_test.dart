@@ -203,6 +203,19 @@ void main() {
     expect(rig.snapshots.read(), isNull);
   });
 
+  test('Again after a stop starts over', () async {
+    final rig = _Rig();
+    final session = rig.start(Presets.box, const SessionLength.cycles(2));
+    await rig.elapse(const Duration(seconds: 9));
+    session
+      ..stop()
+      ..again();
+    await _flush();
+    expect(session.status.value, const SessionRunning());
+    expect(session.position.elapsedTotal, Duration.zero);
+    expect(rig.screen.isOn, isTrue);
+  });
+
   test('Again restarts the same plan; Close after the end state', () async {
     final rig = _Rig();
     final session = rig.start(Presets.resonant, const SessionLength.cycles(1));

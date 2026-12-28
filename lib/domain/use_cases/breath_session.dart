@@ -301,10 +301,14 @@ class BreathSession {
     unawaited(_services.snapshots.clear());
   }
 
-  /// Again on the end state: the same plan from the start (F12).
+  /// Again on the end state, or after a stop: the same plan from the start
+  /// (F12).
   void again() {
-    if (_status.value is! SessionFinished) return;
-    _clock.start();
+    final s = _status.value;
+    if (s is! SessionFinished && s is! SessionStopped) return;
+    _clock
+      ..stop()
+      ..start();
     _segment.value = _clock.position.index;
     _setStatus(const SessionRunning());
     _afterRun();

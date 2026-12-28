@@ -49,6 +49,19 @@ exist yet; this code was built in a local repo and is pushed when the maintainer
   Home. The session route is a first cut (pattern name and transport) until BRE-6. Strings in en/pt/es with
   `test/l10n/arb_files_test.dart` and locale smoke tests; goldens of Home (×4 + tablet), the editor (×4) and the
   list (light, dark); the integration test covers cold start → Start in one tap → cues planned.
+- BRE-6 Session screen (F4–F6, F10, F12, F16, F17): `BreathGuide` (`lib/ui/core/`, one `CustomPainter` in a
+  `RepaintBoundary`) samples `SegmentClock.position` on every vsync frame through a `Ticker` while running and
+  stops it when paused; `BreathLevel` (pure) eases inhale and exhale (sine ease-in-out, the midpoint at half the
+  phase), rests on holds, grows the sigh's top-up from 80 % to 100 %, rests small in the lead-in. Reduce Motion or
+  Guide = Bar draws a static ring and a bar filling once per phase (from the start side in RTL). Phase label
+  ("Get ready", "Breathe in", "A little more", "Hold", "Breathe out") is a polite live region announced once per
+  phase ("Breathe in, 4 seconds"); the countdown is `TimerReadout` (size S, read on focus: "3 seconds left in
+  Breathe in, cycle 2 of 15", never live), with "Cycle 2 of 15" and "3:12 left". `TransportControls`
+  (pause/resume, stop); a tap on the guide pauses; Stop shows "Stopped · 1:10" with an Undo toast; the end state
+  "Done · 3:56 · 15 cycles" with Again (primary) and Close; Back ends the session and clears its snapshot.
+  Paused shows why ("Paused", "Picked up where you left off"); sounds off shows "Sounds are off, so the screen stays
+  on". `AppLifecycleListener` tells the session when the app is hidden (no haptics, a snapshot). Goldens: 2 s into
+  the inhale ×4 + tablet, 0 s and 4 s (dark), the bar guide (light, dark), paused, the end state ×4.
 
 ## Pending or blocked
 - **BRE-3 audio part:** a `CuePlayer` adapter over serenity_audio's `CueScheduler` (PLT-31a) and the tones
@@ -58,6 +71,7 @@ exist yet; this code was built in a local repo and is pushed when the maintainer
   (no media-playback service, no `AudioServiceActivity`); both change with the kit bump that brings serenity_audio.
 - **Size budget:** `size_budget_kb` is units' value (17,570) until the first CI `build-android` run measures
   breathe's own APK (no Android SDK where this was scaffolded).
+- **BRE-6 perf profile:** the scripted frame profile in `docs/perf.md` needs an emulator or device (none here).
 - **CI:** not run yet (no GitHub repo). `kit/apps.yaml` lists only units; adding `{repo: breathe, state: building}`
   is a kit PR for later.
 
@@ -66,6 +80,10 @@ exist yet; this code was built in a local repo and is pushed when the maintainer
 - The time shown before Start ("15 cycles · 3:56") is the breathing time without the lead-in.
 - Minutes → cycles rounds half up; Cycles → Minutes rounds to the nearest whole minute (1–60).
 - A stopped session (Undo window) clears its snapshot: being killed during the Undo toast doesn't bring it back.
+- Stop keeps the user on the session screen with an inline "Stopped · m:ss" (Again, Close) plus the Undo toast,
+  rather than going back to Home: serenity_ui's toast has no "timed out" callback, so the stopped session needs a
+  screen that owns it. "Again" works after Stop as well as after the end.
+- The sigh's top-up label is "A little more" (pt "Mais um pouco", es "Un poco más").
 - Restore uses the snapshot's elapsed time, not the time since (ADR 0003).
 - The editor has no name field yet: serenity_ui has no plain text field (only search and number fields), and
   ENGINEERING §11 puts a missing component in kit first. Unnamed patterns show as "My pattern" on Home and by their
@@ -75,4 +93,7 @@ exist yet; this code was built in a local repo and is pushed when the maintainer
   check for it.
 
 ## Next
-- BRE-6 Session screen.
+- BRE-8 custom patterns in full (names need a kit text field), BRE-9 Settings rows and Help, BRE-10 supporter
+  wiring checks, BRE-11 pseudo-locale/RTL goldens; BRE-3 audio and BRE-7 once serenity_audio is on kit main.
+- First CI run once the repo exists: measure the APK for `size_budget_kb`, run `integration_test` on the emulator,
+  `docs/perf.md` frame profile (BRE-6 done-when; needs a device or emulator).

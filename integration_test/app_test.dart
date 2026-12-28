@@ -50,6 +50,23 @@ void main() {
     // The lead-in is silent; the first breath in is cued 3 s after Start.
     expect(cues.schedules.first.first.sound, BreathCueSound.rise);
     expect(cues.schedules.first.first.offset, const Duration(seconds: 3));
+
+    // BRE-6: the session screen (F4, F6, F12). Real time, so only coarse
+    // checks; the exact timing is in the widget tests on a fake clock.
+    expect(find.text('Get ready'), findsOneWidget);
+    // The session runs on the real clock: wait out the 3 s lead-in.
+    await Future<void>.delayed(const Duration(seconds: 4));
+    await tester.pump();
+    expect(find.text('Breathe in'), findsOneWidget);
+    await tester.tap(find.bySemanticsLabel('Pause').last);
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text('Paused'), findsOneWidget);
+    await tester.tap(find.bySemanticsLabel('Stop'));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.textContaining('Stopped ·'), findsOneWidget);
+    await tester.tap(find.text('Close'));
+    await tester.pumpAndSettle();
+    expect(find.text('Start'), findsOneWidget);
   });
 
   testWidgets('the gear opens core Settings; Back returns', (tester) async {

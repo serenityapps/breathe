@@ -3,6 +3,7 @@ import 'package:breathe/domain/use_cases/breath_session.dart';
 import 'package:breathe/l10n/app_localizations.dart';
 import 'package:breathe/ui/home/view_models/home_view_model.dart';
 import 'package:breathe/ui/home/widgets/home_screen.dart';
+import 'package:breathe/ui/session/view_models/session_view_model.dart';
 import 'package:breathe/ui/session/widgets/session_screen.dart';
 import 'package:flutter/widgets.dart';
 import 'package:serenity_core/serenity_core.dart';
@@ -43,11 +44,17 @@ abstract final class Routes {
     },
   );
 
-  /// The running [s]; disposed when its route goes.
+  /// The session screen over [s]; the session is disposed with its route.
   static Route<void> session(BreathSession s) => SerenityPageRoute<void>(
     builder: (context) => _Disposing(
       session: s,
-      child: SessionScreen(session: s),
+      child: ViewModelHost<SessionViewModel>(
+        create: (_) => SessionViewModel(s),
+        builder: (context, viewModel) => SessionScreen(
+          viewModel: viewModel,
+          clock: AppScope.of<AppDependencies>(context).clock,
+        ),
+      ),
     ),
   );
 

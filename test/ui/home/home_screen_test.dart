@@ -89,11 +89,15 @@ void main() {
       dependencies: fakeDependencies(clock: clock, cues: cues),
     );
     await tester.tap(find.text('Start'));
-    await tester.pumpAndSettle();
+    // The guide animates while the session runs: pump, don't settle.
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('Start'), findsNothing);
+    expect(find.text('Get ready'), findsOneWidget);
     expect(cues.schedules.single.first.offset, const Duration(seconds: 3));
-    expect(find.bySemanticsLabel('Pause'), findsOneWidget);
     await tester.tap(find.bySemanticsLabel('Stop'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Close'));
     await tester.pumpAndSettle();
     expect(find.text('Start'), findsOneWidget);
   });
@@ -258,11 +262,14 @@ void main() {
     final d = fakeDependencies(clock: clock, prefs: await eligiblePrefs(clock));
     await _pumpApp(tester, dependencies: d);
     await tester.tap(find.text('Start'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 500));
     clock.elapse(const Duration(seconds: 10));
     await tester.pump();
     expect(d.supportPolicy.shown, isFalse);
     await tester.tap(find.bySemanticsLabel('Stop'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Close'));
     await tester.pumpAndSettle();
     clock.elapse(const Duration(seconds: 2));
     await tester.pumpAndSettle();
