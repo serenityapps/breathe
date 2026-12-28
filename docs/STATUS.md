@@ -38,6 +38,17 @@ exist yet; this code was built in a local repo and is pushed when the maintainer
   falls back alone). Tests include `relaunch()` at cycle 6, 2.5 s into the exhale (restored there), a 61-minute
   relaunch (nothing to restore) and a 20-minute FakeClock run where every cue lands on a displayed boundary within
   1 ms. ADR 0003 records the CuePlayer seam.
+- BRE-5 Home (F1, F2; D01, D02): the template's sample counter is gone. Chips Box · 4-7-8 · Resonant · Sigh ·
+  Custom in a wrapping row; the pattern card (name, phase text "In 4 · Hold 4 · Out 4 · Hold 4", breaths per minute
+  with the locale's decimal mark); Minutes · Cycles (`SegmentedControl`) and the length `Stepper` (minutes 1–60,
+  cycles 1–200 or the 2 h cap) with "15 cycles · 3:56" (spoken "15 cycles, 3 minutes 56 seconds"); Start (one tap
+  from a cold launch); the supporter slot below Start, idle only after 2 s with no tap and never while a session or
+  sheet covers Home. Custom with no pattern opens the editor sheet (In, Hold (full), Out, Hold (empty) as 0.5 s
+  `Stepper`s, In/Out ≥ 1 s, holds ≥ 0, live "Cycle 16 s · 3.75 breaths per minute", Save, Cancel); with patterns it
+  opens a list sheet (pick, New pattern, the 10-pattern limit). A session the app was killed in reopens on top of
+  Home. The session route is a first cut (pattern name and transport) until BRE-6. Strings in en/pt/es with
+  `test/l10n/arb_files_test.dart` and locale smoke tests; goldens of Home (×4 + tablet), the editor (×4) and the
+  list (light, dark); the integration test covers cold start → Start in one tap → cues planned.
 
 ## Pending or blocked
 - **BRE-3 audio part:** a `CuePlayer` adapter over serenity_audio's `CueScheduler` (PLT-31a) and the tones
@@ -56,8 +67,12 @@ exist yet; this code was built in a local repo and is pushed when the maintainer
 - Minutes → cycles rounds half up; Cycles → Minutes rounds to the nearest whole minute (1–60).
 - A stopped session (Undo window) clears its snapshot: being killed during the Undo toast doesn't bring it back.
 - Restore uses the snapshot's elapsed time, not the time since (ADR 0003).
+- The editor has no name field yet: serenity_ui has no plain text field (only search and number fields), and
+  ENGINEERING §11 puts a missing component in kit first. Unnamed patterns show as "My pattern" on Home and by their
+  phase text in the list; naming comes with BRE-8.
+- Home's RTL golden waits for the pseudo-locale goldens of BRE-11 (an app-level RTL image needs an RTL locale).
 - The spec's editor error "cycle < 2 s" can't happen on its own (In and Out are each ≥ 1 s), so there is no separate
   check for it.
 
 ## Next
-- BRE-5 Home, then BRE-6 Session screen.
+- BRE-6 Session screen.

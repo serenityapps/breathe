@@ -1,7 +1,6 @@
 import 'package:breathe/data/repositories/pattern_repository.dart';
 import 'package:breathe/data/repositories/session_snapshot_repository.dart';
 import 'package:breathe/data/repositories/settings_repository.dart';
-import 'package:breathe/data/repositories/tally_repository.dart';
 import 'package:breathe/data/services/cue_player.dart';
 import 'package:breathe/domain/use_cases/breath_session.dart';
 import 'package:breathe/domain/use_cases/session_starter.dart';
@@ -31,13 +30,13 @@ final Uri sourceUrl = Uri.parse('https://github.com/serenityapps/breathe');
 @immutable
 final class AppDependencies {
   const AppDependencies({
-    required this.tally,
     required this.patterns,
     required this.settings,
     required this.snapshots,
     required this.cues,
     required this.screenAwake,
     required this.sessions,
+    required this.ids,
     required this.clock,
     required this.appearance,
     required this.haptics,
@@ -63,6 +62,7 @@ final class AppDependencies {
     Haptics? haptics,
     ScreenAwake? screenAwake,
     CuePlayer cues = const SilentCuePlayer(),
+    IdGenerator? ids,
     bool cardEnabled = supporterCard,
   }) {
     final policy = SupportPromptPolicy(
@@ -77,7 +77,6 @@ final class AppDependencies {
         haptics ?? SystemHaptics(available: hasHaptics, prefs: prefs);
     final awake = screenAwake ?? WakelockScreenAwake();
     return AppDependencies(
-      tally: PrefsTallyRepository(prefs),
       patterns: patterns,
       settings: settings,
       snapshots: snapshots,
@@ -94,6 +93,7 @@ final class AppDependencies {
           snapshots: snapshots,
         ),
       ),
+      ids: ids ?? SecureIdGenerator(),
       clock: clock,
       appearance: AppearanceSettings(prefs),
       haptics: feedback,
@@ -104,8 +104,6 @@ final class AppDependencies {
       usage: UsageTracker(policy, clock: clock),
     );
   }
-
-  final TallyRepository tally;
 
   /// Presets, custom patterns, lengths per pattern and the last pattern.
   final PatternRepository patterns;
@@ -124,6 +122,9 @@ final class AppDependencies {
 
   /// Starts and restores breathing sessions.
   final SessionStarter sessions;
+
+  /// Ids of new custom patterns.
+  final IdGenerator ids;
   final Clock clock;
 
   /// Settings → Appearance; [SerenityShell] follows it.

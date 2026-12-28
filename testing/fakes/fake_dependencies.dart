@@ -1,44 +1,30 @@
 import 'package:breathe/app_dependencies.dart';
-import 'package:breathe/data/repositories/tally_repository.dart';
+import 'package:breathe/data/services/cue_player.dart';
 import 'package:serenity_core/serenity_core.dart';
 import 'package:serenity_test/serenity_test.dart';
 
 /// [AppDependencies] for tests: memory prefs, a [FakeClock], a
-/// [FakeSupporterStore] and fake link and clipboard ports; [tally] replaces
-/// the prefs-backed counter.
+/// [FakeSupporterStore], fake haptics, screen, links and clipboard, seeded
+/// ids; [cues] defaults to the silent player (pass a `FakeCuePlayer` to see
+/// the cues).
 AppDependencies fakeDependencies({
-  TallyRepository? tally,
   FakeClock? clock,
   SupporterStore? store,
   Prefs? prefs,
-}) {
-  final d = AppDependencies.create(
-    prefs: prefs ?? memoryPrefs(appKey: appKey),
-    clock: clock ?? FakeClock(),
-    store: store ?? FakeSupporterStore(),
-    launcher: SafeLauncher(port: FakeUrlLauncherPort()),
-    clipboard: FakeClipboardService(),
-    haptics: FakeHaptics(),
-    screenAwake: FakeScreenAwake(),
-  );
-  return AppDependencies(
-    tally: tally ?? d.tally,
-    patterns: d.patterns,
-    settings: d.settings,
-    snapshots: d.snapshots,
-    cues: d.cues,
-    screenAwake: d.screenAwake,
-    sessions: d.sessions,
-    clock: d.clock,
-    appearance: d.appearance,
-    haptics: d.haptics,
-    launcher: d.launcher,
-    clipboard: d.clipboard,
-    supporter: d.supporter,
-    supportPolicy: d.supportPolicy,
-    usage: d.usage,
-  );
-}
+  CuePlayer cues = const SilentCuePlayer(),
+  Haptics? haptics,
+  ScreenAwake? screenAwake,
+}) => AppDependencies.create(
+  prefs: prefs ?? memoryPrefs(appKey: appKey),
+  clock: clock ?? FakeClock(),
+  store: store ?? FakeSupporterStore(),
+  launcher: SafeLauncher(port: FakeUrlLauncherPort()),
+  clipboard: FakeClipboardService(),
+  haptics: haptics ?? FakeHaptics(),
+  screenAwake: screenAwake ?? FakeScreenAwake(),
+  cues: cues,
+  ids: SeededIdGenerator(),
+);
 
 /// Prefs on which [SupportPromptPolicy] is eligible today ([clock]'s day):
 /// 10 minutes of use, three sessions on two days, installed yesterday.

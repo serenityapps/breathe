@@ -1,5 +1,8 @@
 import 'package:breathe/app_dependencies.dart';
-import 'package:breathe/data/repositories/tally_repository.dart';
+import 'package:breathe/data/repositories/pattern_repository.dart';
+import 'package:breathe/data/repositories/session_snapshot_repository.dart';
+import 'package:breathe/data/repositories/settings_repository.dart';
+import 'package:breathe/data/services/cue_player.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:serenity_core/serenity_core.dart';
 import 'package:serenity_test/serenity_test.dart';
@@ -15,7 +18,13 @@ void main() {
       clock: clock,
       store: FakeSupporterStore(),
     );
-    expect(dependencies.tally, isA<PrefsTallyRepository>());
+    expect(dependencies.patterns, isA<PrefsPatternRepository>());
+    expect(dependencies.settings, isA<PrefsSettingsRepository>());
+    expect(dependencies.snapshots, isA<PrefsSessionSnapshotRepository>());
+    expect(dependencies.cues, isA<SilentCuePlayer>());
+    expect(dependencies.screenAwake, isA<WakelockScreenAwake>());
+    expect(dependencies.ids, isA<SecureIdGenerator>());
+    expect(dependencies.haptics, isA<SystemHaptics>());
     expect(dependencies.clock, same(clock));
     expect(dependencies.haptics.available, hasHaptics);
     expect(dependencies.supportPolicy.cardEnabled, supporterCard);

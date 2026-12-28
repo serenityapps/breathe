@@ -2,32 +2,250 @@
   "@@locale": "en",
   "appTitle": "Breathe",
   "@appTitle": {
-    "description": "The app's name, shown as the title of the home screen. `serenity_tool new-app` replaces it."
+    "description": "The app's name, shown as the title of the home screen."
   },
-  "homeCount": "{count, plural, =0{Nothing counted yet} =1{1 tap} other{{count} taps}}",
-  "@homeCount": {
-    "description": "The sample counter on the home screen.",
+  "presetBox": "Box",
+  "@presetBox": {
+    "description": "Chip on Home for box breathing (4-4-4-4). Short."
+  },
+  "preset478": "4-7-8",
+  "@preset478": {
+    "description": "Chip on Home for the 4-7-8 pattern. Short."
+  },
+  "presetResonant": "Resonant",
+  "@presetResonant": {
+    "description": "Chip on Home for resonant breathing (5.5 in, 5.5 out). Short."
+  },
+  "presetSigh": "Sigh",
+  "@presetSigh": {
+    "description": "Chip on Home for the double-inhale sigh. Short."
+  },
+  "presetCustom": "Custom",
+  "@presetCustom": {
+    "description": "Chip on Home that opens the user's own patterns."
+  },
+  "patternBox": "Box breathing",
+  "@patternBox": {
+    "description": "Name of the box breathing pattern on its card and in the session."
+  },
+  "pattern478": "4-7-8 breathing",
+  "@pattern478": {
+    "description": "Name of the 4-7-8 pattern on its card and in the session."
+  },
+  "patternResonant": "Resonant breathing",
+  "@patternResonant": {
+    "description": "Name of the resonant pattern on its card and in the session."
+  },
+  "patternSigh": "Double-inhale sigh",
+  "@patternSigh": {
+    "description": "Name of the sigh pattern: in, a second short in, a long out. No health claims."
+  },
+  "patternCustomUnnamed": "My pattern",
+  "@patternCustomUnnamed": {
+    "description": "Name shown for a custom pattern saved without a name."
+  },
+  "phaseTextIn": "In {seconds}",
+  "@phaseTextIn": {
+    "description": "One step of a pattern's phase text, e.g. \"In 4\". seconds is already formatted for the locale (\"5.5\", \"5,5\").",
     "placeholders": {
-      "count": {
-        "type": "int",
-        "example": "3"
+      "seconds": {
+        "type": "String",
+        "example": "4"
       }
     }
   },
-  "homeAdd": "Add one",
-  "@homeAdd": {
-    "description": "Button that adds one to the sample counter."
+  "phaseTextTopUp": "In again {seconds}",
+  "@phaseTextTopUp": {
+    "description": "The sigh's second, short breath in, in the phase text.",
+    "placeholders": {
+      "seconds": {
+        "type": "String",
+        "example": "1"
+      }
+    }
   },
-  "homeReset": "Reset",
-  "@homeReset": {
-    "description": "Button that sets the sample counter back to zero."
+  "phaseTextHold": "Hold {seconds}",
+  "@phaseTextHold": {
+    "description": "A hold step in the phase text, e.g. \"Hold 4\".",
+    "placeholders": {
+      "seconds": {
+        "type": "String",
+        "example": "4"
+      }
+    }
   },
-  "homeSaveFailed": "Couldn’t save the count.",
-  "@homeSaveFailed": {
-    "description": "Cause line shown when the counter could not be saved."
+  "phaseTextOut": "Out {seconds}",
+  "@phaseTextOut": {
+    "description": "A breath-out step in the phase text, e.g. \"Out 4\".",
+    "placeholders": {
+      "seconds": {
+        "type": "String",
+        "example": "4"
+      }
+    }
   },
-  "homeTryAgain": "Try again.",
-  "@homeTryAgain": {
+  "phaseTextSeparator": " · ",
+  "@phaseTextSeparator": {
+    "description": "Goes between the steps of the phase text: \"In 4 · Hold 4 · Out 4\". Keep the spaces."
+  },
+  "breathsPerMinute": "{value} breaths per minute",
+  "@breathsPerMinute": {
+    "description": "Under the phase text: cycles per minute, already formatted (\"3.75\").",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "3.75"
+      }
+    }
+  },
+  "lengthLabel": "Length",
+  "@lengthLabel": {
+    "description": "Label of the session length control on Home."
+  },
+  "lengthModeLabel": "Length in",
+  "@lengthModeLabel": {
+    "description": "Screen-reader label of the Minutes / Cycles choice."
+  },
+  "lengthMinutes": "Minutes",
+  "@lengthMinutes": {
+    "description": "Choice: set the length in minutes."
+  },
+  "lengthCycles": "Cycles",
+  "@lengthCycles": {
+    "description": "Choice: set the length in breathing cycles."
+  },
+  "minutesValue": "{count} min",
+  "@minutesValue": {
+    "description": "The length stepper's value in minutes, short (\"4 min\").",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "cyclesValue": "{count, plural, =1{1 cycle} other{{count} cycles}}",
+  "@cyclesValue": {
+    "description": "A number of breathing cycles (\"15 cycles\").",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "15"
+      }
+    }
+  },
+  "planSummary": "{cycles} · {time}",
+  "@planSummary": {
+    "description": "What Start will run: the cycles and the breathing time (\"15 cycles · 3:56\").",
+    "placeholders": {
+      "cycles": {
+        "type": "String",
+        "example": "15 cycles"
+      },
+      "time": {
+        "type": "String",
+        "example": "3:56"
+      }
+    }
+  },
+  "planSummarySpoken": "{cycles}, {time}",
+  "@planSummarySpoken": {
+    "description": "The same for screen readers (\"15 cycles, 3 minutes 56 seconds\").",
+    "placeholders": {
+      "cycles": {
+        "type": "String",
+        "example": "15 cycles"
+      },
+      "time": {
+        "type": "String",
+        "example": "3 minutes 56 seconds"
+      }
+    }
+  },
+  "startButton": "Start",
+  "@startButton": {
+    "description": "The primary button on Home that starts the session."
+  },
+  "editorTitle": "New pattern",
+  "@editorTitle": {
+    "description": "Title of the sheet that makes a custom pattern."
+  },
+  "stepIn": "Breathe in",
+  "@stepIn": {
+    "description": "Editor row: how long to breathe in."
+  },
+  "stepHoldFull": "Hold (full)",
+  "@stepHoldFull": {
+    "description": "Editor row: how long to hold after breathing in."
+  },
+  "stepOut": "Breathe out",
+  "@stepOut": {
+    "description": "Editor row: how long to breathe out."
+  },
+  "stepHoldEmpty": "Hold (empty)",
+  "@stepHoldEmpty": {
+    "description": "Editor row: how long to hold after breathing out."
+  },
+  "secondsValue": "{seconds} s",
+  "@secondsValue": {
+    "description": "A step length in the editor, formatted for the locale (\"5.5 s\").",
+    "placeholders": {
+      "seconds": {
+        "type": "String",
+        "example": "5.5"
+      }
+    }
+  },
+  "secondsSpoken": "{seconds} seconds",
+  "@secondsSpoken": {
+    "description": "The same for screen readers (\"5.5 seconds\").",
+    "placeholders": {
+      "seconds": {
+        "type": "String",
+        "example": "5.5"
+      }
+    }
+  },
+  "editorPreview": "Cycle {seconds} s · {bpm} breaths per minute",
+  "@editorPreview": {
+    "description": "Live line under the editor rows.",
+    "placeholders": {
+      "seconds": {
+        "type": "String",
+        "example": "12"
+      },
+      "bpm": {
+        "type": "String",
+        "example": "5"
+      }
+    }
+  },
+  "editorSave": "Save",
+  "@editorSave": {
+    "description": "Saves the new pattern."
+  },
+  "editorCancel": "Cancel",
+  "@editorCancel": {
+    "description": "Closes the editor without saving."
+  },
+  "customListTitle": "Your patterns",
+  "@customListTitle": {
+    "description": "Title of the sheet with the user's own patterns."
+  },
+  "customNew": "New pattern",
+  "@customNew": {
+    "description": "Button in the list that opens the editor."
+  },
+  "customLimit": "You have 10 patterns, the most there is room for.",
+  "@customLimit": {
+    "description": "Shown instead of New pattern when 10 are saved."
+  },
+  "customSaveFailed": "Couldn’t save the pattern.",
+  "@customSaveFailed": {
+    "description": "Cause line when a custom pattern could not be saved."
+  },
+  "tryAgain": "Try again.",
+  "@tryAgain": {
     "description": "Next step after a failed save."
   }
 }

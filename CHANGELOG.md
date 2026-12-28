@@ -17,3 +17,7 @@ All notable changes to this app are recorded here, following
   at each phase change while the app is open (it follows the Haptics setting); the screen stays on while a session
   runs (setting, on by default; always when sounds are off); a session the phone closed comes back paused where it
   was, within an hour (BRE-4). Sound cues are planned but silent until the audio package lands (BRE-3).
+- Home: box breathing at 4 minutes is ready on first launch and starts in one tap; chips for the four presets and
+  your own patterns; the pattern's steps and breaths per minute; the length in minutes or cycles with what Start
+  will run ("15 cycles · 3:56"). Custom opens a simple editor (in, hold, out, hold in half seconds) or your saved
+  patterns (BRE-5).
