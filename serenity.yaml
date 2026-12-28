@@ -1,0 +1,37 @@
+# The app's contract with the platform: read by serenity_tool check, policy and sync (roadmap specs/PLATFORM.md §6).
+# breathe.md §8.4. Keys left at their defaults are listed so every switch is visible.
+kind: app
+id: org.serenityapps.breathe
+network: false
+haptics: true             # the phase-change tick follows core's Haptics row (breathe.md F8, Q1)
+locales: [en, pt, es]
+# Provisional: units' budget (15,972 KB measured with Play Billing + 10 %). breathe.md §8.4 replaces it with
+# breathe's first measured arm64-v8a release APK + 10 % at BRE-1's first CI build-android run (no Android SDK in
+# the session that scaffolded the app).
+size_budget_kb: {apk_arm64: 17570}
+permissions:              # only permissions NOT derived from other keys (§6 table)
+  android: []
+  ios: []
+# breathe.md §8.4 wants [audio, time]. serenity_audio (PLT-31a/b) is not on kit main yet, so `audio` joins with
+# BRE-3/BRE-7 at the kit SHA that ships it.
+capabilities: [time]
+android:
+  foreground_services: []
+  exact_alarm: none
+  tiles: []
+  components: []
+  remove: {permissions: [], components: []}
+ios:
+  background_modes: []
+  app_group: null
+  time_sensitive: false
+# breathe.md §8.4: background: true (FGS mediaPlayback, WAKE_LOCK, iOS audio mode, AudioServiceActivity). It needs
+# audio_service through serenity_audio (PLT-31b), not on kit main yet: BRE-7 turns it on.
+audio: {background: false, speech: false}
+notify: {system_changes: false}
+files: {incoming: [], open_with: []}
+backup: {exclude: []}
+homewidget: {android: [], ios: []}
+tests: {runner: flutter, system_events: false, android_unit: false}
+supporter: {card: true}
+app_lock: false

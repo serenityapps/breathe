@@ -1,0 +1,11 @@
+O Respirar guia um ritmo de respiração com uma forma que cresce e diminui, sons suaves e uma vibração leve. A respiração quadrada (4 inspirando, 4 segurando, 4 expirando, 4 segurando) começa com um toque.
+
+Também 4-7-8, respiração ressonante (5,5 inspirando, 5,5 expirando), o suspiro com inspiração dupla e ritmos criados por você. Escolha a duração em minutos ou respirações. Bloqueie o celular e continue respirando com os sons, por cima da sua música se quiser.
+
+Funciona com leitores de tela, texto grande e Reduzir movimento. Sem sequências, sem lembretes, sem cadastro.
+
+Parte do serenityapps:
+• Código aberto: o código é público em https://github.com/serenityapps/breathe
+• Não coletamos dados: sem análises, sem conta, funciona offline. A compra opcional passa pelo Google Play, cuja biblioteca de faturamento envia diagnósticos ao Google.
+• Sem anúncios
+• Compras opcionais: uma contribuição única de apoio que não desbloqueia nada
