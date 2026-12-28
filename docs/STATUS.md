@@ -26,6 +26,18 @@ exist yet; this code was built in a local repo and is pushed when the maintainer
   exhale, a tick at each hold and a chime at the end, from `SegmentClock.boundariesFrom` (offsets from the position,
   never summed); the lead-in is silent; volume 0 plans nothing. `CuePlayer` is the seam for serenity_audio, with
   `SilentCuePlayer` in the app today and `FakeCuePlayer` (records at fake engine time) in tests.
+- BRE-4 session engine (F6, F8, F10, F11, F12, F14): `BreathSession` on `SegmentClock` — statuses running,
+  paused (user, restored, interrupted, noisy), stopped (Undo keeps the place), finished (end state, Again, Close),
+  closed; cues planned on Start/Resume/Undo/Again and cancelled on pause/stop; `Haptics.tick()` at every phase
+  change and `success()` at the end, only while visible (core's switch applies); `ScreenAwake` held while running or
+  paused when Keep screen on is set or sounds are off; snapshot (`breathe.v1.snapshot`, session store, JSON v1 with
+  a frozen fixture) at every state and phase change, every 10 s and when the app goes to the background; restore
+  within 1 h puts the session back paused where the snapshot was written. `SessionStarter` plans (Home's total),
+  starts (remembers the last pattern) and restores (drops snapshots whose pattern changed or is gone).
+  `SettingsRepository` on `breathe.v1.settings` (volume 0.6, lead-in on, keep screen on, guide shape; a bad field
+  falls back alone). Tests include `relaunch()` at cycle 6, 2.5 s into the exhale (restored there), a 61-minute
+  relaunch (nothing to restore) and a 20-minute FakeClock run where every cue lands on a displayed boundary within
+  1 ms. ADR 0003 records the CuePlayer seam.
 
 ## Pending or blocked
 - **BRE-3 audio part:** a `CuePlayer` adapter over serenity_audio's `CueScheduler` (PLT-31a) and the tones
@@ -42,8 +54,10 @@ exist yet; this code was built in a local repo and is pushed when the maintainer
 - A custom pattern's default length is 4 minutes, like Box.
 - The time shown before Start ("15 cycles · 3:56") is the breathing time without the lead-in.
 - Minutes → cycles rounds half up; Cycles → Minutes rounds to the nearest whole minute (1–60).
+- A stopped session (Undo window) clears its snapshot: being killed during the Undo toast doesn't bring it back.
+- Restore uses the snapshot's elapsed time, not the time since (ADR 0003).
 - The spec's editor error "cycle < 2 s" can't happen on its own (In and Out are each ≥ 1 s), so there is no separate
   check for it.
 
 ## Next
-- BRE-4 `BreathSession` on `SegmentClock` (BRE-3's cue planner can come with or after it; its audio part waits).
+- BRE-5 Home, then BRE-6 Session screen.

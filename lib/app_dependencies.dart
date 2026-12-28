@@ -1,5 +1,10 @@
 import 'package:breathe/data/repositories/pattern_repository.dart';
+import 'package:breathe/data/repositories/session_snapshot_repository.dart';
+import 'package:breathe/data/repositories/settings_repository.dart';
 import 'package:breathe/data/repositories/tally_repository.dart';
+import 'package:breathe/data/services/cue_player.dart';
+import 'package:breathe/domain/use_cases/breath_session.dart';
+import 'package:breathe/domain/use_cases/session_starter.dart';
 import 'package:flutter/foundation.dart';
 import 'package:serenity_core/serenity_core.dart';
 
@@ -28,6 +33,11 @@ final class AppDependencies {
   const AppDependencies({
     required this.tally,
     required this.patterns,
+    required this.settings,
+    required this.snapshots,
+    required this.cues,
+    required this.screenAwake,
+    required this.sessions,
     required this.clock,
     required this.appearance,
     required this.haptics,
@@ -50,6 +60,9 @@ final class AppDependencies {
     SupporterStore store = const NoStoreSupporterStore(),
     SafeLauncher? launcher,
     ClipboardService? clipboard,
+    Haptics? haptics,
+    ScreenAwake? screenAwake,
+    CuePlayer cues = const SilentCuePlayer(),
     bool cardEnabled = supporterCard,
   }) {
     final policy = SupportPromptPolicy(
@@ -57,12 +70,33 @@ final class AppDependencies {
       clock: clock,
       cardEnabled: cardEnabled,
     );
+    final patterns = PrefsPatternRepository(prefs);
+    final settings = PrefsSettingsRepository(prefs);
+    final snapshots = PrefsSessionSnapshotRepository(prefs);
+    final feedback =
+        haptics ?? SystemHaptics(available: hasHaptics, prefs: prefs);
+    final awake = screenAwake ?? WakelockScreenAwake();
     return AppDependencies(
       tally: PrefsTallyRepository(prefs),
-      patterns: PrefsPatternRepository(prefs),
+      patterns: patterns,
+      settings: settings,
+      snapshots: snapshots,
+      cues: cues,
+      screenAwake: awake,
+      sessions: SessionStarter(
+        patterns: patterns,
+        settings: settings,
+        services: BreathSessionServices(
+          clock: clock,
+          cues: cues,
+          haptics: feedback,
+          screenAwake: awake,
+          snapshots: snapshots,
+        ),
+      ),
       clock: clock,
       appearance: AppearanceSettings(prefs),
-      haptics: SystemHaptics(available: hasHaptics, prefs: prefs),
+      haptics: feedback,
       launcher: launcher ?? SafeLauncher(),
       clipboard: clipboard ?? SystemClipboardService(),
       supporter: SupporterController(store: store, prefs: prefs, clock: clock),
@@ -75,6 +109,21 @@ final class AppDependencies {
 
   /// Presets, custom patterns, lengths per pattern and the last pattern.
   final PatternRepository patterns;
+
+  /// Sound cues, Guide, Lead-in, Keep screen on.
+  final SettingsRepository settings;
+
+  /// The running session's snapshot (F14).
+  final SessionSnapshotRepository snapshots;
+
+  /// Plays the sound cues: [SilentCuePlayer] until serenity_audio lands.
+  final CuePlayer cues;
+
+  /// Keeps the screen on during a session (F10, F11).
+  final ScreenAwake screenAwake;
+
+  /// Starts and restores breathing sessions.
+  final SessionStarter sessions;
   final Clock clock;
 
   /// Settings → Appearance; [SerenityShell] follows it.

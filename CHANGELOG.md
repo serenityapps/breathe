@@ -13,3 +13,7 @@ All notable changes to this app are recorded here, following
   (2 in, 1 more in, 6 out; 5 minutes). Lengths in minutes or cycles, kept per pattern; the last cycle ends after its
   breath out; an optional 3-second "Get ready". Custom patterns (up to 10) are stored on the phone and in its
   backup (BRE-2).
+- The breathing session engine: start, pause, resume, stop with Undo, the end state with Again; a light vibration
+  at each phase change while the app is open (it follows the Haptics setting); the screen stays on while a session
+  runs (setting, on by default; always when sounds are off); a session the phone closed comes back paused where it
+  was, within an hour (BRE-4). Sound cues are planned but silent until the audio package lands (BRE-3).

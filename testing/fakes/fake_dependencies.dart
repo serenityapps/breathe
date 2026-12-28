@@ -18,10 +18,17 @@ AppDependencies fakeDependencies({
     store: store ?? FakeSupporterStore(),
     launcher: SafeLauncher(port: FakeUrlLauncherPort()),
     clipboard: FakeClipboardService(),
+    haptics: FakeHaptics(),
+    screenAwake: FakeScreenAwake(),
   );
   return AppDependencies(
     tally: tally ?? d.tally,
     patterns: d.patterns,
+    settings: d.settings,
+    snapshots: d.snapshots,
+    cues: d.cues,
+    screenAwake: d.screenAwake,
+    sessions: d.sessions,
     clock: d.clock,
     appearance: d.appearance,
     haptics: d.haptics,
