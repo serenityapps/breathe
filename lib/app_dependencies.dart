@@ -1,3 +1,4 @@
+import 'package:breathe/data/repositories/pattern_repository.dart';
 import 'package:breathe/data/repositories/tally_repository.dart';
 import 'package:flutter/foundation.dart';
 import 'package:serenity_core/serenity_core.dart';
@@ -26,6 +27,7 @@ final Uri sourceUrl = Uri.parse('https://github.com/serenityapps/breathe');
 final class AppDependencies {
   const AppDependencies({
     required this.tally,
+    required this.patterns,
     required this.clock,
     required this.appearance,
     required this.haptics,
@@ -57,6 +59,7 @@ final class AppDependencies {
     );
     return AppDependencies(
       tally: PrefsTallyRepository(prefs),
+      patterns: PrefsPatternRepository(prefs),
       clock: clock,
       appearance: AppearanceSettings(prefs),
       haptics: SystemHaptics(available: hasHaptics, prefs: prefs),
@@ -69,6 +72,9 @@ final class AppDependencies {
   }
 
   final TallyRepository tally;
+
+  /// Presets, custom patterns, lengths per pattern and the last pattern.
+  final PatternRepository patterns;
   final Clock clock;
 
   /// Settings → Appearance; [SerenityShell] follows it.

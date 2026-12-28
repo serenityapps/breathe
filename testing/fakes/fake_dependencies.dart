@@ -21,6 +21,7 @@ AppDependencies fakeDependencies({
   );
   return AppDependencies(
     tally: tally ?? d.tally,
+    patterns: d.patterns,
     clock: d.clock,
     appearance: d.appearance,
     haptics: d.haptics,

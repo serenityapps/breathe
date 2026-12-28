@@ -1,0 +1,1 @@
+[{"v":1,"id":"6f1c2a9e-0b7d-4c55-9a1e-3d2b8f6e4a10","name":"Slow 6","steps":[{"kind":"inhale","ms":6000},{"kind":"holdFull","ms":0},{"kind":"exhale","ms":6000},{"kind":"holdEmpty","ms":0}]},{"v":1,"id":"a3e5d7c9-1f2b-4d6e-8a0c-5b7d9f1e3a20","name":"","steps":[{"kind":"inhale","ms":5500},{"kind":"holdFull","ms":500},{"kind":"exhale","ms":7000},{"kind":"holdEmpty","ms":1500}]}]
