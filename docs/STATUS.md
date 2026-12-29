@@ -122,6 +122,15 @@ exist yet; this code was built in a local repo and is pushed when the maintainer
   screen off (and battery savers, R6); why there are no streaks. `test/l10n/arb_files_test.dart` now fails on
   health-claim words in any string (en/pt/es) and in the store text (`store/listing.yaml`, fastlane). Goldens:
   settings (light, dark; the new rows) and help (light, dark; new). The integration test opens Settings and Help.
+- BRE-14 icon (docs/icon.md): an original mark, three nested shapes for one breath (a small rounded square inside a
+  rounder square inside a soft circle) in white and teal on deep teal (`serenity_ui` light/dark `chartSeries3`
+  #1E7559 / #6FD1B0; units is blue). Six hand-authored SVGs in `assets/icon/` (adaptive background, foreground,
+  monochrome; iOS light, dark, tinted; in ASSETS.yaml and NOTICE) and `tool/gen_icons.py` (units' pipeline: CairoSVG
+  2.8.2 + Pillow 13.0.0, `--check`, `--preview`) make the Android adaptive icon with the Android 13 themed layer
+  (5 densities), the legacy 48 dp icons, iOS's single 1024 px default/dark/tinted set (the template's per-size PNGs
+  are gone) and `store/icon-512.png`. `test/platform/app_icon_test.dart` checks every output's place, size and alpha
+  and the launcher label (Breathe; Respirar in pt and es, Android and iOS). Not seen on a real launcher yet (no
+  device or emulator here); a preview sheet was made for review.
 
 ## Pending or blocked
 - **F13 on Android (decision for the maintainer to revisit, ADR 0004):** under the mixing `cues` profile the app
@@ -152,6 +161,8 @@ exist yet; this code was built in a local repo and is pushed when the maintainer
 - The session keeps its own `ScreenAwake` hold and also passes the same listenable to `AudibleSession` (the spec's
   `keepScreenOnWhile`); core aggregates holds, so the screen follows one rule whichever starts first.
 - Settings' app section is titled "Session" and holds all four app rows.
+- BRE-14: the icon's accent is teal from `serenity_ui`'s chart tokens; the app's own UI keeps the shared blue
+  `primary` (the kit has no per-app accent yet). The icon's teal is the store face's colour (PLATFORM §7.12 rule 4).
 - BRE-9: the safety line is the first Help tip (spec order puts it after the presets): it is the one tip a person
   should not have to scroll for. Lead-in is "Preparação" (pt) and "Preparación" (es).
 - A custom pattern's default length is 4 minutes, like Box.
@@ -179,6 +190,7 @@ exist yet; this code was built in a local repo and is pushed when the maintainer
   check for it.
 
 ## Next
-- BRE-10 supporter wiring checks, BRE-11 pseudo-locale/RTL goldens, BRE-14 icon.
+- BRE-10 supporter wiring checks, BRE-11 pseudo-locale/RTL goldens (and the Stepper label break at 2×), BRE-12/13
+  store items.
 - First CI run once the repo exists: measure the APK for `size_budget_kb`, run `integration_test` on the emulator,
   `docs/perf.md` frame profile (BRE-6 done-when; needs a device or emulator).

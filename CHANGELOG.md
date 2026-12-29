@@ -41,3 +41,5 @@ All notable changes to this app are recorded here, following
 - Settings › Session: Guide (shape or bar; the bar whenever Reduce Motion is on), Lead-in and Keep screen on.
   Help and tips: a plain safety line, how each pattern goes, using it with the screen off, and why there are no
   streaks (BRE-9).
+- The app icon: three nested shapes, one breath, in teal; Android adaptive and themed icons, iOS default, dark and
+  tinted icons, made from SVGs by `tool/gen_icons.py` (BRE-14).

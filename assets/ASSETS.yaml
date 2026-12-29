@@ -1,7 +1,57 @@
 # Files under assets/ (roadmap specs/PLATFORM.md §6, ENGINEERING §13.3). Breathe's cue tones are the project's own
 # work, synthesised by kit's serenity_audio tool/generate_sounds.dart --set breathe at kit 1b1c464 (no recorded or
 # third-party material, breathe.md §8.2); listed here because `serenity_tool assets` checks every file under assets/.
+# The icon SVGs are build sources only (tool/gen_icons.py makes the launcher, iOS and store PNGs from them, BRE-14);
+# they are not bundled in the app.
 assets:
+  - path: assets/icon/background.svg
+    title: breathe app icon, adaptive background layer
+    author: serenityapps contributors
+    licence: Apache-2.0
+    source_url: https://github.com/serenityapps/breathe/blob/main/assets/icon/background.svg
+    sha256: d39705d9270b0388efb4f0239ee31af80d91c277fa10dd0f65730f287bb98243
+    checked_on: 2026-12-29
+    processing: none; own work, hand-authored SVG (BRE-14)
+  - path: assets/icon/foreground.svg
+    title: breathe app icon, adaptive foreground layer
+    author: serenityapps contributors
+    licence: Apache-2.0
+    source_url: https://github.com/serenityapps/breathe/blob/main/assets/icon/foreground.svg
+    sha256: 8c598127d9d9699251199b18c29ba035c1da66ec763ea4867435eb1381e2d6ca
+    checked_on: 2026-12-29
+    processing: none; own work, hand-authored SVG (BRE-14)
+  - path: assets/icon/monochrome.svg
+    title: breathe app icon, Android themed (monochrome) layer
+    author: serenityapps contributors
+    licence: Apache-2.0
+    source_url: https://github.com/serenityapps/breathe/blob/main/assets/icon/monochrome.svg
+    sha256: ce3c5e00e7423eccce61310d465975b1f8637ca45467e69ac00d7a16dc3cd629
+    checked_on: 2026-12-29
+    processing: none; own work, hand-authored SVG (BRE-14)
+  - path: assets/icon/ios-light.svg
+    title: breathe app icon, iOS default appearance
+    author: serenityapps contributors
+    licence: Apache-2.0
+    source_url: https://github.com/serenityapps/breathe/blob/main/assets/icon/ios-light.svg
+    sha256: 024991f6b754a5d4e4c2fe8dd2223af77604d2a7813e94c8a581feee8ce4f614
+    checked_on: 2026-12-29
+    processing: none; own work, hand-authored SVG (BRE-14)
+  - path: assets/icon/ios-dark.svg
+    title: breathe app icon, iOS dark appearance
+    author: serenityapps contributors
+    licence: Apache-2.0
+    source_url: https://github.com/serenityapps/breathe/blob/main/assets/icon/ios-dark.svg
+    sha256: b7788eac21c155ac87f202936cfe8465e220623786c8545ad047e0e024944523
+    checked_on: 2026-12-29
+    processing: none; own work, hand-authored SVG (BRE-14)
+  - path: assets/icon/ios-tinted.svg
+    title: breathe app icon, iOS tinted appearance
+    author: serenityapps contributors
+    licence: Apache-2.0
+    source_url: https://github.com/serenityapps/breathe/blob/main/assets/icon/ios-tinted.svg
+    sha256: 8e50225a2199157a02db1d957dcd1c6f2a3625d9678a3c338b4043cfc10dd097
+    checked_on: 2026-12-29
+    processing: none; own work, hand-authored SVG (BRE-14)
   - path: assets/sounds/breathe_in.wav
     title: Breathe in tone (soft C5 bell, inhale and the sigh's top-up)
     author: serenityapps contributors

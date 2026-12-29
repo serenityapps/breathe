@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- breathe app icon: Android 13+ themed-icon layer (108 dp canvas). Only the alpha channel is used; the launcher
+     tints it, so the three shapes step from faint to solid. Same mark as foreground.svg. Own work, Apache-2.0.
+     Rebuild PNGs with tool/gen_icons.py. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <circle cx="54" cy="54" r="25.5" fill="#FFFFFF" fill-opacity="0.32"/>
+  <rect x="37" y="37" width="34" height="34" rx="13" fill="#FFFFFF" fill-opacity="0.62"/>
+  <rect x="45" y="45" width="18" height="18" rx="5" fill="#FFFFFF"/>
+</svg>
