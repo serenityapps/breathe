@@ -13,7 +13,6 @@ import 'package:serenity_test/serenity_test.dart';
 
 import '../../../testing/fakes/fake_cue_player.dart';
 import '../../../testing/fakes/fake_dependencies.dart';
-import '../../../testing/goldens.dart';
 
 /// A [CuePlayer] whose Test can't play (no audio engine).
 final class _NoSound implements CuePlayer {
@@ -123,14 +122,4 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Sound isn’t available right now'), findsOneWidget);
   });
-
-  testAppGoldens(
-    'Settings with the Sound cues row',
-    file: 'settings',
-    variants: ValueVariant({GoldenVariant.light, GoldenVariant.dark}),
-    act: (tester) async {
-      await tester.tap(find.bySemanticsLabel('Settings'));
-      await tester.pumpAndSettle();
-    },
-  );
 }

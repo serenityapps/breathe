@@ -156,7 +156,8 @@ void main() {
     await again.patterns.replaceCustom(const []);
   });
 
-  testWidgets('the gear opens core Settings; Back returns', (tester) async {
+  testWidgets('BRE-9: the gear opens Settings with the Session rows and '
+      'the safety line in Help; Back returns', (tester) async {
     await tester.pumpWidget(
       BreatheApp(
         dependencies: await open(FakeCuePlayer(const SystemClock())),
@@ -166,7 +167,31 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.bySemanticsLabel('Settings'));
     await tester.pumpAndSettle();
+    // BRE-9: the Session rows, then core's (F18 in Help and tips).
+    for (final row in ['Sound cues', 'Guide', 'Lead-in', 'Keep screen on']) {
+      expect(find.text(row), findsOneWidget);
+    }
+    await tester.scrollUntilVisible(
+      find.text('Help and about'),
+      100,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Support and rate'), findsOneWidget);
+    await tester.tap(find.text('Help and about'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Help and tips'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text(
+        'If you feel dizzy or short of breath, stop and breathe normally. '
+        'Breathe is a timer, not medical advice.',
+      ),
+      findsOneWidget,
+    );
+    await tester.tap(find.bySemanticsLabel('Back'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Back'));
+    await tester.pumpAndSettle();
     await tester.tap(find.bySemanticsLabel('Back'));
     await tester.pumpAndSettle();
     expect(find.text('Start'), findsOneWidget);

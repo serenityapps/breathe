@@ -38,3 +38,6 @@ All notable changes to this app are recorded here, following
   on the lock screen (BRE-8, part).
 - Your patterns: each has a menu to edit its steps, rename it or delete it, with Undo. "Customize" on Box, 4-7-8
   and Resonant starts a new pattern from their steps (BRE-8).
+- Settings › Session: Guide (shape or bar; the bar whenever Reduce Motion is on), Lead-in and Keep screen on.
+  Help and tips: a plain safety line, how each pattern goes, using it with the screen off, and why there are no
+  streaks (BRE-9).

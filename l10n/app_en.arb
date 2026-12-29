@@ -535,5 +535,89 @@
         "example": "Box breathing"
       }
     }
+  },
+  "settingsGuide": "Guide",
+  "@settingsGuide": {
+    "description": "Settings row: how the session shows the breath (a shape or a bar)."
+  },
+  "guideShape": "Shape",
+  "@guideShape": {
+    "description": "Guide choice: the shape that grows and shrinks."
+  },
+  "guideBar": "Bar",
+  "@guideBar": {
+    "description": "Guide choice: a progress bar per phase."
+  },
+  "guideBarForced": "Bar (Reduce Motion is on)",
+  "@guideBarForced": {
+    "description": "Guide row value when the system's reduce-motion setting forces the bar."
+  },
+  "guideForcedNote": "Reduce Motion is on in your phone’s settings, so sessions show the bar.",
+  "@guideForcedNote": {
+    "description": "Under the Guide choices when the system's reduce-motion setting forces the bar."
+  },
+  "settingsLeadIn": "Lead-in",
+  "@settingsLeadIn": {
+    "description": "Settings switch: the 3-second Get ready before the first breath."
+  },
+  "settingsLeadInSubtitle": "3 seconds to get ready before the first breath",
+  "@settingsLeadInSubtitle": {
+    "description": "Under the Lead-in switch."
+  },
+  "settingsKeepScreenOn": "Keep screen on",
+  "@settingsKeepScreenOn": {
+    "description": "Settings switch: keep the screen on during a session."
+  },
+  "settingsKeepScreenOnSubtitle": "During a session. With sound cues off, it always stays on.",
+  "@settingsKeepScreenOnSubtitle": {
+    "description": "Under the Keep screen on switch; with sounds off the screen is held anyway."
+  },
+  "helpSafetyTitle": "Safety",
+  "@helpSafetyTitle": {
+    "description": "Help tip title over the safety line."
+  },
+  "helpSafety": "If you feel dizzy or short of breath, stop and breathe normally. Breathe is a timer, not medical advice.",
+  "@helpSafety": {
+    "description": "The safety line in Help (spec F18). Keep it plain; no health claims."
+  },
+  "helpBox": "Breathe in for 4 seconds, hold for 4, breathe out for 4 and hold for 4, then again.",
+  "@helpBox": {
+    "description": "Help: how box breathing goes, in one line."
+  },
+  "help478": "Breathe in for 4 seconds, hold for 7, then breathe out for 8.",
+  "@help478": {
+    "description": "Help: how 4-7-8 breathing goes, in one line."
+  },
+  "helpResonant": "Breathe in for 5.5 seconds and out for 5.5, with no holds.",
+  "@helpResonant": {
+    "description": "Help: how resonant breathing goes, in one line (the locale's decimal mark)."
+  },
+  "helpSigh": "Breathe in for 2 seconds, then a little more for 1, then breathe out slowly for 6.",
+  "@helpSigh": {
+    "description": "Help: how the double-inhale sigh goes, in one line."
+  },
+  "helpCustomTitle": "Your own patterns",
+  "@helpCustomTitle": {
+    "description": "Help tip title about custom patterns."
+  },
+  "helpCustom": "Custom makes your own: in, hold, out and hold, in half seconds. The Customize button on Box, 4-7-8 and Resonant starts from their steps.",
+  "@helpCustom": {
+    "description": "Help: how to make a custom pattern, naming the Custom chip and the Customize button."
+  },
+  "helpScreenOffTitle": "With the screen off",
+  "@helpScreenOffTitle": {
+    "description": "Help tip title about sessions with the phone locked."
+  },
+  "helpScreenOff": "With sound cues on, you can lock the phone and keep going: the tones keep the pace, and the lock screen shows Pause and Stop. If the sounds stop, your phone may be saving battery: let Breathe run in the background in its battery settings.",
+  "@helpScreenOff": {
+    "description": "Help: sessions with the screen off, and what to do when a battery saver stops the sounds."
+  },
+  "helpNoStreaksTitle": "Why there are no streaks",
+  "@helpNoStreaksTitle": {
+    "description": "Help tip title: why the app keeps no streaks or totals."
+  },
+  "helpNoStreaks": "Breathe keeps no history, streaks or totals, and never sends reminders. Each session stands on its own, and stopping early is fine.",
+  "@helpNoStreaks": {
+    "description": "Help: no history, streaks, totals or reminders (anti-features)."
   }
 }

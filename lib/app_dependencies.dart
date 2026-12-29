@@ -188,13 +188,16 @@ final class AppDependencies {
   AboutInfo about(String appName) =>
       AboutInfo(appName: appName, appId: appId, sourceUrl: sourceUrl);
 
-  /// What core's Settings screens need.
-  ShellServices shell(String appName) => ShellServices(
-    about: about(appName),
-    appearance: appearance,
-    haptics: haptics,
-    launcher: launcher,
-    clipboard: clipboard,
-    support: supporter,
-  );
+  /// What core's Settings screens need, with the app's Help and tips
+  /// ([tips], localized by the caller).
+  ShellServices shell(String appName, {List<HelpTip> tips = const []}) =>
+      ShellServices(
+        about: about(appName),
+        tips: tips,
+        appearance: appearance,
+        haptics: haptics,
+        launcher: launcher,
+        clipboard: clipboard,
+        support: supporter,
+      );
 }

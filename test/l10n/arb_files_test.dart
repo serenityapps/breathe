@@ -53,6 +53,22 @@ void _expectPlaceholders(
   }
 }
 
+/// Words a health claim would use, in en, pt and es (breathe.md §5: no
+/// "reduces anxiety", "lowers blood pressure", "improves HRV", "sleep
+/// better"; copy describes the pattern only). The safety line's "dizzy",
+/// "short of breath" and "medical advice" are not claims. "Reduce" (en, es)
+/// and "reduzir" (pt) are left out because the system setting is "Reduce
+/// Motion" ("Reduzir movimento"); "heal" doesn't catch "health".
+final _healthClaim = RegExp(
+  r'\b(anxi\w*|stress\w*|blood pressure|hrv|heart rate|sleep\w*|insomnia|'
+  r'cur(e|es|ed)|heal(s|ed|ing)?|therap\w*|panic|depress\w*|relax\w*|lowers?|'
+  r'improves?|reduces|ansiedade|estresse|pressão|sono|insônia|cura\w*|'
+  r'terap\w*|pânico|relax\w*|melhora\w*|ansiedad|estrés|presión|'
+  r'sueño|insomnio|pánico|mejora\w*)\b',
+  caseSensitive: false,
+  unicode: true,
+);
+
 void main() {
   final template = _arb('app_en.arb');
   final templateKeys = _messageKeys(template).toSet();
@@ -109,6 +125,29 @@ void main() {
       test('keeps every placeholder', () {
         _expectPlaceholders(template, arb, 'app_$locale.arb');
       });
+
+      test('makes no health claim (breathe.md §5)', () {
+        expect([
+          for (final k in keys)
+            if (_healthClaim.hasMatch(arb[k]! as String)) '$k: ${arb[k]}',
+        ], isEmpty);
+      });
     });
   }
+
+  test('the store text makes no health claim either (breathe.md §5)', () {
+    final files = [
+      File('store/listing.yaml'),
+      ...Directory('fastlane/metadata/android')
+          .listSync(recursive: true)
+          .whereType<File>()
+          .where((f) => f.path.endsWith('.txt')),
+    ];
+    expect(files.length, greaterThan(1));
+    expect([
+      for (final f in files)
+        for (final m in _healthClaim.allMatches(f.readAsStringSync()))
+          '${f.path}: ${m[0]}',
+    ], isEmpty);
+  });
 }

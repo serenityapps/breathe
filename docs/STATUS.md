@@ -112,6 +112,16 @@ exist yet; this code was built in a local repo and is pushed when the maintainer
   path (incl. the F15 AC "6-0-6-0 → relaunch → 12 s cycles" and delete → Undo → relaunch), an integration test for
   the same AC (not run here: no emulator). Goldens: Home ×4 + tablet (Customize on the card), the custom list
   (light, dark; the menu buttons) and the new row menu (light, dark).
+- BRE-9 (F3, F5, F11, F18; F7 and F13 came with BRE-3 and BRE-7): Settings › Session has its four rows: Sound
+  cues, **Guide** (a choice row; a sheet with Shape and Bar; with the system's Reduce Motion on, the row says "Bar
+  (Reduce Motion is on)" and the sheet says why, and the pick is still kept for later), **Lead-in** (switch, "3
+  seconds to get ready before the first breath") and **Keep screen on** (switch, "During a session. With sound cues
+  off, it always stays on."). Core adds Appearance, Haptics, Support and rate, Help and about: 8 rows (D15),
+  asserted. Help and tips (core's screen, `ShellServices.tips`) lists, in en/pt/es: Safety first, with F18's line
+  word for word; one line each for Box, 4-7-8, Resonant and the sigh; your own patterns (Custom, Customize); the
+  screen off (and battery savers, R6); why there are no streaks. `test/l10n/arb_files_test.dart` now fails on
+  health-claim words in any string (en/pt/es) and in the store text (`store/listing.yaml`, fastlane). Goldens:
+  settings (light, dark; the new rows) and help (light, dark; new). The integration test opens Settings and Help.
 
 ## Pending or blocked
 - **F13 on Android (decision for the maintainer to revisit, ADR 0004):** under the mixing `cues` profile the app
@@ -141,8 +151,9 @@ exist yet; this code was built in a local repo and is pushed when the maintainer
   then and starts again on Undo, which is in the app, so Android's rule that the service starts while visible holds.
 - The session keeps its own `ScreenAwake` hold and also passes the same listenable to `AudibleSession` (the spec's
   `keepScreenOnWhile`); core aggregates holds, so the screen follows one rule whichever starts first.
-- Settings' app section is titled "Session"; it holds only Sound cues until BRE-9 adds Guide, Lead-in and Keep
-  screen on.
+- Settings' app section is titled "Session" and holds all four app rows.
+- BRE-9: the safety line is the first Help tip (spec order puts it after the presets): it is the one tip a person
+  should not have to scroll for. Lead-in is "Preparação" (pt) and "Preparación" (es).
 - A custom pattern's default length is 4 minutes, like Box.
 - BRE-8: Customize leaves the name empty (the copy shows "My pattern" until named) rather than copying the preset's
   name, so a copy is never mistaken for the preset. Customize sits beside the pattern's name on the card when both
@@ -168,6 +179,6 @@ exist yet; this code was built in a local repo and is pushed when the maintainer
   check for it.
 
 ## Next
-- BRE-9 Settings rows and Help, BRE-10 supporter wiring checks, BRE-11 pseudo-locale/RTL goldens, BRE-14 icon.
+- BRE-10 supporter wiring checks, BRE-11 pseudo-locale/RTL goldens, BRE-14 icon.
 - First CI run once the repo exists: measure the APK for `size_budget_kb`, run `integration_test` on the emulator,
   `docs/perf.md` frame profile (BRE-6 done-when; needs a device or emulator).
