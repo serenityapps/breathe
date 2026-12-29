@@ -1,9 +1,10 @@
 # Status
 
-Last update: 2026-12-28
+Last update: 2026-12-29
 
-Spec: `specs/breathe.md` (roadmap). Kit: `71d5731` (kit main on 2026-12-28: `SegmentClock`/`ClockSnapshot`, W5
-`TimerReadout`, `TransportControls`, `Stepper`, `VolumeSlider`). The GitHub repo `serenityapps/breathe` doesn't
+Spec: `specs/breathe.md` (roadmap). Kit: `1b1c464` (kit main on 2026-12-29: `serenity_audio` with `CueScheduler`,
+`AudibleSession`, `BackgroundPlayback`; `serenity_tool sync` for `audio.background`; serenity_ui `SerenityTextField`;
+before it `71d5731` with `SegmentClock` and the W5 components). The GitHub repo `serenityapps/breathe` doesn't
 exist yet; this code was built in a local repo and is pushed when the maintainer creates the repo.
 
 ## Done
