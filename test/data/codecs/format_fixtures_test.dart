@@ -18,6 +18,13 @@ void main() {
     ) as Ok<List<BreathPattern>>).value;
     expect(patterns.map((p) => p.name), ['Slow 6', '']);
     expect(patterns.map((p) => p.cycleMs), [12000, 14500]);
+    // Names (BRE-8) were part of version 1 from the start, so naming needs
+    // no version 2: what this build writes is the frozen file, byte for
+    // byte in meaning.
+    expect(
+      [for (final p in patterns) patternToJson(p)],
+      _fixture('patterns.v1.json'),
+    );
   });
 
   test('breathe.v1.lengths fixture', () {

@@ -36,9 +36,32 @@ void main() {
       expect(fresh.pattern.validate(), isNull);
       final from = EditorViewModel(id: 'c', from: Presets.fourSevenEight);
       expect(from.pattern.steps.map((s) => s.ms), [4000, 7000, 8000, 0]);
+      expect(fresh.name.text, '');
+      expect(fresh.pattern.name, '');
       fresh.dispose();
       from.dispose();
     });
+
+    test(
+      'the name: prefilled from a custom pattern, saved trimmed (BRE-8)',
+      () {
+        final saved = BreathPattern.custom(
+          id: 'c',
+          name: 'Slow 6',
+          inMs: 6000,
+          holdFullMs: 0,
+          outMs: 6000,
+          holdEmptyMs: 0,
+        );
+        final vm = EditorViewModel(id: 'c', from: saved);
+        addTearDown(vm.dispose);
+        expect(vm.name.text, 'Slow 6');
+        vm.name.text = '  Evening  ';
+        expect(vm.pattern.name, 'Evening');
+        vm.name.text = '   ';
+        expect(vm.pattern.name, '');
+      },
+    );
 
     test('keeps In and Out at 1 s or more, holds at 0 or more, all ≤ 20 s', () {
       final vm = EditorViewModel(id: 'n');
@@ -76,6 +99,29 @@ void main() {
     await tester.pump();
     expect(find.text('4.5 s'), findsWidgets);
     expect(find.text('Cycle 16.5 s · 3.64 breaths per minute'), findsOneWidget);
+    await expectAccessible(tester);
+  });
+
+  testWidgets('the name field: optional, 40 characters with a counter, a '
+      'clear button (BRE-8)', (tester) async {
+    final vm = EditorViewModel(id: 'n');
+    addTearDown(vm.dispose);
+    await _pump(tester, vm);
+    expect(find.text('Name'), findsOneWidget);
+    expect(find.text('Optional'), findsOneWidget);
+    expect(find.text('0/40'), findsOneWidget);
+    await tester.enterText(find.byType(EditableText), 'Evening wind-down');
+    await tester.pump();
+    expect(find.text('17/40'), findsOneWidget);
+    expect(vm.pattern.name, 'Evening wind-down');
+    await tester.enterText(find.byType(EditableText), 'x' * 45);
+    await tester.pump();
+    expect(vm.name.text, 'x' * 40);
+    expect(find.text('40/40'), findsOneWidget);
+    await tester.tap(find.bySemanticsLabel('Clear Name'));
+    await tester.pump();
+    expect(vm.name.text, isEmpty);
+    expect(vm.pattern.validate(), isNull);
     await expectAccessible(tester);
   });
 

@@ -73,5 +73,7 @@
   "mediaPlay": "Reanudar",
   "mediaPause": "Pausar",
   "mediaStop": "Detener",
-  "backgroundUnavailableNotice": "La pantalla se queda encendida para que los sonidos sigan"
+  "backgroundUnavailableNotice": "La pantalla se queda encendida para que los sonidos sigan",
+  "editorName": "Nombre",
+  "editorNameHelper": "Opcional"
 }

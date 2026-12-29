@@ -57,6 +57,7 @@ void main() {
         _json(''),
         {..._json('a'), 'id': 3},
         {..._json('a'), 'name': 3},
+        {..._json('a'), 'name': 'x' * 41}, // over the name field's 40
         {..._json('a'), 'steps': 'x'},
         _json('a', steps: ['x']),
         _json(

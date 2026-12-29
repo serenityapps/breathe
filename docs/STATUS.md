@@ -91,6 +91,15 @@ exist yet; this code was built in a local repo and is pushed when the maintainer
   on". `AppLifecycleListener` tells the session when the app is hidden (no haptics, a snapshot). Goldens: 2 s into
   the inhale ×4 + tablet, 0 s and 4 s (dark), the bar guide (light, dark), paused, the end state ×4.
 
+- BRE-8, names (F15 "optional name"): the editor's first row is a `SerenityTextField` "Name" (helper "Optional",
+  40 characters with the "12/40" counter, a clear button, autocorrect off); the name is saved trimmed and shown
+  wherever the pattern is named: the Home card, the custom list (name, phase text under it), the session screen
+  and the lock screen. Unnamed patterns keep "My pattern" on the card and their phase text in the list. Names
+  were in the `breathe.v1.patterns` schema from BRE-2 (`"name"`, ≤ 40), so no v2 and no migration: the frozen v1
+  fixture (with "Slow 6") now also checks that this build writes it back unchanged. The 40 is counted in
+  user-perceived characters, as the field counts (`BreathPattern.validate`, so an emoji with a skin tone is one,
+  and a name the field accepts is never dropped on reload).
+
 ## Pending or blocked
 - **F13 on Android (decision for the maintainer to revisit, ADR 0004):** under the mixing `cues` profile the app
   holds no audio focus, so Android never tells it about a call: a call doesn't pause the session there (iOS and
@@ -107,6 +116,8 @@ exist yet; this code was built in a local repo and is pushed when the maintainer
   is a kit PR for later.
 
 ## Decisions taken here (not in the spec)
+- Seen in the editor's 2× goldens, before and after BRE-8: serenity_ui's `Stepper` breaks long labels inside a word
+  ("Breath / e in") at 2× text on a phone-width screen. A kit fix (or shorter labels) for BRE-11; not changed here.
 - iOS: kit `1b1c464`'s sync needs `ios/Podfile` to write the `AUDIO_SESSION_MICROPHONE=0` switch once
   serenity_audio is in ("the SwiftPM route is not verified yet"), so breathe now has the managed Podfile
   (CocoaPods for plugins, as the kit verified). audio_session 0.2.4 also compiles the microphone out under SwiftPM
@@ -128,15 +139,13 @@ exist yet; this code was built in a local repo and is pushed when the maintainer
   screen that owns it. "Again" works after Stop as well as after the end.
 - The sigh's top-up label is "A little more" (pt "Mais um pouco", es "Un poco más").
 - Restore uses the snapshot's elapsed time, not the time since (ADR 0003).
-- The editor has no name field yet: serenity_ui has no plain text field (only search and number fields), and
-  ENGINEERING §11 puts a missing component in kit first. Unnamed patterns show as "My pattern" on Home and by their
-  phase text in the list; naming comes with BRE-8.
 - Home's RTL golden waits for the pseudo-locale goldens of BRE-11 (an app-level RTL image needs an RTL locale).
 - The spec's editor error "cycle < 2 s" can't happen on its own (In and Out are each ≥ 1 s), so there is no separate
   check for it.
 
 ## Next
-- BRE-8 custom patterns in full, BRE-9 Settings rows and Help, BRE-10 supporter wiring checks, BRE-11
+- BRE-8's rest: Edit, Rename, Delete with Undo per list row and Customize on Box, 4-7-8 and Resonant (the editor
+  already takes a pattern to start from); BRE-9 Settings rows and Help, BRE-10 supporter wiring checks, BRE-11
   pseudo-locale/RTL goldens.
 - First CI run once the repo exists: measure the APK for `size_budget_kb`, run `integration_test` on the emulator,
   `docs/perf.md` frame profile (BRE-6 done-when; needs a device or emulator).

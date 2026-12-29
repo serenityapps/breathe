@@ -1,14 +1,16 @@
 import 'package:breathe/domain/models/breath_pattern.dart';
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 
-/// The pattern editor (breathe.md §6, F15): four steps in 0.5 s steps, In and
-/// Out at least 1 s, holds may be 0. The steppers' bounds keep every value
-/// valid, so Save is never disabled. Names come with a text field in BRE-8.
+/// The pattern editor (breathe.md §6, F15): an optional name (up to
+/// [BreathPattern.maxNameLength] characters, BRE-8) and four steps in 0.5 s
+/// steps, In and Out at least 1 s, holds may be 0. The field's limit and the
+/// steppers' bounds keep every value valid, so Save is never disabled.
 class EditorViewModel extends ChangeNotifier {
   EditorViewModel({required this.id, BreathPattern? from})
     : _ms = {
         for (final kind in editable) kind: from?.msOf(kind) ?? _defaults[kind]!,
-      };
+      },
+      name = TextEditingController(text: from?.name ?? '');
 
   /// The steps the editor shows, in order.
   static const List<BreathStepKind> editable = [
@@ -28,6 +30,9 @@ class EditorViewModel extends ChangeNotifier {
 
   /// The id the saved pattern gets.
   final String id;
+
+  /// The name field's text, kept here so an edit survives a rotation.
+  final TextEditingController name;
   final Map<BreathStepKind, int> _ms;
 
   int msOf(BreathStepKind kind) => _ms[kind]!;
@@ -45,13 +50,20 @@ class EditorViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// The pattern as it stands.
+  /// The pattern as it stands; the name without leading or trailing
+  /// spaces (empty when none was typed).
   BreathPattern get pattern => BreathPattern.custom(
     id: id,
-    name: '',
+    name: name.text.trim(),
     inMs: msOf(BreathStepKind.inhale),
     holdFullMs: msOf(BreathStepKind.holdFull),
     outMs: msOf(BreathStepKind.exhale),
     holdEmptyMs: msOf(BreathStepKind.holdEmpty),
   );
+
+  @override
+  void dispose() {
+    name.dispose();
+    super.dispose();
+  }
 }

@@ -459,5 +459,13 @@
   "backgroundUnavailableNotice": "The screen stays on so the sounds keep playing",
   "@backgroundUnavailableNotice": {
     "description": "Session note when the phone wouldn't let the session play with the screen off (its media session didn't start), so the app keeps the screen on instead."
+  },
+  "editorName": "Name",
+  "@editorName": {
+    "description": "Label of the pattern editor's name field (a custom pattern's own name, shown on Home and in the list)."
+  },
+  "editorNameHelper": "Optional",
+  "@editorNameHelper": {
+    "description": "Line under the pattern editor's name field: a name isn't required."
   }
 }

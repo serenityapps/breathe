@@ -25,8 +25,8 @@ Future<BreathPattern?> showPatternEditor(
   }
 }
 
-/// The editor's rows: In, Hold, Out, Hold with 0.5 s steppers, the live
-/// cycle line, Save and Cancel.
+/// The editor's rows: the name field, In, Hold, Out, Hold with 0.5 s
+/// steppers, the live cycle line, Save and Cancel.
 class PatternEditor extends StatelessWidget {
   const PatternEditor({super.key, required this.viewModel});
 
@@ -52,6 +52,17 @@ class PatternEditor extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            Padding(
+              padding: const EdgeInsets.only(bottom: SerenitySpacing.m),
+              child: SerenityTextField(
+                label: l.editorName,
+                controller: viewModel.name,
+                helperText: l.editorNameHelper,
+                maxLength: BreathPattern.maxNameLength,
+                counter: core.textFieldCounter,
+                clearLabel: core.textFieldClear(l.editorName),
+              ),
+            ),
             for (final kind in EditorViewModel.editable)
               Padding(
                 padding: const EdgeInsets.only(bottom: SerenitySpacing.s),
@@ -84,7 +95,8 @@ class PatternEditor extends StatelessWidget {
             const SizedBox(height: SerenitySpacing.m),
             SerenityButton(
               label: l.editorSave,
-              onPressed: () => Navigator.of(context).pop(pattern),
+              // Read now: typing in the name field doesn't rebuild this.
+              onPressed: () => Navigator.of(context).pop(viewModel.pattern),
             ),
             const SizedBox(height: SerenitySpacing.s),
             SerenityButton(

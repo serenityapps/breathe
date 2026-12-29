@@ -73,5 +73,7 @@
   "mediaPlay": "Retomar",
   "mediaPause": "Pausar",
   "mediaStop": "Parar",
-  "backgroundUnavailableNotice": "A tela fica ligada para os sons continuarem"
+  "backgroundUnavailableNotice": "A tela fica ligada para os sons continuarem",
+  "editorName": "Nome",
+  "editorNameHelper": "Opcional"
 }

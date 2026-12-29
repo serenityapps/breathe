@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart' show immutable, listEquals;
+import 'package:flutter/widgets.dart' show StringCharacters;
 
 /// What one step of a breathing pattern asks you to do.
 enum BreathStepKind {
@@ -120,7 +121,8 @@ final class BreathPattern {
   /// The shortest cycle: 2 s, implied by [minBreathMs] for In and Out.
   static const minCycleMs = 2000;
 
-  /// The longest custom pattern name.
+  /// The longest custom pattern name, in user-perceived characters (an
+  /// emoji with a skin tone is one), as `SerenityTextField` counts them.
   static const maxNameLength = 40;
 
   final String id;
@@ -168,7 +170,9 @@ final class BreathPattern {
         !listEquals([for (final s in steps) s.kind], custom)) {
       return PatternProblem.shape;
     }
-    if ((name?.length ?? 0) > maxNameLength) return PatternProblem.nameTooLong;
+    if ((name?.characters.length ?? 0) > maxNameLength) {
+      return PatternProblem.nameTooLong;
+    }
     for (final s in steps) {
       if (s.ms > maxStepMs || s.ms % stepMs != 0) {
         return PatternProblem.stepOutOfRange;

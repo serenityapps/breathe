@@ -24,8 +24,9 @@ final class NewPatternPick extends CustomListPick {
 }
 
 /// The user's own patterns (breathe.md §6 Custom list): each with its phase
-/// text, and New pattern, which explains the limit at 10. Rename, delete
-/// with Undo and Customize come with BRE-8.
+/// text (under its name, when it has one), and New pattern, which explains
+/// the limit at 10. Rename, delete with Undo and Customize are the rest of
+/// BRE-8.
 Future<CustomListPick?> showCustomList(
   BuildContext context,
   HomeViewModel viewModel,

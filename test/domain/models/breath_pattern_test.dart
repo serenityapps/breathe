@@ -123,6 +123,13 @@ void main() {
         _custom(1000, 0, 1000, 0, name: 'x' * 41).validate(),
         PatternProblem.nameTooLong,
       );
+      // Counted as the name field counts: an emoji with a skin tone (4 code
+      // units) is one character.
+      expect(_custom(1000, 0, 1000, 0, name: '👍🏽' * 40).validate(), isNull);
+      expect(
+        _custom(1000, 0, 1000, 0, name: '👍🏽' * 41).validate(),
+        PatternProblem.nameTooLong,
+      );
       expect(
         BreathPattern(
           id: 'c',

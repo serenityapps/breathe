@@ -34,3 +34,5 @@ All notable changes to this app are recorded here, following
   notification show the pattern, the phase and the time left with Pause, Resume and Stop (headset buttons too).
   Unplugging headphones pauses (and on iPhone, a call). Android asks for the media-playback foreground service and
   wake lock for this; no notification permission (BRE-7).
+- Name your own patterns (up to 40 characters, optional): the name shows on Home, in your list, in the session and
+  on the lock screen (BRE-8, part).

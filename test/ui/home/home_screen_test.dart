@@ -128,6 +128,36 @@ void main() {
     expect(d.patterns.custom.value, hasLength(1));
   });
 
+  testWidgets('a named pattern shows its name on Home, in the list and '
+      'after a relaunch (BRE-8)', (tester) async {
+    final prefs = memoryPrefs(appKey: appKey);
+    final d = await _pumpApp(
+      tester,
+      dependencies: fakeDependencies(prefs: prefs),
+    );
+    await tester.tap(find.text('Custom'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(EditableText), '  Slow 6 ');
+    await tester.pump();
+    await tester.ensureVisible(find.text('Save'));
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(d.patterns.custom.value.single.name, 'Slow 6');
+    expect(find.text('Slow 6'), findsOneWidget);
+    expect(find.text('My pattern'), findsNothing);
+    await tester.tap(find.text('Custom'));
+    await tester.pumpAndSettle();
+    expect(find.text('Slow 6'), findsWidgets, reason: 'the list row');
+    expect(find.text('In 4 · Hold 4 · Out 4 · Hold 4'), findsWidgets);
+    await tester.tap(find.bySemanticsLabel('Close').last);
+    await tester.pumpAndSettle();
+
+    // Relaunch on the same storage.
+    await tester.pumpWidget(const SizedBox());
+    await _pumpApp(tester, dependencies: fakeDependencies(prefs: prefs));
+    expect(find.text('Slow 6'), findsOneWidget);
+  });
+
   testWidgets('Cancel saves nothing', (tester) async {
     final d = await _pumpApp(tester);
     await tester.tap(find.text('Custom'));
