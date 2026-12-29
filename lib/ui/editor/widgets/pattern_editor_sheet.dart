@@ -7,16 +7,19 @@ import 'package:serenity_core/serenity_core.dart';
 import 'package:serenity_ui/serenity_ui.dart';
 
 /// Opens the pattern editor (breathe.md §6 Pattern editor, F15) over
-/// [viewModel]; completes with the pattern to save, or null.
+/// [viewModel]; completes with the pattern to save, or null. [title]
+/// defaults to "New pattern" (New pattern and Customize); Edit passes
+/// "Edit pattern".
 Future<BreathPattern?> showPatternEditor(
   BuildContext context,
-  EditorViewModel viewModel,
-) async {
+  EditorViewModel viewModel, {
+  String? title,
+}) async {
   final l = AppLocalizations.of(context);
   try {
     return await SerenitySheet.show<BreathPattern>(
       context,
-      title: l.editorTitle,
+      title: title ?? l.editorTitle,
       closeLabel: CoreLocalizations.of(context).close,
       builder: (context) => PatternEditor(viewModel: viewModel),
     );

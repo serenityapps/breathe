@@ -75,5 +75,16 @@
   "mediaStop": "Detener",
   "backgroundUnavailableNotice": "La pantalla se queda encendida para que los sonidos sigan",
   "editorName": "Nombre",
-  "editorNameHelper": "Opcional"
+  "editorNameHelper": "Opcional",
+  "editorEditTitle": "Editar ritmo",
+  "renameTitle": "Cambiar nombre",
+  "customEmpty": "Crea tu propio ritmo",
+  "patternOptions": "Opciones de {name}",
+  "patternEdit": "Editar",
+  "patternRename": "Cambiar nombre",
+  "patternDelete": "Eliminar",
+  "patternDeleted": "Eliminado: {name}",
+  "patternDeletedAnnouncement": "Eliminado: {name}. Puedes deshacer",
+  "customizeButton": "Personalizar",
+  "customizeLabel": "Personalizar {pattern}"
 }

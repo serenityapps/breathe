@@ -26,6 +26,9 @@ class HomeViewModel extends ChangeNotifier {
     _length = patterns.lengthFor(_pattern);
     _plan = _sessions.planFor(_pattern, _length);
     saveCustom = Command1(_saveCustom);
+    renameCustom = Command1(_renameCustom);
+    deleteCustom = Command1(_deleteCustom);
+    undoDelete = Command0(_undoDelete);
     _patterns.custom.addListener(_onCustom);
     _settings.settings.addListener(_replan);
     _restartIdle();
@@ -45,9 +48,40 @@ class HomeViewModel extends ChangeNotifier {
   Timer? _idleTimer;
   bool _covered = false;
   final _idle = ValueNotifier<bool>(false);
+  DeletedPattern? _deleted;
 
-  /// Saves a new custom pattern from the editor and selects it.
+  /// Saves a custom pattern from the editor and selects it: a new one (New
+  /// pattern, Customize) goes last; an edited one keeps its place (F15).
   late final Command1<void, BreathPattern> saveCustom;
+
+  /// Gives a custom pattern a new name (trimmed; empty takes the name away)
+  /// and keeps it where it is; the selection doesn't change.
+  late final Command1<void, ({BreathPattern pattern, String name})>
+  renameCustom;
+
+  /// Removes a custom pattern; [undoDelete] puts it back (F15). Deleting the
+  /// selected pattern selects Box.
+  late final Command1<void, BreathPattern> deleteCustom;
+
+  /// Puts the last deleted pattern back in its place, selected again if it
+  /// was; does nothing when there is none or no room ([canUndoDelete]).
+  late final Command0<void> undoDelete;
+
+  /// Every command that writes the custom patterns: Home shows a failed
+  /// write once, whichever it was.
+  List<Command<void>> get customWrites => [
+    saveCustom,
+    renameCustom,
+    deleteCustom,
+    undoDelete,
+  ];
+
+  /// Whether the last write of the custom patterns failed (the change stays
+  /// for this session, the repository's rule).
+  bool get saveFailed => customWrites.any((c) => c.error);
+
+  /// The clock Home's toasts time out on.
+  Clock get clock => _clock;
 
   /// The selected pattern; the last used on launch, Box on first launch.
   BreathPattern get pattern => _pattern;
@@ -63,6 +97,19 @@ class HomeViewModel extends ChangeNotifier {
 
   /// Whether the user has as many patterns as there is room for.
   bool get atCustomLimit => custom.length >= maxCustomPatterns;
+
+  /// Whether [pattern] offers Customize: Box, 4-7-8 and Resonant. The sigh's
+  /// top-up step is preset-only in 1.0 (F15), and a custom pattern is edited
+  /// instead.
+  bool canCustomize(BreathPattern pattern) =>
+      pattern.isPreset && pattern.preset != PresetId.sigh;
+
+  /// The pattern [deleteCustom] removed last, while Undo can bring it back.
+  DeletedPattern? get deleted => _deleted;
+
+  /// Whether [undoDelete] can put the last deleted pattern back: one was
+  /// deleted and there is room for it.
+  bool get canUndoDelete => _deleted != null && !atCustomLimit;
 
   /// The length stepper's bounds for the current mode and pattern.
   int get minValue => switch (_length.mode) {
@@ -143,19 +190,63 @@ class HomeViewModel extends ChangeNotifier {
   }
 
   void _onCustom() {
-    // The selected custom pattern was removed: back to Box.
-    if (!_pattern.isPreset && _patterns.byId(_pattern.id) == null) {
-      _pattern = Presets.box;
-      _length = _patterns.lengthFor(_pattern);
+    if (!_pattern.isPreset) {
+      // The selected custom pattern was renamed or edited (same id): show
+      // the new one. Removed: back to Box.
+      final current = _patterns.byId(_pattern.id);
+      _pattern = current ?? Presets.box;
+      if (current == null) _length = _patterns.lengthFor(_pattern);
     }
     _replan();
   }
 
+  int _indexOf(String id) => custom.indexWhere((p) => p.id == id);
+
   Future<Result<void>> _saveCustom(BreathPattern pattern) async {
+    final list = [...custom];
+    final at = _indexOf(pattern.id);
+    if (at < 0) {
+      list.add(pattern);
+    } else {
+      list[at] = pattern;
+    }
     // A failed write keeps the pattern for this session (the repository's
     // rule), so it is selected either way; the error is shown.
-    final saved = await _patterns.replaceCustom([...custom, pattern]);
+    final saved = await _patterns.replaceCustom(list);
     select(pattern);
+    return saved;
+  }
+
+  Future<Result<void>> _renameCustom(
+    ({BreathPattern pattern, String name}) rename,
+  ) {
+    final at = _indexOf(rename.pattern.id);
+    if (at < 0) return Future.value(const Result.ok(null));
+    final list = [...custom];
+    list[at] = list[at].copyWith(name: rename.name.trim());
+    return _patterns.replaceCustom(list);
+  }
+
+  Future<Result<void>> _deleteCustom(BreathPattern pattern) {
+    final at = _indexOf(pattern.id);
+    if (at < 0) return Future.value(const Result.ok(null));
+    // The length saved for it stays, so Undo brings that back too.
+    _deleted = DeletedPattern(
+      pattern: custom[at],
+      index: at,
+      wasSelected: _pattern.id == pattern.id,
+    );
+    return _patterns.replaceCustom([...custom]..removeAt(at));
+  }
+
+  Future<Result<void>> _undoDelete() async {
+    final deleted = _deleted;
+    if (deleted == null || !canUndoDelete) return const Result.ok(null);
+    _deleted = null;
+    final list = [...custom]
+      ..insert(deleted.index.clamp(0, custom.length), deleted.pattern);
+    final saved = await _patterns.replaceCustom(list);
+    if (deleted.wasSelected) select(deleted.pattern);
     return saved;
   }
 
@@ -165,7 +256,26 @@ class HomeViewModel extends ChangeNotifier {
     _idle.dispose();
     _patterns.custom.removeListener(_onCustom);
     _settings.settings.removeListener(_replan);
-    saveCustom.dispose();
+    for (final c in customWrites) {
+      c.dispose();
+    }
     super.dispose();
   }
+}
+
+/// A custom pattern [HomeViewModel.deleteCustom] removed: where it was and
+/// whether it was selected, so Undo puts it back as it was.
+@immutable
+final class DeletedPattern {
+  const DeletedPattern({
+    required this.pattern,
+    required this.index,
+    required this.wasSelected,
+  });
+
+  final BreathPattern pattern;
+
+  /// Its place in the list.
+  final int index;
+  final bool wasSelected;
 }

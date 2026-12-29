@@ -136,6 +136,127 @@ void main() {
     expect(vm.pattern, _custom('x'));
   });
 
+  group('edit, rename, delete with Undo, Customize (F15)', () {
+    test('an edited pattern keeps its place and is selected', () async {
+      final d = fakeDependencies();
+      final vm = _vm(d);
+      await d.patterns.replaceCustom([_custom('a'), _custom('b')]);
+      final edited = _custom('a', inMs: 4000);
+      await vm.saveCustom.execute(edited);
+      expect(vm.custom, [edited, _custom('b')]);
+      expect(vm.pattern, edited);
+      expect(d.patterns.last, edited);
+    });
+
+    test('rename keeps the place and the selection; the selected one shows '
+        'its new name', () async {
+      final d = fakeDependencies();
+      final vm = _vm(d);
+      await d.patterns.replaceCustom([_custom('a'), _custom('b')]);
+      vm.select(_custom('b'));
+      await vm.renameCustom.execute((pattern: _custom('a'), name: ' Calm  '));
+      expect(vm.custom.first.name, 'Calm');
+      expect(vm.pattern, _custom('b'));
+      await vm.renameCustom.execute((pattern: _custom('b'), name: 'Slow'));
+      expect(vm.pattern.name, 'Slow');
+      expect(vm.custom.last, _custom('b').copyWith(name: 'Slow'));
+      // An empty name takes it away.
+      await vm.renameCustom.execute((pattern: vm.pattern, name: '  '));
+      expect(vm.pattern.name, '');
+      // A pattern that is gone: nothing happens.
+      await vm.renameCustom.execute((pattern: _custom('zz'), name: 'X'));
+      expect(vm.renameCustom.completed, isTrue);
+      expect(vm.custom.map((p) => p.id), ['a', 'b']);
+    });
+
+    test(
+      'delete, then Undo puts it back in its place, selected again',
+      () async {
+        final d = fakeDependencies();
+        final vm = _vm(d);
+        await d.patterns.replaceCustom([
+          _custom('a'),
+          _custom('b'),
+          _custom('c'),
+        ]);
+        vm
+          ..select(_custom('b'))
+          ..setValue(7);
+        expect(vm.deleted, isNull);
+        expect(vm.canUndoDelete, isFalse);
+        await vm.deleteCustom.execute(_custom('b'));
+        expect(vm.custom.map((p) => p.id), ['a', 'c']);
+        expect(vm.pattern, Presets.box);
+        expect(vm.deleted?.index, 1);
+        expect(vm.deleted?.wasSelected, isTrue);
+        expect(vm.canUndoDelete, isTrue);
+        await vm.undoDelete.execute();
+        expect(vm.custom.map((p) => p.id), ['a', 'b', 'c']);
+        expect(vm.pattern, _custom('b'));
+        expect(vm.length, const SessionLength.minutes(7), reason: 'kept');
+        expect(vm.deleted, isNull);
+        // Nothing left to undo.
+        await vm.undoDelete.execute();
+        expect(vm.custom, hasLength(3));
+      },
+    );
+
+    test('deleting one that isn’t selected keeps the selection; Undo keeps '
+        'it too', () async {
+      final d = fakeDependencies();
+      final vm = _vm(d);
+      await d.patterns.replaceCustom([_custom('a'), _custom('b')]);
+      vm.select(Presets.resonant);
+      await vm.deleteCustom.execute(_custom('a'));
+      expect(vm.deleted?.wasSelected, isFalse);
+      await vm.undoDelete.execute();
+      expect(vm.custom.map((p) => p.id), ['a', 'b']);
+      expect(vm.pattern, Presets.resonant);
+      // A pattern that is gone: nothing to delete.
+      await vm.deleteCustom.execute(_custom('zz'));
+      expect(vm.deleted, isNull);
+      expect(vm.custom, hasLength(2));
+    });
+
+    test('Undo does nothing when the room was taken', () async {
+      final d = fakeDependencies();
+      final vm = _vm(d);
+      await d.patterns.replaceCustom([
+        for (var i = 0; i < 10; i++) _custom('p$i'),
+      ]);
+      await vm.deleteCustom.execute(_custom('p3'));
+      await vm.saveCustom.execute(_custom('new'));
+      expect(vm.canUndoDelete, isFalse);
+      await vm.undoDelete.execute();
+      expect(vm.custom.map((p) => p.id), contains('new'));
+      expect(vm.custom.map((p) => p.id), isNot(contains('p3')));
+    });
+
+    test('a failed delete is shown once, like a failed save', () async {
+      final stores = memoryKeyValueStores();
+      final d = fakeDependencies(
+        prefs: Prefs(appKey: appKey, stores: stores),
+      );
+      final vm = _vm(d);
+      await d.patterns.replaceCustom([_custom('a')]);
+      expect(vm.saveFailed, isFalse);
+      (stores.backedUp as MemoryKeyValueStore).writeError = Exception('full');
+      await vm.deleteCustom.execute(_custom('a'));
+      expect(vm.saveFailed, isTrue);
+      expect(vm.custom, isEmpty, reason: 'gone for this session');
+    });
+
+    test('Customize is on Box, 4-7-8 and Resonant only', () {
+      final vm = _vm(fakeDependencies());
+      expect(vm.canCustomize(Presets.box), isTrue);
+      expect(vm.canCustomize(Presets.fourSevenEight), isTrue);
+      expect(vm.canCustomize(Presets.resonant), isTrue);
+      expect(vm.canCustomize(Presets.sigh), isFalse);
+      expect(vm.canCustomize(_custom('a')), isFalse);
+      expect(vm.clock, isA<FakeClock>());
+    });
+  });
+
   test('ten patterns is the limit', () async {
     final d = fakeDependencies();
     await d.patterns.replaceCustom([

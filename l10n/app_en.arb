@@ -467,5 +467,73 @@
   "editorNameHelper": "Optional",
   "@editorNameHelper": {
     "description": "Line under the pattern editor's name field: a name isn't required."
+  },
+  "editorEditTitle": "Edit pattern",
+  "@editorEditTitle": {
+    "description": "Title of the pattern editor when it edits a saved pattern."
+  },
+  "renameTitle": "Rename",
+  "@renameTitle": {
+    "description": "Title of the sheet that renames a saved pattern."
+  },
+  "customEmpty": "Make your own pattern",
+  "@customEmpty": {
+    "description": "Shown in Your patterns when none is left, above New pattern."
+  },
+  "patternOptions": "Options for {name}",
+  "@patternOptions": {
+    "description": "Screen reader label of a saved pattern's menu button.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Slow 6"
+      }
+    }
+  },
+  "patternEdit": "Edit",
+  "@patternEdit": {
+    "description": "Menu entry: change a saved pattern's steps."
+  },
+  "patternRename": "Rename",
+  "@patternRename": {
+    "description": "Menu entry: change a saved pattern's name."
+  },
+  "patternDelete": "Delete",
+  "@patternDelete": {
+    "description": "Menu entry: delete a saved pattern (Undo follows)."
+  },
+  "patternDeleted": "Deleted {name}",
+  "@patternDeleted": {
+    "description": "Toast after a saved pattern was deleted.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Slow 6"
+      }
+    }
+  },
+  "patternDeletedAnnouncement": "Deleted {name}. Undo available",
+  "@patternDeletedAnnouncement": {
+    "description": "What a screen reader says for the delete toast.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Slow 6"
+      }
+    }
+  },
+  "customizeButton": "Customize",
+  "@customizeButton": {
+    "description": "Button on a preset's card: opens the editor with its steps, saved as a new pattern."
+  },
+  "customizeLabel": "Customize {pattern}",
+  "@customizeLabel": {
+    "description": "Screen reader label of the Customize button.",
+    "placeholders": {
+      "pattern": {
+        "type": "String",
+        "example": "Box breathing"
+      }
+    }
   }
 }

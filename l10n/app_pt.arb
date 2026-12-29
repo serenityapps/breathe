@@ -75,5 +75,16 @@
   "mediaStop": "Parar",
   "backgroundUnavailableNotice": "A tela fica ligada para os sons continuarem",
   "editorName": "Nome",
-  "editorNameHelper": "Opcional"
+  "editorNameHelper": "Opcional",
+  "editorEditTitle": "Editar ritmo",
+  "renameTitle": "Renomear",
+  "customEmpty": "Crie seu próprio ritmo",
+  "patternOptions": "Opções de {name}",
+  "patternEdit": "Editar",
+  "patternRename": "Renomear",
+  "patternDelete": "Excluir",
+  "patternDeleted": "Excluído: {name}",
+  "patternDeletedAnnouncement": "Excluído: {name}. Desfazer disponível",
+  "customizeButton": "Personalizar",
+  "customizeLabel": "Personalizar {pattern}"
 }

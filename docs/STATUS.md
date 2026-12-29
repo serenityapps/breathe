@@ -100,6 +100,19 @@ exist yet; this code was built in a local repo and is pushed when the maintainer
   user-perceived characters, as the field counts (`BreathPattern.validate`, so an emoji with a skin tone is one,
   and a name the field accepts is never dropped on reload).
 
+- BRE-8, the rest (F15): every row of Your patterns has a menu button ("Options for Calm") that opens a sheet with
+  Edit, Rename and Delete. Edit opens the editor ("Edit pattern") on the pattern's name and steps and saves it in its
+  place (and selects it); Rename is a sheet with the name field alone (Save, Cancel, the keyboard's Done; empty takes
+  the name away; the selection doesn't change); Delete removes it at once, keeps the list open (it says "Make your
+  own pattern" with New pattern when the last one goes) and shows "Deleted Calm" with Undo, which puts it back in
+  its place, selected again if it was, with its saved length. Deleting the selected pattern selects Box. The pattern
+  card on Home has Customize on Box, 4-7-8 and Resonant (not the sigh, not custom patterns): the editor ("New
+  pattern") on the preset's steps, saved as a new custom pattern and selected; at 10 patterns it shows the limit in
+  a toast instead. Tests: view-model tests for edit/rename/delete/Undo/limit/failed writes, widget tests for every
+  path (incl. the F15 AC "6-0-6-0 → relaunch → 12 s cycles" and delete → Undo → relaunch), an integration test for
+  the same AC (not run here: no emulator). Goldens: Home ×4 + tablet (Customize on the card), the custom list
+  (light, dark; the menu buttons) and the new row menu (light, dark).
+
 ## Pending or blocked
 - **F13 on Android (decision for the maintainer to revisit, ADR 0004):** under the mixing `cues` profile the app
   holds no audio focus, so Android never tells it about a call: a call doesn't pause the session there (iOS and
@@ -131,6 +144,17 @@ exist yet; this code was built in a local repo and is pushed when the maintainer
 - Settings' app section is titled "Session"; it holds only Sound cues until BRE-9 adds Guide, Lead-in and Keep
   screen on.
 - A custom pattern's default length is 4 minutes, like Box.
+- BRE-8: Customize leaves the name empty (the copy shows "My pattern" until named) rather than copying the preset's
+  name, so a copy is never mistaken for the preset. Customize sits beside the pattern's name on the card when both
+  fit on one line (tablets), under it otherwise (phones, large text); on a 320 dp-wide phone in pt/es Start is now
+  just below the fold (it fit with 14 dp to spare before); every 360 dp phone still shows Start on a cold launch (D02).
+- BRE-8: a row's menu is a small sheet (Edit, Rename, Delete) over the list, because serenity_ui exports no list-row
+  menu (its `MenuPanel` is internal to chips) and `SerenityListTile` merges its trailing widget into the row's one
+  semantics node; the row is a list tile plus a separate `SerenityIconButton`.
+- BRE-8: a deleted pattern's saved length stays in `breathe.v1.lengths` (so Undo restores it); stale entries are
+  harmless (a few bytes, keyed by a uuid that never comes back).
+- BRE-8: starting a new pattern (New pattern, Customize) ends the last delete's Undo toast, so Undo can't need an
+  11th slot; if it somehow does, Undo does nothing.
 - The time shown before Start ("15 cycles · 3:56") is the breathing time without the lead-in.
 - Minutes → cycles rounds half up; Cycles → Minutes rounds to the nearest whole minute (1–60).
 - A stopped session (Undo window) clears its snapshot: being killed during the Undo toast doesn't bring it back.
@@ -144,8 +168,6 @@ exist yet; this code was built in a local repo and is pushed when the maintainer
   check for it.
 
 ## Next
-- BRE-8's rest: Edit, Rename, Delete with Undo per list row and Customize on Box, 4-7-8 and Resonant (the editor
-  already takes a pattern to start from); BRE-9 Settings rows and Help, BRE-10 supporter wiring checks, BRE-11
-  pseudo-locale/RTL goldens.
+- BRE-9 Settings rows and Help, BRE-10 supporter wiring checks, BRE-11 pseudo-locale/RTL goldens, BRE-14 icon.
 - First CI run once the repo exists: measure the APK for `size_budget_kb`, run `integration_test` on the emulator,
   `docs/perf.md` frame profile (BRE-6 done-when; needs a device or emulator).

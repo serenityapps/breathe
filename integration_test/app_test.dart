@@ -109,6 +109,53 @@ void main() {
     await tester.pumpAndSettle();
   });
 
+  testWidgets('BRE-8: Customize Resonant to 6-0-6-0 → relaunch → still '
+      'there with 12 s cycles; Delete → Undo puts it back (F15)', (
+    tester,
+  ) async {
+    final cues = FakeCuePlayer(const SystemClock());
+    final d = await open(cues);
+    await d.snapshots.clear();
+    await d.patterns.replaceCustom(const []);
+    await tester.pumpWidget(
+      BreatheApp(dependencies: d, locale: const Locale('en')),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Resonant'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Customize'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Increase Breathe in'));
+    await tester.pump();
+    await tester.tap(find.bySemanticsLabel('Increase Breathe out'));
+    await tester.pump();
+    await tester.ensureVisible(find.text('Save'));
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+
+    // Relaunch on the same storage.
+    await tester.pumpWidget(const SizedBox());
+    final again = await open(cues);
+    await tester.pumpWidget(
+      BreatheApp(dependencies: again, locale: const Locale('en')),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('In 6 · Out 6'), findsOneWidget);
+    expect(again.patterns.custom.value.single.cycleMs, 12000);
+
+    await tester.tap(find.text('Custom'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Options for In 6 · Out 6'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Delete'));
+    await tester.pumpAndSettle();
+    expect(again.patterns.custom.value, isEmpty);
+    await tester.tap(find.text('Undo'));
+    await tester.pumpAndSettle();
+    expect(again.patterns.custom.value, hasLength(1));
+    await again.patterns.replaceCustom(const []);
+  });
+
   testWidgets('the gear opens core Settings; Back returns', (tester) async {
     await tester.pumpWidget(
       BreatheApp(

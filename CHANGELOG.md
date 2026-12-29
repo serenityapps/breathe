@@ -36,3 +36,5 @@ All notable changes to this app are recorded here, following
   wake lock for this; no notification permission (BRE-7).
 - Name your own patterns (up to 40 characters, optional): the name shows on Home, in your list, in the session and
   on the lock screen (BRE-8, part).
+- Your patterns: each has a menu to edit its steps, rename it or delete it, with Undo. "Customize" on Box, 4-7-8
+  and Resonant starts a new pattern from their steps (BRE-8).
