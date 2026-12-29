@@ -39,6 +39,21 @@ exist yet; this code was built in a local repo and is pushed when the maintainer
   available, so the screen stays on". Tests on `FakeAudioEngine` + `FakeClock`: every cue lands on a displayed
   boundary (exact engine time and kind) straight through and through pause, resume, stop, Undo and Again, and at
   the player level through `SegmentClock.skip`/`extend` (the session has neither in 1.0).
+- BRE-7 (F9–F11, F13 in part): `audio.background: true`; sync wrote the `mediaPlayback` foreground service and media
+  button receiver, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, `WAKE_LOCK`, `MainActivity :
+  AudioServiceActivity` and iOS `UIBackgroundModes: audio`. With sound on, every run (Start, Resume, Undo, Again)
+  starts or shows serenity_audio's `AudibleSession` (`SharedEngineAudibleSession`: `EngineAudibleSession` on the
+  shared engine over `AudioServiceBackgroundPlayback`, channel "Breathing sessions", buttons labelled in the
+  device's language) with controls Pause, Play, Stop, `keepAlive: true` and `keepScreenOnWhile` = the session's
+  Keep screen on rule. The lock screen shows "Box breathing · Breathe in" and "2:10 left", updated at every phase
+  change and once a second while running, Play instead of Pause while paused. Lock-screen and headset buttons
+  pause, resume and stop (Undo starts it again); `interrupted` → "Paused" (call), `becomingNoisy` → "Paused"
+  (headphones), `resumable` stays paused. Stop, Close and leaving end it; after the end it lasts 1.5 s more so the
+  chime is heard with the screen off (Again within that keeps it). Sounds off: no background session, the screen
+  held (F10). If the phone refuses the media session, the screen is held and, with Keep screen on off, the session
+  says "The screen stays on so the sounds keep playing". `main.dart` resolves the lock screen's language from the
+  device (`appLocalizationsFor`). Tests: `FakeAudibleSession` for every rule above, `FakeBackgroundPlayback` +
+  `FakeAudioEngine` for the adapter, an integration test for F9's AC (not run here: no emulator).
 - BRE-4 session engine (F6, F8, F10, F11, F12, F14): `BreathSession` on `SegmentClock` — statuses running,
   paused (user, restored, interrupted, noisy), stopped (Undo keeps the place), finished (end state, Again, Close),
   closed; cues planned on Start/Resume/Undo/Again and cancelled on pause/stop; `Haptics.tick()` at every phase
@@ -77,7 +92,12 @@ exist yet; this code was built in a local repo and is pushed when the maintainer
   the inhale ×4 + tablet, 0 s and 4 s (dark), the bar guide (light, dark), paused, the end state ×4.
 
 ## Pending or blocked
-- **BRE-7:** `audio.background` is still false until BRE-7 (screen-off playback through `AudibleSession`).
+- **F13 on Android (decision for the maintainer to revisit, ADR 0004):** under the mixing `cues` profile the app
+  holds no audio focus, so Android never tells it about a call: a call doesn't pause the session there (iOS and
+  unplugged headphones do). 1.0 accepts the gap rather than ducking the user's music for the whole session or
+  asking for a phone-state permission. Say if you'd rather have the session hold focus (music ducked) instead.
+- **BRE-7 device checks:** the emulator 5-minute screen-off run (BRE-7 done-when) and BRE-P1 (10 min locked on a
+  phone) need a device; nothing here has run on one.
 - **BRE-P3 (feel check, maintainer):** the kit's tones are soft bells (in C5, out G4, hold E5), not sliding
   "rising" and "falling" tones as F7 words it; whether they feel calm is for the protocol run on a phone.
 - **Size budget:** `size_budget_kb` is units' value (17,570) until the first CI `build-android` run measures
@@ -93,6 +113,10 @@ exist yet; this code was built in a local repo and is pushed when the maintainer
   by default (kit ADR 0010). Revisit if the kit verifies the SwiftPM route; iOS isn't a 1.0 store target (Q3).
 - The cue player's anchor is the engine time once the engine and tones are ready minus the time loading took, so
   offsets still count from Start; a first cue that loading made more than 50 ms late is dropped, never played late.
+- Lock-screen Stop is the in-app Stop (Undo stays possible on the session screen); the background session ends
+  then and starts again on Undo, which is in the app, so Android's rule that the service starts while visible holds.
+- The session keeps its own `ScreenAwake` hold and also passes the same listenable to `AudibleSession` (the spec's
+  `keepScreenOnWhile`); core aggregates holds, so the screen follows one rule whichever starts first.
 - Settings' app section is titled "Session"; it holds only Sound cues until BRE-9 adds Guide, Lead-in and Keep
   screen on.
 - A custom pattern's default length is 4 minutes, like Box.
@@ -112,7 +136,7 @@ exist yet; this code was built in a local repo and is pushed when the maintainer
   check for it.
 
 ## Next
-- BRE-7 (screen off, lock screen), BRE-8 custom patterns in full, BRE-9 Settings rows and Help, BRE-10 supporter
-  wiring checks, BRE-11 pseudo-locale/RTL goldens.
+- BRE-8 custom patterns in full, BRE-9 Settings rows and Help, BRE-10 supporter wiring checks, BRE-11
+  pseudo-locale/RTL goldens.
 - First CI run once the repo exists: measure the APK for `size_budget_kb`, run `integration_test` on the emulator,
   `docs/perf.md` frame profile (BRE-6 done-when; needs a device or emulator).

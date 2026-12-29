@@ -2,6 +2,7 @@ import 'package:breathe/domain/models/breathe_settings.dart';
 import 'package:breathe/domain/models/presets.dart';
 import 'package:breathe/domain/models/session_length.dart';
 import 'package:breathe/domain/use_cases/breath_session.dart';
+import 'package:breathe/ui/core/pattern_labels.dart';
 import 'package:breathe/ui/session/view_models/session_view_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:serenity_test/serenity_test.dart';

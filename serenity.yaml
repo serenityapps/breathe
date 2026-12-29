@@ -23,9 +23,9 @@ ios:
   background_modes: []
   app_group: null
   time_sensitive: false
-# breathe.md §8.4: background: true (FGS mediaPlayback, WAKE_LOCK, iOS audio mode, AudioServiceActivity). It needs
-# audio_service through serenity_audio (PLT-31b), not on kit main yet: BRE-7 turns it on.
-audio: {background: false, speech: false}
+# breathe.md §8.4: sync derives FGS mediaPlayback, WAKE_LOCK, the iOS audio background mode and AudioServiceActivity
+# (BRE-7: cues with the screen off).
+audio: {background: true, speech: false}
 notify: {system_changes: false}
 files: {incoming: [], open_with: []}
 backup: {exclude: []}

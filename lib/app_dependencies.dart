@@ -1,11 +1,16 @@
+import 'dart:ui' show Locale;
+
 import 'package:breathe/data/repositories/pattern_repository.dart';
 import 'package:breathe/data/repositories/session_snapshot_repository.dart';
 import 'package:breathe/data/repositories/settings_repository.dart';
 import 'package:breathe/data/services/cue_player.dart';
 import 'package:breathe/data/services/engine_cue_player.dart';
 import 'package:breathe/data/services/shared_audio_engine.dart';
+import 'package:breathe/data/services/shared_engine_audible_session.dart';
 import 'package:breathe/domain/use_cases/breath_session.dart';
 import 'package:breathe/domain/use_cases/session_starter.dart';
+import 'package:breathe/l10n/app_localizations.dart';
+import 'package:breathe/ui/core/localized_media_texts.dart';
 import 'package:flutter/foundation.dart';
 import 'package:serenity_audio/serenity_audio.dart';
 import 'package:serenity_core/serenity_core.dart';
@@ -58,7 +63,10 @@ final class AppDependencies {
   /// "Selling the supporter purchase"); tests pass a fake. Sound goes
   /// through one [SharedAudioEngine] over [audio] (SoLoud by default; tests
   /// pass `FakeAudioEngineFactory`), with [EngineCuePlayer] unless [cues]
-  /// is given.
+  /// is given, and [SharedEngineAudibleSession] over [background]
+  /// (`audio_service`) unless [audible] is given. [strings] (English by
+  /// default; `main.dart` passes the device's language) name the media
+  /// notification's channel and buttons and fill the lock screen.
   factory AppDependencies.create({
     required Prefs prefs,
     required Clock clock,
@@ -69,6 +77,9 @@ final class AppDependencies {
     ScreenAwake? screenAwake,
     AudioEngineFactory? audio,
     CuePlayer? cues,
+    AppLocalizations? strings,
+    BackgroundPlayback? background,
+    AudibleSession? audible,
     IdGenerator? ids,
     bool cardEnabled = supporterCard,
   }) {
@@ -85,6 +96,24 @@ final class AppDependencies {
     final awake = screenAwake ?? WakelockScreenAwake();
     final engine = SharedAudioEngine(audio ?? SoloudAudioEngineFactory());
     final player = cues ?? EngineCuePlayer(engine, clock: clock);
+    final l = strings ?? lookupAppLocalizations(const Locale('en'));
+    final session =
+        audible ??
+        SharedEngineAudibleSession(
+          engine,
+          background:
+              background ??
+              AudioServiceBackgroundPlayback(
+                channelName: l.playbackChannel,
+                labels: {
+                  MediaControl.play: l.mediaPlay,
+                  MediaControl.pause: l.mediaPause,
+                  MediaControl.stop: l.mediaStop,
+                },
+              ),
+          screen: awake,
+          clock: clock,
+        );
     return AppDependencies(
       patterns: patterns,
       settings: settings,
@@ -100,6 +129,8 @@ final class AppDependencies {
           haptics: feedback,
           screenAwake: awake,
           snapshots: snapshots,
+          audible: session,
+          mediaTexts: LocalizedMediaTexts(l),
         ),
       ),
       ids: ids ?? SecureIdGenerator(),

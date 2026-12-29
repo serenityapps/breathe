@@ -4,9 +4,11 @@ import 'package:breathe/data/repositories/session_snapshot_repository.dart';
 import 'package:breathe/data/services/cue_player.dart';
 import 'package:breathe/domain/cues/breath_cue_planner.dart';
 import 'package:breathe/domain/models/breathe_settings.dart';
+import 'package:breathe/domain/models/session_media_texts.dart';
 import 'package:breathe/domain/models/session_snapshot.dart';
 import 'package:breathe/domain/planner/session_planner.dart';
 import 'package:flutter/foundation.dart';
+import 'package:serenity_audio/serenity_audio.dart';
 import 'package:serenity_core/serenity_core.dart';
 import 'package:serenity_time/serenity_time.dart';
 
@@ -19,10 +21,12 @@ enum PauseReason {
   /// off").
   restored,
 
-  /// A call or another app took the audio (F13, with serenity_audio).
+  /// A call or another app took the audio (F13). Arrives on iOS; on
+  /// Android the mixing cues hold no audio focus, so it never does (ADR
+  /// 0004).
   interrupted,
 
-  /// Headphones were unplugged (F13, with serenity_audio).
+  /// Headphones were unplugged (F13).
   noisy,
 }
 
@@ -110,6 +114,8 @@ final class BreathSessionServices {
     required this.haptics,
     required this.screenAwake,
     required this.snapshots,
+    required this.audible,
+    required this.mediaTexts,
   });
 
   final Clock clock;
@@ -117,16 +123,22 @@ final class BreathSessionServices {
   final Haptics haptics;
   final ScreenAwake screenAwake;
   final SessionSnapshotRepository snapshots;
+
+  /// Screen off and the lock screen (F9).
+  final AudibleSession audible;
+
+  /// What the lock screen says.
+  final SessionMediaTexts mediaTexts;
 }
 
-/// One breathing session (breathe.md §8.1, F6, F8, F10, F11, F12, F14): a
-/// [SegmentClock] over a [SessionPlan], its sound cues through a
-/// [CuePlayer], a haptic tick at each phase change while visible, the screen
-/// kept on, and a snapshot to come back after the app is killed.
+/// One breathing session (breathe.md §8.1, F6, F8–F14): a [SegmentClock]
+/// over a [SessionPlan], its sound cues through a [CuePlayer], with sound
+/// an [AudibleSession] that keeps it going with the screen off and shows
+/// it on the lock screen, a haptic tick at each phase change while visible,
+/// the screen kept on, and a snapshot to come back after the app is killed.
 ///
 /// The clock is the only time source: the UI samples [position] on each
-/// frame and listens to [status] and [segment]. Audio in the background and
-/// on the lock screen comes with serenity_audio's `AudibleSession` (BRE-7).
+/// frame and listens to [status] and [segment].
 class BreathSession {
   BreathSession._(
     this.plan,
@@ -141,6 +153,7 @@ class BreathSession {
     _subscriptions = [
       _clock.segmentChanges.listen(_onSegment),
       _clock.states.listen(_onClockState),
+      _services.audible.events.listen(_onMediaEvent),
     ];
   }
 
@@ -169,6 +182,21 @@ class BreathSession {
   /// How often a running session writes its snapshot, besides every state
   /// and phase change.
   static const snapshotEvery = Duration(seconds: 10);
+
+  /// How often the lock screen's "2:10 left" is refreshed while running,
+  /// besides every phase change.
+  static const mediaEvery = Duration(seconds: 1);
+
+  /// How long the background session outlives the end, so the end chime
+  /// (1.2 s) is heard with the screen off.
+  static const endTail = Duration(milliseconds: 1500);
+
+  /// The lock screen's buttons (F9).
+  static const Set<MediaControl> mediaControls = {
+    MediaControl.pause,
+    MediaControl.play,
+    MediaControl.stop,
+  };
 
   /// The session [snapshot] describes, paused where it was written (F14:
   /// "restores paused at the same phase and time"), for [plan] (rebuilt
@@ -226,6 +254,15 @@ class BreathSession {
   final ValueNotifier<int> _segment;
   late final ValueNotifier<bool> _keepAwake;
   final ValueNotifier<bool> _soundUnavailable = ValueNotifier(false);
+  final ValueNotifier<bool> _backgroundUnavailable = ValueNotifier(false);
+  Timer? _mediaTimer;
+  Timer? _endTimer;
+
+  /// Whether the background session runs (started, not stopped).
+  bool _audible = false;
+
+  /// A start of the background session is in flight.
+  Future<void>? _audibleStarting;
   late final ScreenAwakeHold _awakeHold;
   late final List<StreamSubscription<Object>> _subscriptions;
   Timer? _snapshotTimer;
@@ -253,6 +290,15 @@ class BreathSession {
   /// screen held on (F10).
   ValueListenable<bool> get soundUnavailable => _soundUnavailable;
 
+  /// Whether the phone refused the background session (its media session
+  /// didn't start): the cues play, and the screen is held on so they keep
+  /// playing (`BackgroundPlaybackUnavailable`, F9).
+  ValueListenable<bool> get backgroundUnavailable => _backgroundUnavailable;
+
+  /// Whether the background session runs: with sound, from the first run
+  /// until stop, close or just after the end (F9).
+  bool get audible => _audible;
+
   /// Whether the app is in the foreground. Haptics play only then (F8);
   /// going to the background writes a snapshot (F14).
   bool get visible => _visible;
@@ -270,6 +316,7 @@ class BreathSession {
     if (_clock.state is ClockFinished) return; // paused right at the end
     _stopRunning();
     _setStatus(SessionPaused(reason));
+    _showMedia();
   }
 
   /// Resumes a paused session where it was.
@@ -287,6 +334,7 @@ class BreathSession {
     if (s is SessionRunning) _clock.pause();
     _stopRunning();
     _setStatus(const SessionStopped());
+    _endAudible();
     unawaited(_services.snapshots.clear());
   }
 
@@ -304,6 +352,7 @@ class BreathSession {
     if (s is! SessionStopped && s is! SessionFinished) return;
     _clock.stop();
     _setStatus(const SessionClosed());
+    _endAudible();
     unawaited(_services.snapshots.clear());
   }
 
@@ -330,6 +379,8 @@ class BreathSession {
     if (_disposed) return;
     _disposed = true;
     _snapshotTimer?.cancel();
+    _mediaTimer?.cancel();
+    _endAudible();
     for (final s in _subscriptions) {
       unawaited(s.cancel());
     }
@@ -340,11 +391,15 @@ class BreathSession {
     _segment.dispose();
     _keepAwake.dispose();
     _soundUnavailable.dispose();
+    _backgroundUnavailable.dispose();
   }
 
   bool _wantsScreen(SessionStatus s) =>
       (s is SessionRunning || s is SessionPaused) &&
-      (_settings.keepScreenOn || !_settings.soundOn || _soundUnavailable.value);
+      (_settings.keepScreenOn ||
+          !_settings.soundOn ||
+          _soundUnavailable.value ||
+          _backgroundUnavailable.value);
 
   void _setStatus(SessionStatus next) {
     _status.value = next;
@@ -359,6 +414,7 @@ class BreathSession {
       volume: _settings.volume,
     );
     if (cues.isNotEmpty) unawaited(_scheduleCues(cues));
+    if (_settings.soundOn) _runAudible();
     _snapshotTimer?.cancel();
     _snapshotTimer = _services.clock.periodic(
       snapshotEvery,
@@ -374,9 +430,107 @@ class BreathSession {
     _keepAwake.value = _wantsScreen(_status.value);
   }
 
+  /// Sound on and running: the background session starts (the app is
+  /// visible, as Android requires) or shows playing again, and the lock
+  /// screen's time left is refreshed every second.
+  void _runAudible() {
+    _endTimer?.cancel();
+    _endTimer = null;
+    _mediaTimer?.cancel();
+    _mediaTimer = _services.clock.periodic(mediaEvery, (_) => _showMedia());
+    if (_audible || _audibleStarting != null) {
+      _showMedia();
+      return;
+    }
+    _audibleStarting = _startAudible();
+  }
+
+  Future<void> _startAudible() async {
+    final started = await _services.audible.start(
+      _media(),
+      controls: mediaControls,
+      keepAlive: true,
+      keepScreenOnWhile: _keepAwake,
+    );
+    _audibleStarting = null;
+    if (_disposed) {
+      if (started is Ok) unawaited(_services.audible.stop());
+      return;
+    }
+    switch (started) {
+      case Ok():
+        _audible = true;
+        final s = _status.value;
+        if (s is SessionStopped || s is SessionClosed) {
+          _endAudible(); // stopped while it was starting
+          return;
+        }
+        _showMedia(); // the state may have moved meanwhile
+        if (s is SessionFinished) {
+          _endTimer ??= _services.clock.timer(endTail, _endAudible);
+        }
+      case Error(:final error):
+        Log.warn('Background session did not start', error);
+        if (error is! AudibleSessionAlreadyStarted) {
+          _backgroundUnavailable.value = true;
+          _keepAwake.value = _wantsScreen(_status.value);
+        }
+    }
+  }
+
+  /// What the lock screen shows now.
+  MediaInfo _media() {
+    final p = _clock.position;
+    final texts = _services.mediaTexts;
+    return MediaInfo(
+      title: texts.title(plan.pattern, plan.segments[p.index].tag),
+      subtitle: texts.left(p.remainingTotal),
+      playing: _status.value is SessionRunning,
+    );
+  }
+
+  void _showMedia() {
+    if (!_audible || _disposed) return;
+    unawaited(_services.audible.update(_media()));
+  }
+
+  /// The background session ends (stop, close, dispose, just after the
+  /// end): the foreground service and the lock screen go.
+  void _endAudible() {
+    _mediaTimer?.cancel();
+    _mediaTimer = null;
+    _endTimer?.cancel();
+    _endTimer = null;
+    if (!_audible) return;
+    _audible = false;
+    unawaited(_services.audible.stop());
+  }
+
+  /// Lock screen, notification and headset buttons; interruptions and
+  /// unplugged headphones (F9, F13).
+  void _onMediaEvent(SessionEvent event) {
+    if (_disposed) return;
+    switch (event) {
+      case SessionEvent.pause:
+        pause();
+      case SessionEvent.play:
+        resume();
+      case SessionEvent.stop:
+        stop();
+      case SessionEvent.interrupted:
+        pause(reason: PauseReason.interrupted);
+      case SessionEvent.becomingNoisy:
+        pause(reason: PauseReason.noisy);
+      case SessionEvent.resumable || SessionEvent.next || SessionEvent.previous:
+        break; // stays paused until the user resumes; no skip buttons
+    }
+  }
+
   void _stopRunning() {
     _snapshotTimer?.cancel();
     _snapshotTimer = null;
+    _mediaTimer?.cancel();
+    _mediaTimer = null;
     unawaited(_services.cues.cancelPending());
     unawaited(_saveSnapshot());
   }
@@ -387,6 +541,7 @@ class BreathSession {
     if (_status.value is SessionRunning) {
       if (_visible) unawaited(_services.haptics.tick());
       unawaited(_saveSnapshot());
+      _showMedia();
     }
   }
 
@@ -395,9 +550,15 @@ class BreathSession {
     if (_status.value is! SessionRunning) return;
     _snapshotTimer?.cancel();
     _snapshotTimer = null;
+    _mediaTimer?.cancel();
+    _mediaTimer = null;
     _setStatus(const SessionFinished());
     if (_visible) unawaited(_services.haptics.success());
     unawaited(_services.snapshots.clear());
+    if (_audible) {
+      _showMedia();
+      _endTimer = _services.clock.timer(endTail, _endAudible);
+    }
   }
 
   Future<void> _saveSnapshot() async {

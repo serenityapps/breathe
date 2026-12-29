@@ -67,5 +67,11 @@
   "soundCuesTestLabel": "Probar sonidos guía",
   "soundCuesOffNote": "Apagados. La pantalla se queda encendida durante la sesión.",
   "soundUnavailableNote": "El sonido no está disponible ahora",
-  "soundUnavailableNotice": "El sonido no está disponible, así que la pantalla se queda encendida"
+  "soundUnavailableNotice": "El sonido no está disponible, así que la pantalla se queda encendida",
+  "mediaTitle": "{pattern} · {phase}",
+  "playbackChannel": "Sesiones de respiración",
+  "mediaPlay": "Reanudar",
+  "mediaPause": "Pausar",
+  "mediaStop": "Detener",
+  "backgroundUnavailableNotice": "La pantalla se queda encendida para que los sonidos sigan"
 }

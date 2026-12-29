@@ -22,9 +22,10 @@ Future<AppDependencies> _startFromHome(
   int cycles = 2,
   Locale locale = const Locale('en'),
   AudioEngineFactory? audio,
+  AudibleSession? audible,
 }) async {
   final d = audio == null
-      ? fakeDependencies(clock: FakeClock())
+      ? fakeDependencies(clock: FakeClock(), audible: audible)
       : fakeDependencies(clock: FakeClock(), audio: audio, cues: null);
   await d.settings.save(settings);
   await d.patterns.saveLength(Presets.box, SessionLength.cycles(cycles));
@@ -215,6 +216,21 @@ void main() {
     );
     expect(d.screenAwake, isA<FakeScreenAwake>());
     expect((d.screenAwake as FakeScreenAwake).isOn, isTrue);
+  });
+
+  testWidgets('screen-off playback refused: the screen stays on and the '
+      'session says why (F9)', (tester) async {
+    final audible = FakeAudibleSession()
+      ..startError = const BackgroundPlaybackUnavailable('no service');
+    await _startFromHome(
+      tester,
+      settings: const BreatheSettings(leadIn: false, keepScreenOn: false),
+      audible: audible,
+    );
+    expect(
+      find.text('The screen stays on so the sounds keep playing'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('Reduce Motion or Guide = Bar draws the bar (F5)', (

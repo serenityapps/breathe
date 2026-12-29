@@ -5,4 +5,4 @@
 - [x] BRE-4 `BreathSession` on `SegmentClock` (F6, F8, F10, F14)
 - [x] BRE-5 Home (F1, F2; D01, D02)
 - [x] BRE-6 Session screen: guide, label, countdown, transport, end state, bar, live region (F4–F6, F12, F16, F17)
-- [ ] BRE-7 Background and lock screen through `AudibleSession` (F9–F11) — waits for serenity_audio (PLT-31b)
+- [x] BRE-7 Background and lock screen through `AudibleSession` (F9–F11); emulator screen-off run and BRE-P1 need a device

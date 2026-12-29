@@ -15,6 +15,8 @@ import 'package:serenity_audio/testing.dart';
 import 'package:serenity_test/serenity_test.dart';
 import 'package:serenity_time/serenity_time.dart';
 
+import '../../../testing/fakes/fake_dependencies.dart';
+
 /// Lets futures and stream events (microtasks) run.
 Future<void> _flush() async {
   for (var i = 0; i < 5; i++) {
@@ -217,6 +219,8 @@ void main() {
           haptics: FakeHaptics(),
           screenAwake: FakeScreenAwake(),
           snapshots: PrefsSessionSnapshotRepository(prefs),
+          audible: FakeAudibleSession(),
+          mediaTexts: englishMediaTexts,
         ),
       );
       addTearDown(session.dispose);

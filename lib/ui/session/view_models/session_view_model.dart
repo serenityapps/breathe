@@ -2,11 +2,9 @@ import 'package:breathe/domain/models/breath_pattern.dart';
 import 'package:breathe/domain/models/breathe_settings.dart';
 import 'package:breathe/domain/planner/session_planner.dart';
 import 'package:breathe/domain/use_cases/breath_session.dart';
+import 'package:breathe/ui/core/pattern_labels.dart';
 import 'package:flutter/foundation.dart';
 import 'package:serenity_time/serenity_time.dart';
-
-/// What the session screen shows in its label (breathe.md F4).
-enum PhaseLabel { getReady, breatheIn, aLittleMore, hold, breatheOut }
 
 /// The session screen (breathe.md §6 Session, F4–F6, F12, F16): adapts a
 /// [BreathSession] for the view. The guide and the countdown sample
@@ -16,6 +14,7 @@ class SessionViewModel extends ChangeNotifier {
     session.status.addListener(notifyListeners);
     session.segment.addListener(notifyListeners);
     session.soundUnavailable.addListener(notifyListeners);
+    session.backgroundUnavailable.addListener(notifyListeners);
   }
 
   final BreathSession session;
@@ -35,14 +34,7 @@ class SessionViewModel extends ChangeNotifier {
   Segment get _segment => plan.segments[segment];
 
   /// The current phase's label.
-  PhaseLabel get label => switch (_segment.tag) {
-    PhaseTag(kind: BreathStepKind.inhale) => PhaseLabel.breatheIn,
-    PhaseTag(kind: BreathStepKind.topUp) => PhaseLabel.aLittleMore,
-    PhaseTag(kind: BreathStepKind.holdFull || BreathStepKind.holdEmpty) =>
-      PhaseLabel.hold,
-    PhaseTag(kind: BreathStepKind.exhale) => PhaseLabel.breatheOut,
-    _ => PhaseLabel.getReady,
-  };
+  PhaseLabel get label => phaseLabelOf(_segment.tag);
 
   /// The current phase's whole length (the live region says it once).
   Duration get phaseDuration => _segment.duration;
@@ -62,6 +54,9 @@ class SessionViewModel extends ChangeNotifier {
 
   /// Sound was on but couldn't play: the screen is held on (F10).
   bool get soundUnavailable => session.soundUnavailable.value;
+
+  /// The phone refused screen-off playback: the screen is held on (F9).
+  bool get backgroundUnavailable => session.backgroundUnavailable.value;
 
   /// Breathing time behind [p], the lead-in left out: the end states' time.
   Duration breathedAt(ClockPosition p) {
@@ -103,6 +98,7 @@ class SessionViewModel extends ChangeNotifier {
     session.status.removeListener(notifyListeners);
     session.segment.removeListener(notifyListeners);
     session.soundUnavailable.removeListener(notifyListeners);
+    session.backgroundUnavailable.removeListener(notifyListeners);
     super.dispose();
   }
 }

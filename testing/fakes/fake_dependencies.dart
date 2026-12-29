@@ -1,5 +1,8 @@
 import 'package:breathe/app_dependencies.dart';
 import 'package:breathe/data/services/cue_player.dart';
+import 'package:breathe/l10n/app_localizations.dart';
+import 'package:breathe/ui/core/localized_media_texts.dart';
+import 'package:flutter/widgets.dart';
 import 'package:serenity_audio/serenity_audio.dart';
 import 'package:serenity_audio/testing.dart';
 import 'package:serenity_core/serenity_core.dart';
@@ -7,15 +10,16 @@ import 'package:serenity_test/serenity_test.dart';
 
 /// [AppDependencies] for tests: memory prefs, a [FakeClock], a
 /// [FakeSupporterStore], fake haptics, screen, links and clipboard, seeded
-/// ids, a [FakeAudioEngineFactory] on the clock; [cues] defaults to the
-/// silent player (pass a `FakeCuePlayer` to see the cues, or null for the
-/// real `EngineCuePlayer` on the fake engine).
+/// ids, a [FakeAudioEngineFactory] on the clock and a [FakeAudibleSession];
+/// [cues] defaults to the silent player (pass a `FakeCuePlayer` to see the
+/// cues, or null for the real `EngineCuePlayer` on the fake engine).
 AppDependencies fakeDependencies({
   FakeClock? clock,
   SupporterStore? store,
   Prefs? prefs,
   CuePlayer? cues = const SilentCuePlayer(),
   AudioEngineFactory? audio,
+  AudibleSession? audible,
   Haptics? haptics,
   ScreenAwake? screenAwake,
 }) {
@@ -29,6 +33,7 @@ AppDependencies fakeDependencies({
     haptics: haptics ?? FakeHaptics(),
     screenAwake: screenAwake ?? FakeScreenAwake(),
     audio: audio ?? FakeAudioEngineFactory(clock: c),
+    audible: audible ?? FakeAudibleSession(),
     cues: cues,
     ids: SeededIdGenerator(),
   );
@@ -49,3 +54,8 @@ Future<Prefs> eligiblePrefs(FakeClock clock) async {
   await prefs.write(SupportPromptPolicy.firstDayKey, day);
   return prefs;
 }
+
+/// The lock screen's words in English.
+final englishMediaTexts = LocalizedMediaTexts(
+  lookupAppLocalizations(const Locale('en')),
+);

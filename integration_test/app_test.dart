@@ -4,18 +4,24 @@ import 'package:breathe/domain/cues/breath_cue_planner.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:serenity_audio/serenity_audio.dart';
+import 'package:serenity_audio/testing.dart';
 import 'package:serenity_core/serenity_core.dart';
 import 'package:serenity_core/testing.dart';
 
 import '../testing/fakes/fake_cue_player.dart';
 
 /// Runs on a device or emulator (integration-test.yml): real storage, real
-/// app, the fake cue player (serenity_audio isn't on kit main yet). Each
-/// feature item adds the integration test for its own ACs here.
+/// app, the fake cue player and serenity_audio's fake background session
+/// (no sound on the CI emulator). Each feature item adds the integration
+/// test for its own ACs here.
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  Future<AppDependencies> open(FakeCuePlayer cues) async {
+  Future<AppDependencies> open(
+    FakeCuePlayer cues, {
+    FakeAudibleSession? audible,
+  }) async {
     const clock = SystemClock();
     final stores = await KeyValueStoreOpener(now: clock.now).open();
     final prefs = Prefs(
@@ -29,6 +35,8 @@ void main() {
       clock: clock,
       store: FakeSupporterStore(),
       cues: cues,
+      audio: FakeAudioEngineFactory(clock: clock),
+      audible: audible ?? FakeAudibleSession(),
     );
   }
 
@@ -67,6 +75,38 @@ void main() {
     await tester.tap(find.text('Close'));
     await tester.pumpAndSettle();
     expect(find.text('Start'), findsOneWidget);
+  });
+
+  testWidgets('BRE-7: Start with sound runs the background session with '
+      'Pause, Play and Stop, kept alive; the lock screen pauses and stops '
+      'it (F9)', (tester) async {
+    final audible = FakeAudibleSession();
+    final d = await open(FakeCuePlayer(const SystemClock()), audible: audible);
+    await d.snapshots.clear();
+    await tester.pumpWidget(
+      BreatheApp(dependencies: d, locale: const Locale('en')),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Start'));
+    await tester.pump(const Duration(milliseconds: 500));
+    final start = audible.starts.single;
+    expect(start.controls, {
+      MediaControl.pause,
+      MediaControl.play,
+      MediaControl.stop,
+    });
+    expect(start.keepAlive, isTrue);
+    expect(start.info.title, 'Box breathing · Get ready');
+    audible.emit(SessionEvent.pause);
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text('Paused'), findsOneWidget);
+    expect(audible.info!.playing, isFalse);
+    audible.emit(SessionEvent.stop);
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.textContaining('Stopped ·'), findsOneWidget);
+    expect(audible.running, isFalse);
+    await tester.tap(find.text('Close'));
+    await tester.pumpAndSettle();
   });
 
   testWidgets('the gear opens core Settings; Back returns', (tester) async {

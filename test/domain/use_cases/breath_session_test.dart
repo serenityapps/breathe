@@ -8,11 +8,13 @@ import 'package:breathe/domain/models/session_snapshot.dart';
 import 'package:breathe/domain/planner/session_planner.dart';
 import 'package:breathe/domain/use_cases/breath_session.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:serenity_audio/testing.dart';
 import 'package:serenity_core/serenity_core.dart';
 import 'package:serenity_test/serenity_test.dart';
 import 'package:serenity_time/serenity_time.dart';
 
 import '../../../testing/fakes/fake_cue_player.dart';
+import '../../../testing/fakes/fake_dependencies.dart';
 
 /// Lets the clock's stream events (delivered as microtasks) arrive.
 Future<void> _flush() async {
@@ -26,6 +28,7 @@ final class _Rig {
     : clock = FakeClock(start: DateTime.utc(2026, 12, 28, 10)),
       haptics = haptics ?? FakeHaptics(),
       screen = FakeScreenAwake(),
+      audible = FakeAudibleSession(),
       prefs = memoryPrefs(appKey: 'breathe') {
     cues = FakeCuePlayer(clock);
     snapshots = PrefsSessionSnapshotRepository(prefs);
@@ -34,6 +37,7 @@ final class _Rig {
   final FakeClock clock;
   final FakeHaptics haptics;
   final FakeScreenAwake screen;
+  final FakeAudibleSession audible;
   final Prefs prefs;
   late final FakeCuePlayer cues;
   late final PrefsSessionSnapshotRepository snapshots;
@@ -44,6 +48,8 @@ final class _Rig {
     haptics: haptics,
     screenAwake: screen,
     snapshots: snapshots,
+    audible: audible,
+    mediaTexts: englishMediaTexts,
   );
 
   BreathSession start(
@@ -336,6 +342,8 @@ void main() {
             ),
           ),
         ),
+        audible: rig.audible,
+        mediaTexts: englishMediaTexts,
       );
       final session = BreathSession.start(
         SessionPlanner.plan(Presets.box, const SessionLength.cycles(1)),

@@ -67,5 +67,11 @@
   "soundCuesTestLabel": "Testar sons de guia",
   "soundCuesOffNote": "Desligados. A tela fica ligada durante a sessão.",
   "soundUnavailableNote": "O som não está disponível agora",
-  "soundUnavailableNotice": "O som não está disponível, então a tela fica ligada"
+  "soundUnavailableNotice": "O som não está disponível, então a tela fica ligada",
+  "mediaTitle": "{pattern} · {phase}",
+  "playbackChannel": "Sessões de respiração",
+  "mediaPlay": "Retomar",
+  "mediaPause": "Pausar",
+  "mediaStop": "Parar",
+  "backgroundUnavailableNotice": "A tela fica ligada para os sons continuarem"
 }

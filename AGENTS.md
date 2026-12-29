@@ -7,7 +7,8 @@ serenityapps/roadmap.
 ## Non-negotiable rules
 - No analytics, ads, crash reporting, or any SDK that collects data. No network calls.
 - Request no permission the feature does not strictly need. Today the only ones are the store billing trio that sync
-  derives from `serenity_billing`; BRE-7 adds the media-playback foreground service through `audio.background`.
+  derives from `serenity_billing` and the media-playback foreground service and wake lock that sync derives from
+  `audio.background` (cues with the screen off, BRE-7).
 - No health claims anywhere (app, store, screenshots); no streaks, totals or "you skipped a day"; no sound before
   Start (breathe.md §5).
 - Time comes only from the injected `Clock`. The session's one time source is `SegmentClock`; the breathing shape

@@ -425,5 +425,39 @@
   "soundUnavailableNotice": "Sound isn’t available, so the screen stays on",
   "@soundUnavailableNotice": {
     "description": "Session note when sound cues are on but the device's audio didn't start; the session runs as with sounds off."
+  },
+  "mediaTitle": "{pattern} · {phase}",
+  "@mediaTitle": {
+    "description": "First line on the lock screen and in the media notification while a session runs, e.g. 'Box breathing · Breathe out'.",
+    "placeholders": {
+      "pattern": {
+        "type": "String",
+        "example": "Box breathing"
+      },
+      "phase": {
+        "type": "String",
+        "example": "Breathe out"
+      }
+    }
+  },
+  "playbackChannel": "Breathing sessions",
+  "@playbackChannel": {
+    "description": "Name of the Android notification channel of the session's media notification, shown in the system's notification settings."
+  },
+  "mediaPlay": "Resume",
+  "@mediaPlay": {
+    "description": "Content description of the lock screen / notification button that resumes a paused session."
+  },
+  "mediaPause": "Pause",
+  "@mediaPause": {
+    "description": "Content description of the lock screen / notification button that pauses the session."
+  },
+  "mediaStop": "Stop",
+  "@mediaStop": {
+    "description": "Content description of the lock screen / notification button that stops the session."
+  },
+  "backgroundUnavailableNotice": "The screen stays on so the sounds keep playing",
+  "@backgroundUnavailableNotice": {
+    "description": "Session note when the phone wouldn't let the session play with the screen off (its media session didn't start), so the app keeps the screen on instead."
   }
 }

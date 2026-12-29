@@ -336,6 +336,10 @@ class _StatusLine extends StatelessWidget {
       SessionRunning() when !viewModel.soundOn => l.soundsOffNotice,
       SessionRunning() when viewModel.soundUnavailable =>
         l.soundUnavailableNotice,
+      SessionRunning()
+          when viewModel.backgroundUnavailable &&
+              !viewModel.settings.keepScreenOn =>
+        l.backgroundUnavailableNotice,
       _ => null,
     };
     if (text == null) return const SizedBox.shrink();
@@ -387,14 +391,4 @@ class _EndState extends StatelessWidget {
       ],
     );
   }
-}
-
-extension on AppLocalizations {
-  String phaseLabel(PhaseLabel label) => switch (label) {
-    PhaseLabel.getReady => phaseGetReady,
-    PhaseLabel.breatheIn => phaseIn,
-    PhaseLabel.aLittleMore => phaseTopUp,
-    PhaseLabel.hold => phaseHold,
-    PhaseLabel.breatheOut => phaseOut,
-  };
 }

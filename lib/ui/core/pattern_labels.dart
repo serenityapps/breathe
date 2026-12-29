@@ -6,6 +6,20 @@ import 'package:intl/intl.dart';
 import 'package:serenity_core/serenity_core.dart';
 import 'package:serenity_ui/serenity_ui.dart';
 
+/// What the session shows as its phase label (breathe.md F4), and the lock
+/// screen in its title (F9).
+enum PhaseLabel { getReady, breatheIn, aLittleMore, hold, breatheOut }
+
+/// The label of a segment tagged [tag]; the lead-in is "Get ready".
+PhaseLabel phaseLabelOf(Object tag) => switch (tag) {
+  PhaseTag(kind: BreathStepKind.inhale) => PhaseLabel.breatheIn,
+  PhaseTag(kind: BreathStepKind.topUp) => PhaseLabel.aLittleMore,
+  PhaseTag(kind: BreathStepKind.holdFull || BreathStepKind.holdEmpty) =>
+    PhaseLabel.hold,
+  PhaseTag(kind: BreathStepKind.exhale) => PhaseLabel.breatheOut,
+  _ => PhaseLabel.getReady,
+};
+
 /// Breathe's words for patterns and lengths, in the current language
 /// (breathe.md F1, F2, D03: the locale's decimal mark, "5,5" in pt and es).
 extension PatternLabels on AppLocalizations {
@@ -18,6 +32,15 @@ extension PatternLabels on AppLocalizations {
   /// A breaths-per-minute value with at most two decimals: "3.75".
   String decimal(double value) =>
       NumberFormat('0.##', localeName).format(value);
+
+  /// "Breathe in", "Hold"…
+  String phaseLabel(PhaseLabel label) => switch (label) {
+    PhaseLabel.getReady => phaseGetReady,
+    PhaseLabel.breatheIn => phaseIn,
+    PhaseLabel.aLittleMore => phaseTopUp,
+    PhaseLabel.hold => phaseHold,
+    PhaseLabel.breatheOut => phaseOut,
+  };
 
   /// The short chip label of a preset.
   String presetChip(PresetId id) => switch (id) {
