@@ -318,7 +318,7 @@ class _ReadoutsState extends State<_Readouts>
   }
 }
 
-/// Paused (and why), or the sounds-off note (F10).
+/// Paused (and why), or the sounds-off or sound-unavailable note (F10).
 class _StatusLine extends StatelessWidget {
   const _StatusLine({required this.viewModel});
 
@@ -334,6 +334,8 @@ class _StatusLine extends StatelessWidget {
       SessionPaused(reason: PauseReason.interrupted) => l.pausedInterrupted,
       SessionPaused(reason: PauseReason.noisy) => l.pausedNoisy,
       SessionRunning() when !viewModel.soundOn => l.soundsOffNotice,
+      SessionRunning() when viewModel.soundUnavailable =>
+        l.soundUnavailableNotice,
       _ => null,
     };
     if (text == null) return const SizedBox.shrink();

@@ -2,9 +2,12 @@ import 'package:breathe/data/repositories/pattern_repository.dart';
 import 'package:breathe/data/repositories/session_snapshot_repository.dart';
 import 'package:breathe/data/repositories/settings_repository.dart';
 import 'package:breathe/data/services/cue_player.dart';
+import 'package:breathe/data/services/engine_cue_player.dart';
+import 'package:breathe/data/services/shared_audio_engine.dart';
 import 'package:breathe/domain/use_cases/breath_session.dart';
 import 'package:breathe/domain/use_cases/session_starter.dart';
 import 'package:flutter/foundation.dart';
+import 'package:serenity_audio/serenity_audio.dart';
 import 'package:serenity_core/serenity_core.dart';
 
 /// Key prefix of this app's preferences: the last segment of the
@@ -52,7 +55,10 @@ final class AppDependencies {
   /// a calm Support and rate screen (PLATFORM §7.5). An app that sells the
   /// supporter purchase opts in with `serenity_billing` and passes its
   /// `InAppPurchaseSupporterStore(appId: appId)` from `main.dart` (README,
-  /// "Selling the supporter purchase"); tests pass a fake.
+  /// "Selling the supporter purchase"); tests pass a fake. Sound goes
+  /// through one [SharedAudioEngine] over [audio] (SoLoud by default; tests
+  /// pass `FakeAudioEngineFactory`), with [EngineCuePlayer] unless [cues]
+  /// is given.
   factory AppDependencies.create({
     required Prefs prefs,
     required Clock clock,
@@ -61,7 +67,8 @@ final class AppDependencies {
     ClipboardService? clipboard,
     Haptics? haptics,
     ScreenAwake? screenAwake,
-    CuePlayer cues = const SilentCuePlayer(),
+    AudioEngineFactory? audio,
+    CuePlayer? cues,
     IdGenerator? ids,
     bool cardEnabled = supporterCard,
   }) {
@@ -76,18 +83,20 @@ final class AppDependencies {
     final feedback =
         haptics ?? SystemHaptics(available: hasHaptics, prefs: prefs);
     final awake = screenAwake ?? WakelockScreenAwake();
+    final engine = SharedAudioEngine(audio ?? SoloudAudioEngineFactory());
+    final player = cues ?? EngineCuePlayer(engine, clock: clock);
     return AppDependencies(
       patterns: patterns,
       settings: settings,
       snapshots: snapshots,
-      cues: cues,
+      cues: player,
       screenAwake: awake,
       sessions: SessionStarter(
         patterns: patterns,
         settings: settings,
         services: BreathSessionServices(
           clock: clock,
-          cues: cues,
+          cues: player,
           haptics: feedback,
           screenAwake: awake,
           snapshots: snapshots,
@@ -114,7 +123,7 @@ final class AppDependencies {
   /// The running session's snapshot (F14).
   final SessionSnapshotRepository snapshots;
 
-  /// Plays the sound cues: [SilentCuePlayer] until serenity_audio lands.
+  /// Plays the sound cues ([EngineCuePlayer]) and Settings' Test.
   final CuePlayer cues;
 
   /// Keeps the screen on during a session (F10, F11).

@@ -225,6 +225,7 @@ class BreathSession {
   final ValueNotifier<SessionStatus> _status;
   final ValueNotifier<int> _segment;
   late final ValueNotifier<bool> _keepAwake;
+  final ValueNotifier<bool> _soundUnavailable = ValueNotifier(false);
   late final ScreenAwakeHold _awakeHold;
   late final List<StreamSubscription<Object>> _subscriptions;
   Timer? _snapshotTimer;
@@ -246,6 +247,11 @@ class BreathSession {
 
   /// Whether the screen is being held on (F10, F11).
   ValueListenable<bool> get keepsScreenOn => _keepAwake;
+
+  /// Whether sound was on but couldn't play (the audio engine or a cue
+  /// sound didn't load): the session then runs as with sounds off, the
+  /// screen held on (F10).
+  ValueListenable<bool> get soundUnavailable => _soundUnavailable;
 
   /// Whether the app is in the foreground. Haptics play only then (F8);
   /// going to the background writes a snapshot (F14).
@@ -333,11 +339,12 @@ class BreathSession {
     _status.dispose();
     _segment.dispose();
     _keepAwake.dispose();
+    _soundUnavailable.dispose();
   }
 
   bool _wantsScreen(SessionStatus s) =>
       (s is SessionRunning || s is SessionPaused) &&
-      (_settings.keepScreenOn || !_settings.soundOn);
+      (_settings.keepScreenOn || !_settings.soundOn || _soundUnavailable.value);
 
   void _setStatus(SessionStatus next) {
     _status.value = next;
@@ -351,13 +358,20 @@ class BreathSession {
       _clock.position,
       volume: _settings.volume,
     );
-    if (cues.isNotEmpty) unawaited(_services.cues.schedule(cues));
+    if (cues.isNotEmpty) unawaited(_scheduleCues(cues));
     _snapshotTimer?.cancel();
     _snapshotTimer = _services.clock.periodic(
       snapshotEvery,
       (_) => unawaited(_saveSnapshot()),
     );
     unawaited(_saveSnapshot());
+  }
+
+  Future<void> _scheduleCues(List<PlannedCue> cues) async {
+    final scheduled = await _services.cues.schedule(cues);
+    if (_disposed || scheduled is! Error) return;
+    _soundUnavailable.value = true;
+    _keepAwake.value = _wantsScreen(_status.value);
   }
 
   void _stopRunning() {

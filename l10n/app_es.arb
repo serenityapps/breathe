@@ -61,5 +61,11 @@
   "againButton": "Otra vez",
   "stoppedToast": "Detenido",
   "stoppedToastAnnouncement": "Detenido. Puedes deshacer",
-  "undoButton": "Deshacer"
+  "undoButton": "Deshacer",
+  "settingsSessionSection": "Sesión",
+  "soundCues": "Sonidos guía",
+  "soundCuesTestLabel": "Probar sonidos guía",
+  "soundCuesOffNote": "Apagados. La pantalla se queda encendida durante la sesión.",
+  "soundUnavailableNote": "El sonido no está disponible ahora",
+  "soundUnavailableNotice": "El sonido no está disponible, así que la pantalla se queda encendida"
 }

@@ -3,7 +3,9 @@
 Date: 2026-12-28
 
 ## Status
-Accepted (temporary; superseded when BRE-3's audio part and BRE-7 land)
+Accepted. 2026-12-29: kit `1b1c464` brought serenity_audio; BRE-3 keeps `CuePlayer` as the port and implements it
+with `EngineCuePlayer` over `CueScheduler` (anchor = engine time when ready minus the loading time, horizon 2 s,
+refill 500 ms). `SilentCuePlayer` stays for tests that don't listen for cues.
 
 ## Context
 breathe.md §8.1 builds `BreathSession` on serenity_audio's `CueScheduler` (PLT-31a) and `AudibleSession` (PLT-31b).

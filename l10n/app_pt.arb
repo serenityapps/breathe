@@ -61,5 +61,11 @@
   "againButton": "De novo",
   "stoppedToast": "Parado",
   "stoppedToastAnnouncement": "Parado. Desfazer disponível",
-  "undoButton": "Desfazer"
+  "undoButton": "Desfazer",
+  "settingsSessionSection": "Sessão",
+  "soundCues": "Sons de guia",
+  "soundCuesTestLabel": "Testar sons de guia",
+  "soundCuesOffNote": "Desligados. A tela fica ligada durante a sessão.",
+  "soundUnavailableNote": "O som não está disponível agora",
+  "soundUnavailableNotice": "O som não está disponível, então a tela fica ligada"
 }

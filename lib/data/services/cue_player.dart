@@ -3,14 +3,14 @@ import 'package:serenity_core/serenity_core.dart';
 
 /// Plays a session's sound cues at their planned times (breathe.md F7).
 ///
-/// The seam for serenity_audio: once `CueScheduler` (PLT-31a) is on kit
-/// main, an adapter schedules each cue on the engine clock (sample
-/// accurate, offsets from one anchor) and `AudibleSession` (PLT-31b) keeps
-/// it going with the screen off (BRE-7). Until then the app runs on
-/// [SilentCuePlayer].
+/// The app runs on `EngineCuePlayer`, which schedules each cue on
+/// serenity_audio's `CueScheduler` (sample accurate, offsets from one
+/// anchor); `AudibleSession` keeps it going with the screen off (BRE-7).
+/// Tests use `FakeCuePlayer`, or `EngineCuePlayer` on a fake engine.
 abstract interface class CuePlayer {
   /// Plays [cues], each at its offset from now, replacing anything still
-  /// pending.
+  /// pending. An error when sound can't play (the engine or a sound didn't
+  /// load): the session then keeps the screen on itself (F10).
   Future<Result<void>> schedule(List<PlannedCue> cues);
 
   /// Drops every cue not yet played (pause, stop).
@@ -21,7 +21,7 @@ abstract interface class CuePlayer {
   Future<Result<void>> test(double volume);
 }
 
-/// A [CuePlayer] that plays nothing: the app until serenity_audio lands.
+/// A [CuePlayer] that plays nothing: tests that don't listen for cues.
 final class SilentCuePlayer implements CuePlayer {
   const SilentCuePlayer();
 

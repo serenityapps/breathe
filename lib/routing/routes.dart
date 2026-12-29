@@ -5,6 +5,8 @@ import 'package:breathe/ui/home/view_models/home_view_model.dart';
 import 'package:breathe/ui/home/widgets/home_screen.dart';
 import 'package:breathe/ui/session/view_models/session_view_model.dart';
 import 'package:breathe/ui/session/widgets/session_screen.dart';
+import 'package:breathe/ui/settings/view_models/sound_cues_view_model.dart';
+import 'package:breathe/ui/settings/widgets/sound_cues_row.dart';
 import 'package:flutter/widgets.dart';
 import 'package:serenity_core/serenity_core.dart';
 import 'package:serenity_ui/serenity_ui.dart';
@@ -28,10 +30,13 @@ abstract final class Routes {
     },
     builder: (context, viewModel) {
       final d = AppScope.of<AppDependencies>(context);
-      final appName = AppLocalizations.of(context).appTitle;
+      final l = AppLocalizations.of(context);
+      final appName = l.appTitle;
       return HomeScreen(
         viewModel: viewModel,
-        onOpenSettings: () => Navigator.of(context).push(settings(d, appName)),
+        onOpenSettings: () => Navigator.of(
+          context,
+        ).push(settings(d, appName, sessionSection: l.settingsSessionSection)),
         onOpenSession: (s) => Navigator.of(context).push(session(s)),
         supportSlot: SupportPromptSlot(
           policy: d.supportPolicy,
@@ -58,9 +63,27 @@ abstract final class Routes {
     ),
   );
 
-  /// Core's Settings screen; the app's rows come with BRE-9.
-  static Route<void> settings(AppDependencies d, String appName) =>
-      SettingsScreen.route(services: d.shell(appName));
+  /// Core's Settings screen with the app's [sessionSection]: Sound cues
+  /// (BRE-3); Guide, Lead-in and Keep screen on come with BRE-9.
+  static Route<void> settings(
+    AppDependencies d,
+    String appName, {
+    required String sessionSection,
+  }) => SettingsScreen.route(
+    services: d.shell(appName),
+    appSections: [
+      SettingsSection(
+        title: sessionSection,
+        rows: [
+          ViewModelHost<SoundCuesViewModel>(
+            create: (_) =>
+                SoundCuesViewModel(settings: d.settings, cues: d.cues),
+            builder: (_, viewModel) => SoundCuesRow(viewModel: viewModel),
+          ),
+        ],
+      ),
+    ],
+  );
 }
 
 /// Disposes [session] with the route that shows it.

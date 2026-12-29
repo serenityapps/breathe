@@ -12,9 +12,7 @@ size_budget_kb: {apk_arm64: 17570}
 permissions:              # only permissions NOT derived from other keys (§6 table)
   android: []
   ios: []
-# breathe.md §8.4 wants [audio, time]. serenity_audio (PLT-31a/b) is not on kit main yet, so `audio` joins with
-# BRE-3/BRE-7 at the kit SHA that ships it.
-capabilities: [time]
+capabilities: [audio, time]  # breathe.md §8.4: sound cues through serenity_audio (BRE-3)
 android:
   foreground_services: []
   exact_alarm: none

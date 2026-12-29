@@ -13,6 +13,11 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   intl: ^0.20.3
+  serenity_audio:
+    git:
+      url: https://github.com/serenityapps/kit
+      ref: 1b1c4644bf549491eaa8b0e9531e6fe29b1dc405 # kit 0.3.0 main
+      path: packages/serenity_audio
   serenity_billing:
     git:
       url: https://github.com/serenityapps/kit
@@ -54,3 +59,12 @@ dev_dependencies:
 flutter:
   generate: true
   uses-material-design: false
+  assets:
+    - assets/sounds/breathe_in.wav
+    - assets/sounds/breathe_out.wav
+    - assets/sounds/breathe_hold.wav
+
+hooks:
+  user_defines:
+    flutter_soloud:
+      no_xiph_libs: true

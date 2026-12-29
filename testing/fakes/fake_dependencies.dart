@@ -1,30 +1,38 @@
 import 'package:breathe/app_dependencies.dart';
 import 'package:breathe/data/services/cue_player.dart';
+import 'package:serenity_audio/serenity_audio.dart';
+import 'package:serenity_audio/testing.dart';
 import 'package:serenity_core/serenity_core.dart';
 import 'package:serenity_test/serenity_test.dart';
 
 /// [AppDependencies] for tests: memory prefs, a [FakeClock], a
 /// [FakeSupporterStore], fake haptics, screen, links and clipboard, seeded
-/// ids; [cues] defaults to the silent player (pass a `FakeCuePlayer` to see
-/// the cues).
+/// ids, a [FakeAudioEngineFactory] on the clock; [cues] defaults to the
+/// silent player (pass a `FakeCuePlayer` to see the cues, or null for the
+/// real `EngineCuePlayer` on the fake engine).
 AppDependencies fakeDependencies({
   FakeClock? clock,
   SupporterStore? store,
   Prefs? prefs,
-  CuePlayer cues = const SilentCuePlayer(),
+  CuePlayer? cues = const SilentCuePlayer(),
+  AudioEngineFactory? audio,
   Haptics? haptics,
   ScreenAwake? screenAwake,
-}) => AppDependencies.create(
-  prefs: prefs ?? memoryPrefs(appKey: appKey),
-  clock: clock ?? FakeClock(),
-  store: store ?? FakeSupporterStore(),
-  launcher: SafeLauncher(port: FakeUrlLauncherPort()),
-  clipboard: FakeClipboardService(),
-  haptics: haptics ?? FakeHaptics(),
-  screenAwake: screenAwake ?? FakeScreenAwake(),
-  cues: cues,
-  ids: SeededIdGenerator(),
-);
+}) {
+  final c = clock ?? FakeClock();
+  return AppDependencies.create(
+    prefs: prefs ?? memoryPrefs(appKey: appKey),
+    clock: c,
+    store: store ?? FakeSupporterStore(),
+    launcher: SafeLauncher(port: FakeUrlLauncherPort()),
+    clipboard: FakeClipboardService(),
+    haptics: haptics ?? FakeHaptics(),
+    screenAwake: screenAwake ?? FakeScreenAwake(),
+    audio: audio ?? FakeAudioEngineFactory(clock: c),
+    cues: cues,
+    ids: SeededIdGenerator(),
+  );
+}
 
 /// Prefs on which [SupportPromptPolicy] is eligible today ([clock]'s day):
 /// 10 minutes of use, three sessions on two days, installed yesterday.

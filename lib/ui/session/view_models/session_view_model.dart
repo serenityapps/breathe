@@ -15,6 +15,7 @@ class SessionViewModel extends ChangeNotifier {
   SessionViewModel(this.session) {
     session.status.addListener(notifyListeners);
     session.segment.addListener(notifyListeners);
+    session.soundUnavailable.addListener(notifyListeners);
   }
 
   final BreathSession session;
@@ -59,6 +60,9 @@ class SessionViewModel extends ChangeNotifier {
 
   bool get soundOn => settings.soundOn;
 
+  /// Sound was on but couldn't play: the screen is held on (F10).
+  bool get soundUnavailable => session.soundUnavailable.value;
+
   /// Breathing time behind [p], the lead-in left out: the end states' time.
   Duration breathedAt(ClockPosition p) {
     final breathed = p.elapsedTotal - plan.leadIn;
@@ -98,6 +102,7 @@ class SessionViewModel extends ChangeNotifier {
   void dispose() {
     session.status.removeListener(notifyListeners);
     session.segment.removeListener(notifyListeners);
+    session.soundUnavailable.removeListener(notifyListeners);
     super.dispose();
   }
 }

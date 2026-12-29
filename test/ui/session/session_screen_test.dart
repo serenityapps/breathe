@@ -8,6 +8,8 @@ import 'package:breathe/domain/models/session_length.dart';
 import 'package:breathe/ui/core/breath_guide.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:serenity_audio/serenity_audio.dart';
+import 'package:serenity_audio/testing.dart';
 import 'package:serenity_test/serenity_test.dart';
 
 import '../../../testing/fakes/fake_dependencies.dart';
@@ -19,8 +21,11 @@ Future<AppDependencies> _startFromHome(
   BreatheSettings settings = const BreatheSettings(leadIn: false),
   int cycles = 2,
   Locale locale = const Locale('en'),
+  AudioEngineFactory? audio,
 }) async {
-  final d = fakeDependencies(clock: FakeClock());
+  final d = audio == null
+      ? fakeDependencies(clock: FakeClock())
+      : fakeDependencies(clock: FakeClock(), audio: audio, cues: null);
   await d.settings.save(settings);
   await d.patterns.saveLength(Presets.box, SessionLength.cycles(cycles));
   await tester.pumpWidget(BreatheApp(locale: locale, dependencies: d));
@@ -191,6 +196,25 @@ void main() {
       find.text('Sounds are off, so the screen stays on'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('sound on but no audio: says so and keeps the screen on '
+      '(F10)', (tester) async {
+    final d = await _startFromHome(
+      tester,
+      settings: const BreatheSettings(leadIn: false, keepScreenOn: false),
+      audio: FakeAudioEngineFactory(
+        clock: FakeClock(),
+        failWith: const AudioEngineUnavailable('no device'),
+      ),
+    );
+    await _frames(tester);
+    expect(
+      find.text('Sound isn’t available, so the screen stays on'),
+      findsOneWidget,
+    );
+    expect(d.screenAwake, isA<FakeScreenAwake>());
+    expect((d.screenAwake as FakeScreenAwake).isOn, isTrue);
   });
 
   testWidgets('Reduce Motion or Guide = Bar draws the bar (F5)', (
