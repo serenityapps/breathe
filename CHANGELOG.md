@@ -6,6 +6,8 @@ All notable changes to this app are recorded here, following
 ## [Unreleased]
 
 ### Changed
+- iOS plugins build through CocoaPods (`enable-swift-package-manager: false` in pubspec), as the kit's managed
+  Podfile expects for audio_session's compile switch; the first CI iOS build failed with both mixed.
 - Kit moved to `a9835ee` (shared workflows 7d0898a, which judge an app's first PR with kit main as the base).
 
 ### Added
