@@ -1,32 +1,58 @@
 # Store listing (PLATFORM §7.6). `dart run serenity_tool store` checks the limits and the title lint, appends the
-# kit's org block to every full description and writes fastlane/metadata/. Google Play only for now (breathe.md §1,
-# Q3). Drafts from breathe.md §10; BRE-13 finalizes them. No health claims (breathe.md §5).
+# kit's org block to every full description (on Play, `org_block_billing_play`: open source, the reworded data line
+# for billing apps, ad free, purchases optional) and writes fastlane/metadata/. Google Play only for now (breathe.md
+# §1, Q3). Final text for BRE-13, from the breathe.md §10 drafts. No health claims (breathe.md §5): the text says what
+# the app does with a breathing pattern, never what breathing does for you; test/l10n/arb_files_test.dart checks it.
 stores: [play]
 
 en:
   title: "Breathe: Box Breathing Timer"
   short: "Box breathing, 4-7-8 and your own patterns, with soft cues that work locked."
   full: |-
-    Breathe guides a breathing pattern with a shape that grows and shrinks, soft sounds and a light vibration. Box breathing (4 in, 4 hold, 4 out, 4 hold) starts in one tap.
+    Breathe paces a breathing pattern for you: a shape grows as you breathe in, rests while you hold and shrinks as you breathe out, with soft sounds and a light vibration at each change. Box breathing (4 in, 4 hold, 4 out, 4 hold) is ready when you open it and starts in one tap.
 
-    Also 4-7-8, resonant breathing (5.5 in, 5.5 out), the double-inhale sigh, and patterns you make yourself. Set a length in minutes or breaths. Lock your phone and keep breathing with the sounds, over your music if you like.
+    • Four patterns: box breathing, 4-7-8, resonant breathing (5.5 in, 5.5 out) and the double-inhale sigh.
+    • Your own patterns: set in, hold, out and hold in half seconds, give them a name and keep up to 10. Customize starts one from a preset.
+    • A length in minutes or in cycles; the last cycle always ends with a breath out.
+    • An optional 3-second "Get ready" before the first breath.
+    • Lock your phone and keep going: the sounds keep the pace, over your music if you like, with pause and stop on the lock screen and your headset.
+    • Pause, stop with Undo, or tap the shape to pause. If the phone closes the app mid-session, it comes back paused where you were.
+    • A bar instead of the shape if you prefer, and always with Reduce Motion.
 
-    Works with screen readers, large text and Reduce Motion. No streaks, no reminders, no sign-up.
+    Works with TalkBack, large text and Reduce Motion, in light, dark and system themes. In English, Portuguese and Spanish. Works offline.
+
+    No streaks, no reminders, no sign-up.
 pt:
   title: "Respirar: Respiração Quadrada"
   short: "Respiração quadrada, 4-7-8 e seus ritmos, com sons suaves na tela bloqueada."
   full: |-
-    O Respirar guia um ritmo de respiração com uma forma que cresce e diminui, sons suaves e uma vibração leve. A respiração quadrada (4 inspirando, 4 segurando, 4 expirando, 4 segurando) começa com um toque.
+    O Respirar marca o ritmo da sua respiração: uma forma cresce enquanto você inspira, para enquanto você segura e diminui enquanto você expira, com sons suaves e uma vibração leve a cada mudança. A respiração quadrada (4 inspirando, 4 segurando, 4 expirando, 4 segurando) já vem pronta e começa com um toque.
 
-    Também 4-7-8, respiração ressonante (5,5 inspirando, 5,5 expirando), o suspiro com inspiração dupla e ritmos criados por você. Escolha a duração em minutos ou respirações. Bloqueie o celular e continue respirando com os sons, por cima da sua música se quiser.
+    • Quatro ritmos: respiração quadrada, 4-7-8, respiração ressonante (5,5 inspirando, 5,5 expirando) e o suspiro com inspiração dupla.
+    • Seus próprios ritmos: ajuste inspirar, segurar, expirar e segurar em meios segundos, dê um nome e guarde até 10. Personalizar começa um a partir de um ritmo pronto.
+    • Duração em minutos ou em ciclos; o último ciclo sempre termina com uma expiração.
+    • Uma preparação opcional de 3 segundos antes da primeira respiração.
+    • Bloqueie o celular e continue: os sons mantêm o ritmo, por cima da sua música se quiser, com pausar e parar na tela de bloqueio e no fone de ouvido.
+    • Pause, pare com Desfazer, ou toque na forma para pausar. Se o celular fechar o app no meio de uma sessão, ela volta pausada onde você estava.
+    • Uma barra no lugar da forma, se preferir, e sempre com Reduzir movimento.
 
-    Funciona com leitores de tela, texto grande e Reduzir movimento. Sem sequências, sem lembretes, sem cadastro.
+    Funciona com o TalkBack, texto grande e Reduzir movimento, nos temas claro, escuro e do sistema. Em português, inglês e espanhol. Funciona offline.
+
+    Sem sequências, sem lembretes, sem cadastro.
 es:
   title: "Respirar: Respiración Cuadrada"
   short: "Respiración cuadrada, 4-7-8 y tus ritmos, con sonidos suaves y pantalla apagada."
   full: |-
-    Respirar guía un ritmo de respiración con una forma que crece y se encoge, sonidos suaves y una vibración ligera. La respiración cuadrada (4 inhalando, 4 sosteniendo, 4 exhalando, 4 sosteniendo) empieza con un toque.
+    Respirar marca el ritmo de tu respiración: una forma crece mientras inhalas, se detiene mientras sostienes y se encoge mientras exhalas, con sonidos suaves y una vibración ligera en cada cambio. La respiración cuadrada (4 inhalando, 4 sosteniendo, 4 exhalando, 4 sosteniendo) ya está lista al abrirla y empieza con un toque.
 
-    También 4-7-8, respiración resonante (5,5 inhalando, 5,5 exhalando), el suspiro con doble inhalación y ritmos que crees tú. Elige la duración en minutos o respiraciones. Bloquea el teléfono y sigue respirando con los sonidos, sobre tu música si quieres.
+    • Cuatro ritmos: respiración cuadrada, 4-7-8, respiración resonante (5,5 inhalando, 5,5 exhalando) y el suspiro con doble inhalación.
+    • Tus propios ritmos: ajusta inhalar, sostener, exhalar y sostener en medios segundos, ponles nombre y guarda hasta 10. Personalizar crea uno a partir de un ritmo listo.
+    • Duración en minutos o en ciclos; el último ciclo siempre termina con una exhalación.
+    • Una preparación opcional de 3 segundos antes de la primera respiración.
+    • Bloquea el teléfono y sigue: los sonidos marcan el ritmo, sobre tu música si quieres, con pausar y detener en la pantalla de bloqueo y en los audífonos.
+    • Pausa, detén con Deshacer, o toca la forma para pausar. Si el teléfono cierra la app a mitad de una sesión, vuelve en pausa donde estabas.
+    • Una barra en lugar de la forma si lo prefieres, y siempre con Reducir movimiento.
 
-    Funciona con lectores de pantalla, texto grande y Reducir movimiento. Sin rachas, sin recordatorios, sin registro.
+    Funciona con TalkBack, texto grande y Reducir movimiento, en los temas claro, oscuro y del sistema. En español, inglés y portugués. Funciona sin conexión.
+
+    Sin rachas, sin recordatorios, sin registro.

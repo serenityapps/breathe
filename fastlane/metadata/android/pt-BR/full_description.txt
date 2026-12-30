@@ -1,8 +1,16 @@
-O Respirar guia um ritmo de respiração com uma forma que cresce e diminui, sons suaves e uma vibração leve. A respiração quadrada (4 inspirando, 4 segurando, 4 expirando, 4 segurando) começa com um toque.
+O Respirar marca o ritmo da sua respiração: uma forma cresce enquanto você inspira, para enquanto você segura e diminui enquanto você expira, com sons suaves e uma vibração leve a cada mudança. A respiração quadrada (4 inspirando, 4 segurando, 4 expirando, 4 segurando) já vem pronta e começa com um toque.
 
-Também 4-7-8, respiração ressonante (5,5 inspirando, 5,5 expirando), o suspiro com inspiração dupla e ritmos criados por você. Escolha a duração em minutos ou respirações. Bloqueie o celular e continue respirando com os sons, por cima da sua música se quiser.
+• Quatro ritmos: respiração quadrada, 4-7-8, respiração ressonante (5,5 inspirando, 5,5 expirando) e o suspiro com inspiração dupla.
+• Seus próprios ritmos: ajuste inspirar, segurar, expirar e segurar em meios segundos, dê um nome e guarde até 10. Personalizar começa um a partir de um ritmo pronto.
+• Duração em minutos ou em ciclos; o último ciclo sempre termina com uma expiração.
+• Uma preparação opcional de 3 segundos antes da primeira respiração.
+• Bloqueie o celular e continue: os sons mantêm o ritmo, por cima da sua música se quiser, com pausar e parar na tela de bloqueio e no fone de ouvido.
+• Pause, pare com Desfazer, ou toque na forma para pausar. Se o celular fechar o app no meio de uma sessão, ela volta pausada onde você estava.
+• Uma barra no lugar da forma, se preferir, e sempre com Reduzir movimento.
 
-Funciona com leitores de tela, texto grande e Reduzir movimento. Sem sequências, sem lembretes, sem cadastro.
+Funciona com o TalkBack, texto grande e Reduzir movimento, nos temas claro, escuro e do sistema. Em português, inglês e espanhol. Funciona offline.
+
+Sem sequências, sem lembretes, sem cadastro.
 
 Parte do serenityapps:
 • Código aberto: o código é público em https://github.com/serenityapps/breathe

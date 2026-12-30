@@ -1,8 +1,16 @@
-Breathe guides a breathing pattern with a shape that grows and shrinks, soft sounds and a light vibration. Box breathing (4 in, 4 hold, 4 out, 4 hold) starts in one tap.
+Breathe paces a breathing pattern for you: a shape grows as you breathe in, rests while you hold and shrinks as you breathe out, with soft sounds and a light vibration at each change. Box breathing (4 in, 4 hold, 4 out, 4 hold) is ready when you open it and starts in one tap.
 
-Also 4-7-8, resonant breathing (5.5 in, 5.5 out), the double-inhale sigh, and patterns you make yourself. Set a length in minutes or breaths. Lock your phone and keep breathing with the sounds, over your music if you like.
+• Four patterns: box breathing, 4-7-8, resonant breathing (5.5 in, 5.5 out) and the double-inhale sigh.
+• Your own patterns: set in, hold, out and hold in half seconds, give them a name and keep up to 10. Customize starts one from a preset.
+• A length in minutes or in cycles; the last cycle always ends with a breath out.
+• An optional 3-second "Get ready" before the first breath.
+• Lock your phone and keep going: the sounds keep the pace, over your music if you like, with pause and stop on the lock screen and your headset.
+• Pause, stop with Undo, or tap the shape to pause. If the phone closes the app mid-session, it comes back paused where you were.
+• A bar instead of the shape if you prefer, and always with Reduce Motion.
 
-Works with screen readers, large text and Reduce Motion. No streaks, no reminders, no sign-up.
+Works with TalkBack, large text and Reduce Motion, in light, dark and system themes. In English, Portuguese and Spanish. Works offline.
+
+No streaks, no reminders, no sign-up.
 
 Part of serenityapps:
 • Open source: the code is public at https://github.com/serenityapps/breathe

@@ -1,8 +1,16 @@
-Respirar guía un ritmo de respiración con una forma que crece y se encoge, sonidos suaves y una vibración ligera. La respiración cuadrada (4 inhalando, 4 sosteniendo, 4 exhalando, 4 sosteniendo) empieza con un toque.
+Respirar marca el ritmo de tu respiración: una forma crece mientras inhalas, se detiene mientras sostienes y se encoge mientras exhalas, con sonidos suaves y una vibración ligera en cada cambio. La respiración cuadrada (4 inhalando, 4 sosteniendo, 4 exhalando, 4 sosteniendo) ya está lista al abrirla y empieza con un toque.
 
-También 4-7-8, respiración resonante (5,5 inhalando, 5,5 exhalando), el suspiro con doble inhalación y ritmos que crees tú. Elige la duración en minutos o respiraciones. Bloquea el teléfono y sigue respirando con los sonidos, sobre tu música si quieres.
+• Cuatro ritmos: respiración cuadrada, 4-7-8, respiración resonante (5,5 inhalando, 5,5 exhalando) y el suspiro con doble inhalación.
+• Tus propios ritmos: ajusta inhalar, sostener, exhalar y sostener en medios segundos, ponles nombre y guarda hasta 10. Personalizar crea uno a partir de un ritmo listo.
+• Duración en minutos o en ciclos; el último ciclo siempre termina con una exhalación.
+• Una preparación opcional de 3 segundos antes de la primera respiración.
+• Bloquea el teléfono y sigue: los sonidos marcan el ritmo, sobre tu música si quieres, con pausar y detener en la pantalla de bloqueo y en los audífonos.
+• Pausa, detén con Deshacer, o toca la forma para pausar. Si el teléfono cierra la app a mitad de una sesión, vuelve en pausa donde estabas.
+• Una barra en lugar de la forma si lo prefieres, y siempre con Reducir movimiento.
 
-Funciona con lectores de pantalla, texto grande y Reducir movimiento. Sin rachas, sin recordatorios, sin registro.
+Funciona con TalkBack, texto grande y Reducir movimiento, en los temas claro, oscuro y del sistema. En español, inglés y portugués. Funciona sin conexión.
+
+Sin rachas, sin recordatorios, sin registro.
 
 Parte de serenityapps:
 • Código abierto: el código es público en https://github.com/serenityapps/breathe
