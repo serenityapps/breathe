@@ -141,8 +141,8 @@ exist yet; this code was built in a local repo and is pushed when the maintainer
   phone) need a device; nothing here has run on one.
 - **BRE-P3 (feel check, maintainer):** the kit's tones are soft bells (in C5, out G4, hold E5), not sliding
   "rising" and "falling" tones as F7 words it; whether they feel calm is for the protocol run on a phone.
-- **Size budget:** `size_budget_kb` is units' value (17,570) until the first CI `build-android` run measures
-  breathe's own APK (no Android SDK where this was scaffolded).
+- **Size budget:** 20,714 KB, the first measured arm64-v8a release APK (18,831 KB on CI, PR 1, Dec 30) + 10 %
+  (spec §8.4). The spec estimated 11,000 KB; SoLoud and Play Billing account for the difference.
 - **BRE-6 perf profile:** the scripted frame profile in `docs/perf.md` needs an emulator or device (none here).
 - **CI:** not run yet (no GitHub repo). `kit/apps.yaml` lists only units; adding `{repo: breathe, state: building}`
   is a kit PR for later.

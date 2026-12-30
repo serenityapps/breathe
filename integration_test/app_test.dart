@@ -57,7 +57,13 @@ void main() {
     expect(cues.schedules, isNotEmpty);
     // The lead-in is silent; the first breath in is cued 3 s after Start.
     expect(cues.schedules.first.first.sound, BreathCueSound.rise);
-    expect(cues.schedules.first.first.offset, const Duration(seconds: 3));
+    // Offsets count from the clock's position when the cues are planned, and
+    // on the real clock that is a few milliseconds after Start, so this check
+    // allows 50 ms (the exact offset is checked on a fake clock in the widget
+    // tests).
+    final first = cues.schedules.first.first.offset;
+    expect(first, lessThanOrEqualTo(const Duration(seconds: 3)));
+    expect(first, greaterThan(const Duration(milliseconds: 2950)));
 
     // BRE-6: the session screen (F4, F6, F12). Real time, so only coarse
     // checks; the exact timing is in the widget tests on a fake clock.

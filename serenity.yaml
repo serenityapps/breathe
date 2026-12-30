@@ -5,10 +5,9 @@ id: org.serenityapps.breathe
 network: false
 haptics: true             # the phase-change tick follows core's Haptics row (breathe.md F8, Q1)
 locales: [en, pt, es]
-# Provisional: units' budget (15,972 KB measured with Play Billing + 10 %). breathe.md §8.4 replaces it with
-# breathe's first measured arm64-v8a release APK + 10 % at BRE-1's first CI build-android run (no Android SDK in
-# the session that scaffolded the app).
-size_budget_kb: {apk_arm64: 17570}
+# breathe's first measured arm64-v8a release APK (18,831 KB, CI build-android on PR 1, 2026-12-30) + 10 %
+# (breathe.md §8.4). Larger than the spec's 11,000 KB estimate: SoLoud and Play Billing are both in.
+size_budget_kb: {apk_arm64: 20714}
 permissions:              # only permissions NOT derived from other keys (§6 table)
   android: []
   ios: []
