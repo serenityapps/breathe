@@ -1,0 +1,23 @@
+# Managed by serenity_tool sync (kit templates/app/analysis_options.yaml, ENGINEERING §2); edits go to the kit.
+include: package:very_good_analysis/analysis_options.yaml   # in dev_dependencies; sync adds it at the kit lock's version
+
+analyzer:
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+  errors:
+    discarded_futures: error          # both are lints in very_good_analysis; errors here (ENGINEERING §2)
+    unawaited_futures: error
+    missing_required_param: error
+    missing_return: error
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - lib/l10n/**
+    - "**/*.g.dart"
+
+linter:
+  rules:
+    public_member_api_docs: false   # apps only; on in serenity_ui and serenity_core

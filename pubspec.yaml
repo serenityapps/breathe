@@ -1,0 +1,75 @@
+name: breathe
+description: Breathing timer with box breathing. Part of serenityapps.
+publish_to: none
+version: 0.1.0+10000
+
+environment:
+  sdk: ^3.14.0
+  flutter: 3.50.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.3
+  serenity_audio:
+    git:
+      url: https://github.com/serenityapps/kit
+      ref: a9835ee870611845940c03b50670082a194f1b60 # kit 0.3.0 main
+      path: packages/serenity_audio
+  serenity_billing:
+    git:
+      url: https://github.com/serenityapps/kit
+      ref: a9835ee870611845940c03b50670082a194f1b60 # kit 0.3.0 main
+      path: packages/serenity_billing
+  serenity_core:
+    git:
+      url: https://github.com/serenityapps/kit
+      ref: a9835ee870611845940c03b50670082a194f1b60 # kit 0.3.0 main
+      path: packages/serenity_core
+  serenity_time:
+    git:
+      url: https://github.com/serenityapps/kit
+      ref: a9835ee870611845940c03b50670082a194f1b60 # kit 0.3.0 main
+      path: packages/serenity_time
+  serenity_ui:
+    git:
+      url: https://github.com/serenityapps/kit
+      ref: a9835ee870611845940c03b50670082a194f1b60 # kit 0.3.0 main
+      path: packages/serenity_ui
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  serenity_test:
+    git:
+      url: https://github.com/serenityapps/kit
+      ref: a9835ee870611845940c03b50670082a194f1b60 # kit 0.3.0 main
+      path: packages/serenity_test
+  serenity_tool:
+    git:
+      url: https://github.com/serenityapps/kit
+      ref: a9835ee870611845940c03b50670082a194f1b60 # kit 0.3.0 main
+      path: packages/serenity_tool
+  very_good_analysis: ^10.3.0
+
+flutter:
+  # Plugins build through CocoaPods: the kit's managed ios/Podfile carries audio_session's compile switch, and
+  # the kit hasn't verified the SwiftPM route for it yet (PLATFORM §6, ARC-13). With SwiftPM on, Flutter mixes both
+  # and the iOS build fails ("sandbox is not in sync with the Podfile.lock").
+  config:
+    enable-swift-package-manager: false
+  generate: true
+  uses-material-design: false
+  assets:
+    - assets/sounds/breathe_in.wav
+    - assets/sounds/breathe_out.wav
+    - assets/sounds/breathe_hold.wav
+
+hooks:
+  user_defines:
+    flutter_soloud:
+      no_xiph_libs: true

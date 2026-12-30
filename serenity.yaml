@@ -1,0 +1,34 @@
+# The app's contract with the platform: read by serenity_tool check, policy and sync (roadmap specs/PLATFORM.md §6).
+# breathe.md §8.4. Keys left at their defaults are listed so every switch is visible.
+kind: app
+id: org.serenityapps.breathe
+network: false
+haptics: true             # the phase-change tick follows core's Haptics row (breathe.md F8, Q1)
+locales: [en, pt, es]
+# breathe's first measured arm64-v8a release APK (18,831 KB, CI build-android on PR 1, 2026-12-30) + 10 %
+# (breathe.md §8.4). Larger than the spec's 11,000 KB estimate: SoLoud and Play Billing are both in.
+size_budget_kb: {apk_arm64: 20714}
+permissions:              # only permissions NOT derived from other keys (§6 table)
+  android: []
+  ios: []
+capabilities: [audio, time]  # breathe.md §8.4: sound cues through serenity_audio (BRE-3)
+android:
+  foreground_services: []
+  exact_alarm: none
+  tiles: []
+  components: []
+  remove: {permissions: [], components: []}
+ios:
+  background_modes: []
+  app_group: null
+  time_sensitive: false
+# breathe.md §8.4: sync derives FGS mediaPlayback, WAKE_LOCK, the iOS audio background mode and AudioServiceActivity
+# (BRE-7: cues with the screen off).
+audio: {background: true, speech: false}
+notify: {system_changes: false}
+files: {incoming: [], open_with: []}
+backup: {exclude: []}
+homewidget: {android: [], ios: []}
+tests: {runner: flutter, system_events: false, android_unit: false}
+supporter: {card: true}
+app_lock: false

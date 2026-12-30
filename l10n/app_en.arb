@@ -1,0 +1,623 @@
+{
+  "@@locale": "en",
+  "appTitle": "Breathe",
+  "@appTitle": {
+    "description": "The app's name, shown as the title of the home screen."
+  },
+  "presetBox": "Box",
+  "@presetBox": {
+    "description": "Chip on Home for box breathing (4-4-4-4). Short."
+  },
+  "preset478": "4-7-8",
+  "@preset478": {
+    "description": "Chip on Home for the 4-7-8 pattern. Short."
+  },
+  "presetResonant": "Resonant",
+  "@presetResonant": {
+    "description": "Chip on Home for resonant breathing (5.5 in, 5.5 out). Short."
+  },
+  "presetSigh": "Sigh",
+  "@presetSigh": {
+    "description": "Chip on Home for the double-inhale sigh. Short."
+  },
+  "presetCustom": "Custom",
+  "@presetCustom": {
+    "description": "Chip on Home that opens the user's own patterns."
+  },
+  "patternBox": "Box breathing",
+  "@patternBox": {
+    "description": "Name of the box breathing pattern on its card and in the session."
+  },
+  "pattern478": "4-7-8 breathing",
+  "@pattern478": {
+    "description": "Name of the 4-7-8 pattern on its card and in the session."
+  },
+  "patternResonant": "Resonant breathing",
+  "@patternResonant": {
+    "description": "Name of the resonant pattern on its card and in the session."
+  },
+  "patternSigh": "Double-inhale sigh",
+  "@patternSigh": {
+    "description": "Name of the sigh pattern: in, a second short in, a long out. No health claims."
+  },
+  "patternCustomUnnamed": "My pattern",
+  "@patternCustomUnnamed": {
+    "description": "Name shown for a custom pattern saved without a name."
+  },
+  "phaseTextIn": "In {seconds}",
+  "@phaseTextIn": {
+    "description": "One step of a pattern's phase text, e.g. \"In 4\". seconds is already formatted for the locale (\"5.5\", \"5,5\").",
+    "placeholders": {
+      "seconds": {
+        "type": "String",
+        "example": "4"
+      }
+    }
+  },
+  "phaseTextTopUp": "In again {seconds}",
+  "@phaseTextTopUp": {
+    "description": "The sigh's second, short breath in, in the phase text.",
+    "placeholders": {
+      "seconds": {
+        "type": "String",
+        "example": "1"
+      }
+    }
+  },
+  "phaseTextHold": "Hold {seconds}",
+  "@phaseTextHold": {
+    "description": "A hold step in the phase text, e.g. \"Hold 4\".",
+    "placeholders": {
+      "seconds": {
+        "type": "String",
+        "example": "4"
+      }
+    }
+  },
+  "phaseTextOut": "Out {seconds}",
+  "@phaseTextOut": {
+    "description": "A breath-out step in the phase text, e.g. \"Out 4\".",
+    "placeholders": {
+      "seconds": {
+        "type": "String",
+        "example": "4"
+      }
+    }
+  },
+  "phaseTextSeparator": " · ",
+  "@phaseTextSeparator": {
+    "description": "Goes between the steps of the phase text: \"In 4 · Hold 4 · Out 4\". Keep the spaces."
+  },
+  "breathsPerMinute": "{value} breaths per minute",
+  "@breathsPerMinute": {
+    "description": "Under the phase text: cycles per minute, already formatted (\"3.75\").",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "3.75"
+      }
+    }
+  },
+  "lengthLabel": "Length",
+  "@lengthLabel": {
+    "description": "Label of the session length control on Home."
+  },
+  "lengthModeLabel": "Length in",
+  "@lengthModeLabel": {
+    "description": "Screen-reader label of the Minutes / Cycles choice."
+  },
+  "lengthMinutes": "Minutes",
+  "@lengthMinutes": {
+    "description": "Choice: set the length in minutes."
+  },
+  "lengthCycles": "Cycles",
+  "@lengthCycles": {
+    "description": "Choice: set the length in breathing cycles."
+  },
+  "minutesValue": "{count} min",
+  "@minutesValue": {
+    "description": "The length stepper's value in minutes, short (\"4 min\").",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "cyclesValue": "{count, plural, =1{1 cycle} other{{count} cycles}}",
+  "@cyclesValue": {
+    "description": "A number of breathing cycles (\"15 cycles\").",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "15"
+      }
+    }
+  },
+  "planSummary": "{cycles} · {time}",
+  "@planSummary": {
+    "description": "What Start will run: the cycles and the breathing time (\"15 cycles · 3:56\").",
+    "placeholders": {
+      "cycles": {
+        "type": "String",
+        "example": "15 cycles"
+      },
+      "time": {
+        "type": "String",
+        "example": "3:56"
+      }
+    }
+  },
+  "planSummarySpoken": "{cycles}, {time}",
+  "@planSummarySpoken": {
+    "description": "The same for screen readers (\"15 cycles, 3 minutes 56 seconds\").",
+    "placeholders": {
+      "cycles": {
+        "type": "String",
+        "example": "15 cycles"
+      },
+      "time": {
+        "type": "String",
+        "example": "3 minutes 56 seconds"
+      }
+    }
+  },
+  "startButton": "Start",
+  "@startButton": {
+    "description": "The primary button on Home that starts the session."
+  },
+  "editorTitle": "New pattern",
+  "@editorTitle": {
+    "description": "Title of the sheet that makes a custom pattern."
+  },
+  "stepIn": "Breathe in",
+  "@stepIn": {
+    "description": "Editor row: how long to breathe in."
+  },
+  "stepHoldFull": "Hold (full)",
+  "@stepHoldFull": {
+    "description": "Editor row: how long to hold after breathing in."
+  },
+  "stepOut": "Breathe out",
+  "@stepOut": {
+    "description": "Editor row: how long to breathe out."
+  },
+  "stepHoldEmpty": "Hold (empty)",
+  "@stepHoldEmpty": {
+    "description": "Editor row: how long to hold after breathing out."
+  },
+  "secondsValue": "{seconds} s",
+  "@secondsValue": {
+    "description": "A step length in the editor, formatted for the locale (\"5.5 s\").",
+    "placeholders": {
+      "seconds": {
+        "type": "String",
+        "example": "5.5"
+      }
+    }
+  },
+  "secondsSpoken": "{seconds} seconds",
+  "@secondsSpoken": {
+    "description": "The same for screen readers (\"5.5 seconds\").",
+    "placeholders": {
+      "seconds": {
+        "type": "String",
+        "example": "5.5"
+      }
+    }
+  },
+  "editorPreview": "Cycle {seconds} s · {bpm} breaths per minute",
+  "@editorPreview": {
+    "description": "Live line under the editor rows.",
+    "placeholders": {
+      "seconds": {
+        "type": "String",
+        "example": "12"
+      },
+      "bpm": {
+        "type": "String",
+        "example": "5"
+      }
+    }
+  },
+  "editorSave": "Save",
+  "@editorSave": {
+    "description": "Saves the new pattern."
+  },
+  "editorCancel": "Cancel",
+  "@editorCancel": {
+    "description": "Closes the editor without saving."
+  },
+  "customListTitle": "Your patterns",
+  "@customListTitle": {
+    "description": "Title of the sheet with the user's own patterns."
+  },
+  "customNew": "New pattern",
+  "@customNew": {
+    "description": "Button in the list that opens the editor."
+  },
+  "customLimit": "You have 10 patterns, the most there is room for.",
+  "@customLimit": {
+    "description": "Shown instead of New pattern when 10 are saved."
+  },
+  "customSaveFailed": "Couldn’t save the pattern.",
+  "@customSaveFailed": {
+    "description": "Cause line when a custom pattern could not be saved."
+  },
+  "tryAgain": "Try again.",
+  "@tryAgain": {
+    "description": "Next step after a failed save."
+  },
+  "phaseGetReady": "Get ready",
+  "@phaseGetReady": {
+    "description": "Session label during the 3 s lead-in before the first breath."
+  },
+  "phaseIn": "Breathe in",
+  "@phaseIn": {
+    "description": "Session label while breathing in."
+  },
+  "phaseTopUp": "A little more",
+  "@phaseTopUp": {
+    "description": "Session label for the sigh's second, short breath in on top of a full one."
+  },
+  "phaseHold": "Hold",
+  "@phaseHold": {
+    "description": "Session label while holding (full or empty)."
+  },
+  "phaseOut": "Breathe out",
+  "@phaseOut": {
+    "description": "Session label while breathing out."
+  },
+  "phaseAnnouncement": "{phase}, {duration}",
+  "@phaseAnnouncement": {
+    "description": "What a screen reader says once when a phase starts (\"Breathe in, 4 seconds\").",
+    "placeholders": {
+      "phase": {
+        "type": "String",
+        "example": "Breathe in"
+      },
+      "duration": {
+        "type": "String",
+        "example": "4 seconds"
+      }
+    }
+  },
+  "countdownSpoken": "{time} left in {phase}, cycle {cycle} of {cycles}",
+  "@countdownSpoken": {
+    "description": "The countdown as a screen reader reads it on focus (\"3 seconds left in Breathe in, cycle 2 of 15\").",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "3 seconds"
+      },
+      "phase": {
+        "type": "String",
+        "example": "Breathe in"
+      },
+      "cycle": {
+        "type": "int",
+        "example": "2"
+      },
+      "cycles": {
+        "type": "int",
+        "example": "15"
+      }
+    }
+  },
+  "countdownSpokenLeadIn": "{time} left in {phase}",
+  "@countdownSpokenLeadIn": {
+    "description": "The countdown during the lead-in (\"2 seconds left in Get ready\").",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "2 seconds"
+      },
+      "phase": {
+        "type": "String",
+        "example": "Get ready"
+      }
+    }
+  },
+  "cycleOf": "Cycle {cycle} of {cycles}",
+  "@cycleOf": {
+    "description": "Which cycle is running (\"Cycle 2 of 15\").",
+    "placeholders": {
+      "cycle": {
+        "type": "int",
+        "example": "2"
+      },
+      "cycles": {
+        "type": "int",
+        "example": "15"
+      }
+    }
+  },
+  "timeLeftShort": "{time} left",
+  "@timeLeftShort": {
+    "description": "Time left in the whole session, as m:ss (\"3:12 left\").",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "3:12"
+      }
+    }
+  },
+  "pausedLabel": "Paused",
+  "@pausedLabel": {
+    "description": "Shown while the session is paused by the user."
+  },
+  "pausedRestored": "Picked up where you left off",
+  "@pausedRestored": {
+    "description": "Shown, paused, when a session comes back after the phone closed the app."
+  },
+  "pausedInterrupted": "Paused: call",
+  "@pausedInterrupted": {
+    "description": "Paused because a call or another app took the sound."
+  },
+  "pausedNoisy": "Paused: headphones unplugged",
+  "@pausedNoisy": {
+    "description": "Paused because headphones were unplugged."
+  },
+  "soundsOffNotice": "Sounds are off, so the screen stays on",
+  "@soundsOffNotice": {
+    "description": "Session note when the cue volume is 0."
+  },
+  "doneSummary": "Done · {time} · {cycles}",
+  "@doneSummary": {
+    "description": "The end state: breathing time and cycles (\"Done · 3:56 · 15 cycles\"). No score.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "3:56"
+      },
+      "cycles": {
+        "type": "String",
+        "example": "15 cycles"
+      }
+    }
+  },
+  "stoppedSummary": "Stopped · {time}",
+  "@stoppedSummary": {
+    "description": "Shown after Stop: the breathing time so far (\"Stopped · 1:10\"). Nothing else.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "1:10"
+      }
+    }
+  },
+  "againButton": "Again",
+  "@againButton": {
+    "description": "Starts the same pattern and length again from the end state."
+  },
+  "stoppedToast": "Stopped",
+  "@stoppedToast": {
+    "description": "Toast after Stop."
+  },
+  "stoppedToastAnnouncement": "Stopped. Undo available",
+  "@stoppedToastAnnouncement": {
+    "description": "What a screen reader says for the Stop toast."
+  },
+  "undoButton": "Undo",
+  "@undoButton": {
+    "description": "Toast action that undoes Stop."
+  },
+  "settingsSessionSection": "Session",
+  "@settingsSessionSection": {
+    "description": "Settings section header above the app's own rows (sound cues and, later, guide, lead-in, keep screen on)."
+  },
+  "soundCues": "Sound cues",
+  "@soundCues": {
+    "description": "Settings row and volume slider label: the volume of the in, hold and out sounds; 0% turns them off."
+  },
+  "soundCuesTestLabel": "Test sound cues",
+  "@soundCuesTestLabel": {
+    "description": "Screen-reader label of the Test button beside the Sound cues slider; it plays one cue at the chosen volume."
+  },
+  "soundCuesOffNote": "Off. The screen stays on during a session.",
+  "@soundCuesOffNote": {
+    "description": "Note under the Sound cues slider at 0%: with no sound, sessions keep the screen on instead of running with it off."
+  },
+  "soundUnavailableNote": "Sound isn’t available right now",
+  "@soundUnavailableNote": {
+    "description": "Note under the Sound cues slider when Test couldn't play (the device's audio didn't start)."
+  },
+  "soundUnavailableNotice": "Sound isn’t available, so the screen stays on",
+  "@soundUnavailableNotice": {
+    "description": "Session note when sound cues are on but the device's audio didn't start; the session runs as with sounds off."
+  },
+  "mediaTitle": "{pattern} · {phase}",
+  "@mediaTitle": {
+    "description": "First line on the lock screen and in the media notification while a session runs, e.g. 'Box breathing · Breathe out'.",
+    "placeholders": {
+      "pattern": {
+        "type": "String",
+        "example": "Box breathing"
+      },
+      "phase": {
+        "type": "String",
+        "example": "Breathe out"
+      }
+    }
+  },
+  "playbackChannel": "Breathing sessions",
+  "@playbackChannel": {
+    "description": "Name of the Android notification channel of the session's media notification, shown in the system's notification settings."
+  },
+  "mediaPlay": "Resume",
+  "@mediaPlay": {
+    "description": "Content description of the lock screen / notification button that resumes a paused session."
+  },
+  "mediaPause": "Pause",
+  "@mediaPause": {
+    "description": "Content description of the lock screen / notification button that pauses the session."
+  },
+  "mediaStop": "Stop",
+  "@mediaStop": {
+    "description": "Content description of the lock screen / notification button that stops the session."
+  },
+  "backgroundUnavailableNotice": "The screen stays on so the sounds keep playing",
+  "@backgroundUnavailableNotice": {
+    "description": "Session note when the phone wouldn't let the session play with the screen off (its media session didn't start), so the app keeps the screen on instead."
+  },
+  "editorName": "Name",
+  "@editorName": {
+    "description": "Label of the pattern editor's name field (a custom pattern's own name, shown on Home and in the list)."
+  },
+  "editorNameHelper": "Optional",
+  "@editorNameHelper": {
+    "description": "Line under the pattern editor's name field: a name isn't required."
+  },
+  "editorEditTitle": "Edit pattern",
+  "@editorEditTitle": {
+    "description": "Title of the pattern editor when it edits a saved pattern."
+  },
+  "renameTitle": "Rename",
+  "@renameTitle": {
+    "description": "Title of the sheet that renames a saved pattern."
+  },
+  "customEmpty": "Make your own pattern",
+  "@customEmpty": {
+    "description": "Shown in Your patterns when none is left, above New pattern."
+  },
+  "patternOptions": "Options for {name}",
+  "@patternOptions": {
+    "description": "Screen reader label of a saved pattern's menu button.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Slow 6"
+      }
+    }
+  },
+  "patternEdit": "Edit",
+  "@patternEdit": {
+    "description": "Menu entry: change a saved pattern's steps."
+  },
+  "patternRename": "Rename",
+  "@patternRename": {
+    "description": "Menu entry: change a saved pattern's name."
+  },
+  "patternDelete": "Delete",
+  "@patternDelete": {
+    "description": "Menu entry: delete a saved pattern (Undo follows)."
+  },
+  "patternDeleted": "Deleted {name}",
+  "@patternDeleted": {
+    "description": "Toast after a saved pattern was deleted.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Slow 6"
+      }
+    }
+  },
+  "patternDeletedAnnouncement": "Deleted {name}. Undo available",
+  "@patternDeletedAnnouncement": {
+    "description": "What a screen reader says for the delete toast.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Slow 6"
+      }
+    }
+  },
+  "customizeButton": "Customize",
+  "@customizeButton": {
+    "description": "Button on a preset's card: opens the editor with its steps, saved as a new pattern."
+  },
+  "customizeLabel": "Customize {pattern}",
+  "@customizeLabel": {
+    "description": "Screen reader label of the Customize button.",
+    "placeholders": {
+      "pattern": {
+        "type": "String",
+        "example": "Box breathing"
+      }
+    }
+  },
+  "settingsGuide": "Guide",
+  "@settingsGuide": {
+    "description": "Settings row: how the session shows the breath (a shape or a bar)."
+  },
+  "guideShape": "Shape",
+  "@guideShape": {
+    "description": "Guide choice: the shape that grows and shrinks."
+  },
+  "guideBar": "Bar",
+  "@guideBar": {
+    "description": "Guide choice: a progress bar per phase."
+  },
+  "guideBarForced": "Bar (Reduce Motion is on)",
+  "@guideBarForced": {
+    "description": "Guide row value when the system's reduce-motion setting forces the bar."
+  },
+  "guideForcedNote": "Reduce Motion is on in your phone’s settings, so sessions show the bar.",
+  "@guideForcedNote": {
+    "description": "Under the Guide choices when the system's reduce-motion setting forces the bar."
+  },
+  "settingsLeadIn": "Lead-in",
+  "@settingsLeadIn": {
+    "description": "Settings switch: the 3-second Get ready before the first breath."
+  },
+  "settingsLeadInSubtitle": "3 seconds to get ready before the first breath",
+  "@settingsLeadInSubtitle": {
+    "description": "Under the Lead-in switch."
+  },
+  "settingsKeepScreenOn": "Keep screen on",
+  "@settingsKeepScreenOn": {
+    "description": "Settings switch: keep the screen on during a session."
+  },
+  "settingsKeepScreenOnSubtitle": "During a session. With sound cues off, it always stays on.",
+  "@settingsKeepScreenOnSubtitle": {
+    "description": "Under the Keep screen on switch; with sounds off the screen is held anyway."
+  },
+  "helpSafetyTitle": "Safety",
+  "@helpSafetyTitle": {
+    "description": "Help tip title over the safety line."
+  },
+  "helpSafety": "If you feel dizzy or short of breath, stop and breathe normally. Breathe is a timer, not medical advice.",
+  "@helpSafety": {
+    "description": "The safety line in Help (spec F18). Keep it plain; no health claims."
+  },
+  "helpBox": "Breathe in for 4 seconds, hold for 4, breathe out for 4 and hold for 4, then again.",
+  "@helpBox": {
+    "description": "Help: how box breathing goes, in one line."
+  },
+  "help478": "Breathe in for 4 seconds, hold for 7, then breathe out for 8.",
+  "@help478": {
+    "description": "Help: how 4-7-8 breathing goes, in one line."
+  },
+  "helpResonant": "Breathe in for 5.5 seconds and out for 5.5, with no holds.",
+  "@helpResonant": {
+    "description": "Help: how resonant breathing goes, in one line (the locale's decimal mark)."
+  },
+  "helpSigh": "Breathe in for 2 seconds, then a little more for 1, then breathe out slowly for 6.",
+  "@helpSigh": {
+    "description": "Help: how the double-inhale sigh goes, in one line."
+  },
+  "helpCustomTitle": "Your own patterns",
+  "@helpCustomTitle": {
+    "description": "Help tip title about custom patterns."
+  },
+  "helpCustom": "Custom makes your own: in, hold, out and hold, in half seconds. The Customize button on Box, 4-7-8 and Resonant starts from their steps.",
+  "@helpCustom": {
+    "description": "Help: how to make a custom pattern, naming the Custom chip and the Customize button."
+  },
+  "helpScreenOffTitle": "With the screen off",
+  "@helpScreenOffTitle": {
+    "description": "Help tip title about sessions with the phone locked."
+  },
+  "helpScreenOff": "With sound cues on, you can lock the phone and keep going: the tones keep the pace, and the lock screen shows Pause and Stop. If the sounds stop, your phone may be saving battery: let Breathe run in the background in its battery settings.",
+  "@helpScreenOff": {
+    "description": "Help: sessions with the screen off, and what to do when a battery saver stops the sounds."
+  },
+  "helpNoStreaksTitle": "Why there are no streaks",
+  "@helpNoStreaksTitle": {
+    "description": "Help tip title: why the app keeps no streaks or totals."
+  },
+  "helpNoStreaks": "Breathe keeps no history, streaks or totals, and never sends reminders. Each session stands on its own, and stopping early is fine.",
+  "@helpNoStreaks": {
+    "description": "Help: no history, streaks, totals or reminders (anti-features)."
+  }
+}

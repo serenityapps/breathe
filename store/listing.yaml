@@ -1,0 +1,32 @@
+# Store listing (PLATFORM §7.6). `dart run serenity_tool store` checks the limits and the title lint, appends the
+# kit's org block to every full description and writes fastlane/metadata/. Google Play only for now (breathe.md §1,
+# Q3). Drafts from breathe.md §10; BRE-13 finalizes them. No health claims (breathe.md §5).
+stores: [play]
+
+en:
+  title: "Breathe: Box Breathing Timer"
+  short: "Box breathing, 4-7-8 and your own patterns, with soft cues that work locked."
+  full: |-
+    Breathe guides a breathing pattern with a shape that grows and shrinks, soft sounds and a light vibration. Box breathing (4 in, 4 hold, 4 out, 4 hold) starts in one tap.
+
+    Also 4-7-8, resonant breathing (5.5 in, 5.5 out), the double-inhale sigh, and patterns you make yourself. Set a length in minutes or breaths. Lock your phone and keep breathing with the sounds, over your music if you like.
+
+    Works with screen readers, large text and Reduce Motion. No streaks, no reminders, no sign-up.
+pt:
+  title: "Respirar: Respiração Quadrada"
+  short: "Respiração quadrada, 4-7-8 e seus ritmos, com sons suaves na tela bloqueada."
+  full: |-
+    O Respirar guia um ritmo de respiração com uma forma que cresce e diminui, sons suaves e uma vibração leve. A respiração quadrada (4 inspirando, 4 segurando, 4 expirando, 4 segurando) começa com um toque.
+
+    Também 4-7-8, respiração ressonante (5,5 inspirando, 5,5 expirando), o suspiro com inspiração dupla e ritmos criados por você. Escolha a duração em minutos ou respirações. Bloqueie o celular e continue respirando com os sons, por cima da sua música se quiser.
+
+    Funciona com leitores de tela, texto grande e Reduzir movimento. Sem sequências, sem lembretes, sem cadastro.
+es:
+  title: "Respirar: Respiración Cuadrada"
+  short: "Respiración cuadrada, 4-7-8 y tus ritmos, con sonidos suaves y pantalla apagada."
+  full: |-
+    Respirar guía un ritmo de respiración con una forma que crece y se encoge, sonidos suaves y una vibración ligera. La respiración cuadrada (4 inhalando, 4 sosteniendo, 4 exhalando, 4 sosteniendo) empieza con un toque.
+
+    También 4-7-8, respiración resonante (5,5 inhalando, 5,5 exhalando), el suspiro con doble inhalación y ritmos que crees tú. Elige la duración en minutos o respiraciones. Bloquea el teléfono y sigue respirando con los sonidos, sobre tu música si quieres.
+
+    Funciona con lectores de pantalla, texto grande y Reducir movimiento. Sin rachas, sin recordatorios, sin registro.
