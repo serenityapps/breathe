@@ -1,6 +1,7 @@
 import 'package:breathe/domain/models/breath_pattern.dart';
 import 'package:breathe/l10n/app_localizations.dart';
 import 'package:breathe/ui/core/pattern_labels.dart';
+import 'package:breathe/ui/core/word_safe_stepper.dart';
 import 'package:breathe/ui/editor/view_models/editor_view_model.dart';
 import 'package:flutter/widgets.dart';
 import 'package:serenity_core/serenity_core.dart';
@@ -29,7 +30,8 @@ Future<BreathPattern?> showPatternEditor(
 }
 
 /// The editor's rows: the name field, In, Hold, Out, Hold with 0.5 s
-/// steppers, the live cycle line, Save and Cancel.
+/// steppers (labels above the buttons when a word wouldn't fit beside
+/// them), the live cycle line, Save and Cancel.
 class PatternEditor extends StatelessWidget {
   const PatternEditor({super.key, required this.viewModel});
 
@@ -69,8 +71,11 @@ class PatternEditor extends StatelessWidget {
             for (final kind in EditorViewModel.editable)
               Padding(
                 padding: const EdgeInsets.only(bottom: SerenitySpacing.s),
-                child: Stepper(
+                child: WordSafeStepper(
                   label: _label(l, kind),
+                  siblingLabels: [
+                    for (final k in EditorViewModel.editable) _label(l, k),
+                  ],
                   value: viewModel.msOf(kind),
                   min: EditorViewModel.minOf(kind),
                   max: BreathPattern.maxStepMs,

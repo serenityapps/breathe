@@ -43,6 +43,13 @@ AppDependencies fakeDependencies({
 /// 10 minutes of use, three sessions on two days, installed yesterday.
 Future<Prefs> eligiblePrefs(FakeClock clock) async {
   final prefs = memoryPrefs(appKey: appKey);
+  await eligibleOn(prefs, clock);
+  return prefs;
+}
+
+/// Makes [SupportPromptPolicy] eligible today on [prefs] (memory prefs
+/// write at once, so this holds before the app builds).
+Future<void> eligibleOn(Prefs prefs, FakeClock clock) async {
   final yesterday = clock.now().subtract(const Duration(days: 1)).toLocal();
   final day =
       '${yesterday.year.toString().padLeft(4, '0')}-'
@@ -52,7 +59,6 @@ Future<Prefs> eligiblePrefs(FakeClock clock) async {
   await prefs.write(SupportPromptPolicy.sessionsKey, 3);
   await prefs.write(SupportPromptPolicy.daysKey, 2);
   await prefs.write(SupportPromptPolicy.firstDayKey, day);
-  return prefs;
 }
 
 /// The lock screen's words in English.

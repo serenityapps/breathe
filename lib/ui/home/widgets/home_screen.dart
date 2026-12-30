@@ -5,6 +5,7 @@ import 'package:breathe/domain/models/session_length.dart';
 import 'package:breathe/domain/use_cases/breath_session.dart';
 import 'package:breathe/l10n/app_localizations.dart';
 import 'package:breathe/ui/core/pattern_labels.dart';
+import 'package:breathe/ui/core/word_safe_stepper.dart';
 import 'package:breathe/ui/editor/view_models/editor_view_model.dart';
 import 'package:breathe/ui/editor/widgets/pattern_editor_sheet.dart';
 import 'package:breathe/ui/editor/widgets/rename_sheet.dart';
@@ -28,7 +29,9 @@ class HomeScreen extends StatefulWidget {
   });
 
   final HomeViewModel viewModel;
-  final VoidCallback onOpenSettings;
+
+  /// Shows Settings; completes when it is closed.
+  final Future<void> Function() onOpenSettings;
 
   /// Shows a session on its own screen; completes when it is closed.
   final Future<void> Function(BreathSession session) onOpenSession;
@@ -160,7 +163,11 @@ class _HomeScreenState extends State<HomeScreen> {
       onPointerDown: (_) => _vm.touched(),
       child: SerenityScaffold(
         title: l.appTitle,
-        actions: [SettingsButton(onPressed: widget.onOpenSettings)],
+        actions: [
+          // Settings covers Home like a session or a sheet: no idle moment
+          // (and so no supporter card) behind it.
+          SettingsButton(onPressed: () => _cover(widget.onOpenSettings)),
+        ],
         body: ListenableBuilder(
           listenable: Listenable.merge([_vm, ..._vm.customWrites]),
           builder: (context, _) => Align(
@@ -341,7 +348,7 @@ class _LengthControl extends StatelessWidget {
           onChanged: viewModel.setMode,
         ),
         const SizedBox(height: SerenitySpacing.s),
-        Stepper(
+        WordSafeStepper(
           label: l.lengthLabel,
           value: length.value,
           min: viewModel.minValue,

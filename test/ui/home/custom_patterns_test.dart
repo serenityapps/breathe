@@ -317,4 +317,21 @@ void main() {
       await tester.tap(find.bySemanticsLabel('Options for Calm'));
     },
   );
+  testAppGoldens(
+    'rename sheet',
+    file: 'rename',
+    variants: ValueVariant({GoldenVariant.light, GoldenVariant.dark}),
+    dependencies: () {
+      final d = fakeDependencies();
+      d.patterns.replaceCustom([_custom('a', 5000, name: 'Calm')]).ignore();
+      return d;
+    },
+    act: (tester) async {
+      await tester.tap(find.text('Custom'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.bySemanticsLabel('Options for Calm'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Rename'));
+    },
+  );
 }

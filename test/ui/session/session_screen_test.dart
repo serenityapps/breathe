@@ -14,6 +14,7 @@ import 'package:serenity_test/serenity_test.dart';
 
 import '../../../testing/fakes/fake_dependencies.dart';
 import '../../../testing/goldens.dart';
+import '../../../testing/pseudo/pseudo.dart';
 
 /// Home with [settings] and Box at [cycles] cycles, then Start.
 Future<AppDependencies> _startFromHome(
@@ -320,15 +321,18 @@ void main() {
 
   // Goldens: the shape at 0, 2 and 4 s into a 4 s inhale (F4), the bar
   // guide (F5), paused, and the end state (F12).
-  Future<void> Function(WidgetTester) startAt(Duration at) => (tester) async {
+  Future<void> Function(WidgetTester) startAt(
+    Duration at, {
+    String start = 'Start',
+  }) => (tester) async {
     final d = tester.widget<BreatheApp>(find.byType(BreatheApp)).dependencies;
     // At 2× text Start is below the fold.
     await tester.scrollUntilVisible(
-      find.text('Start'),
+      find.text(start),
       200,
       scrollable: find.byType(Scrollable).first,
     );
-    await tester.tap(find.text('Start'));
+    await tester.tap(find.text(start));
     // Let the page transition finish (frames, not the session's clock).
     for (var i = 0; i < 5; i++) {
       await tester.pump(const Duration(milliseconds: 200));
@@ -405,5 +409,45 @@ void main() {
       await startAt(const Duration(minutes: 4))(tester);
       await tester.pump(const Duration(milliseconds: 400));
     },
+  );
+  // D33: the pseudo-locales on the session screen, 2 s into the inhale.
+  testAppGoldens(
+    'session: pseudo-locale en-XA',
+    file: 'session_pseudo',
+    variants: ValueVariant({GoldenVariant.light, GoldenVariant.light2x}),
+    localizationsDelegates: pseudoDelegates(rtl: false),
+    dependencies: noLeadIn,
+    settle: false,
+    act: startAt(const Duration(seconds: 2), start: pseudo('Start')),
+  );
+  testAppGoldens(
+    'session: pseudo-RTL ar-XB',
+    file: 'session_pseudo_rtl',
+    variants: ValueVariant({GoldenVariant.light}),
+    localizationsDelegates: pseudoDelegates(rtl: true),
+    dependencies: () => noLeadIn(
+      settings: const BreatheSettings(leadIn: false, guide: GuideStyle.bar),
+    ),
+    settle: false,
+    act: startAt(const Duration(seconds: 6), start: pseudo('Start')),
+  );
+  testAppGoldens(
+    'stopped, with the Undo toast',
+    file: 'session_stopped',
+    variants: ValueVariant({GoldenVariant.light, GoldenVariant.dark}),
+    dependencies: noLeadIn,
+    settle: false,
+    act: (tester) async {
+      await startAt(const Duration(seconds: 70))(tester);
+      await tester.tap(find.bySemanticsLabel('Stop'));
+      await tester.pump(const Duration(milliseconds: 400));
+    },
+  );
+  testAppGoldens(
+    'lead-in: Get ready',
+    file: 'session_lead_in',
+    variants: ValueVariant({GoldenVariant.light}),
+    settle: false,
+    act: startAt(const Duration(seconds: 1)),
   );
 }

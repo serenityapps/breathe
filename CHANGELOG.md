@@ -5,7 +5,15 @@ All notable changes to this app are recorded here, following
 
 ## [Unreleased]
 
+### Fixed
+- Settings now counts as covering Home: the supporter card can no longer be marked as seen (and so declined) while
+  Settings is open on top of it (BRE-10).
+- At 2× text on a narrow phone, the pattern editor's rows and Home's Length row put their label on its own line
+  above the − and + buttons instead of breaking it inside a word ("Breath / e in") (BRE-11).
+
 ### Changed
+- The Play listing's full description in en, pt and es now lists what the app does point by point (patterns, your
+  own patterns, length, Get ready, screen off, pause and Undo, the bar guide); still no health claims (BRE-13).
 - iOS plugins build through CocoaPods (`enable-swift-package-manager: false` in pubspec), as the kit's managed
   Podfile expects for audio_session's compile switch; the first CI iOS build failed with both mixed.
 - Kit moved to `a9835ee` (shared workflows 7d0898a, which judge an app's first PR with kit main as the base).

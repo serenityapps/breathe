@@ -10,6 +10,7 @@ import 'package:serenity_ui/serenity_ui.dart';
 
 import '../../../testing/fakes/fake_dependencies.dart';
 import '../../../testing/goldens.dart';
+import '../../../testing/pseudo/pseudo.dart';
 
 Future<void> _openSettings(
   WidgetTester tester,
@@ -282,4 +283,20 @@ void main() {
       await tester.tap(find.text('Help and tips'));
     },
   );
+  // D33: Settings with core's rows in the pseudo-locales.
+  for (final (file, rtl) in [
+    ('settings_pseudo', false),
+    ('settings_pseudo_rtl', true),
+  ]) {
+    testAppGoldens(
+      'Settings: ${rtl ? 'pseudo-RTL ar-XB' : 'pseudo-locale en-XA'}',
+      file: file,
+      variants: ValueVariant({GoldenVariant.light}),
+      localizationsDelegates: pseudoDelegates(rtl: rtl),
+      act: (tester) async {
+        await tester.tap(find.byType(SettingsButton));
+        await tester.pumpAndSettle();
+      },
+    );
+  }
 }
