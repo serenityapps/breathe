@@ -5,6 +5,9 @@ All notable changes to this app are recorded here, following
 
 ## [Unreleased]
 
+### Changed
+- Kit moved to `a9835ee` (shared workflows 7d0898a, which judge an app's first PR with kit main as the base).
+
 ### Added
 - The app, scaffolded from serenityapps/app-template on kit `71d5731`: names Breathe (en) and Respirar (pt, es),
   app id `org.serenityapps.breathe`, the optional one-time supporter purchase through Google Play, Play listing
