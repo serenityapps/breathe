@@ -9,10 +9,12 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:serenity_core/serenity_core.dart';
 import 'package:serenity_test/serenity_test.dart';
+import 'package:serenity_ui/serenity_ui.dart';
 
 import '../../../testing/fakes/fake_cue_player.dart';
 import '../../../testing/fakes/fake_dependencies.dart';
 import '../../../testing/goldens.dart';
+import '../../../testing/pseudo/pseudo.dart';
 
 BreathPattern _custom(String id, int inMs) => BreathPattern.custom(
   id: id,
@@ -339,6 +341,71 @@ void main() {
     file: 'editor',
     act: (tester) async {
       await tester.tap(find.text('Custom'));
+    },
+  );
+  // D33: the pseudo-locales, en-XA (accented, about 40 % longer) and ar-XB
+  // (the same text right to left), core's strings too.
+  testAppGoldens(
+    'home: pseudo-locale en-XA',
+    file: 'home_pseudo',
+    variants: ValueVariant({GoldenVariant.light, GoldenVariant.light2x}),
+    localizationsDelegates: pseudoDelegates(rtl: false),
+  );
+  testAppGoldens(
+    'home: pseudo-RTL ar-XB',
+    file: 'home_pseudo_rtl',
+    variants: ValueVariant({GoldenVariant.light}),
+    localizationsDelegates: pseudoDelegates(rtl: true),
+  );
+  testAppGoldens(
+    'home: the length row at 2× text, label above its buttons',
+    file: 'home_length',
+    variants: ValueVariant({GoldenVariant.light2x}),
+    act: (tester) async {
+      await tester.scrollUntilVisible(
+        find.text('Start'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+    },
+  );
+  testAppGoldens(
+    'home: the supporter card below Start',
+    file: 'home_support',
+    variants: ValueVariant({GoldenVariant.light, GoldenVariant.dark}),
+    dependencies: () {
+      final clock = FakeClock(start: DateTime(2026, 6, 15, 12));
+      final prefs = memoryPrefs(appKey: appKey);
+      final d = fakeDependencies(clock: clock, prefs: prefs);
+      // Memory prefs write at once: eligible before the app builds.
+      eligibleOn(prefs, clock).ignore();
+      return d;
+    },
+    act: (tester) async {
+      final d = tester.widget<BreatheApp>(find.byType(BreatheApp));
+      (d.dependencies.clock as FakeClock).elapse(const Duration(seconds: 2));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(
+        find.byType(SupportCard, skipOffstage: false),
+      );
+    },
+  );
+  testAppGoldens(
+    'pattern editor: pseudo-locale en-XA',
+    file: 'editor_pseudo',
+    variants: ValueVariant({GoldenVariant.light, GoldenVariant.light2x}),
+    localizationsDelegates: pseudoDelegates(rtl: false),
+    act: (tester) async {
+      await tester.tap(find.byType(SerenityChip).last);
+    },
+  );
+  testAppGoldens(
+    'pattern editor: pseudo-RTL ar-XB',
+    file: 'editor_pseudo_rtl',
+    variants: ValueVariant({GoldenVariant.light}),
+    localizationsDelegates: pseudoDelegates(rtl: true),
+    act: (tester) async {
+      await tester.tap(find.byType(SerenityChip).last);
     },
   );
   testAppGoldens(
