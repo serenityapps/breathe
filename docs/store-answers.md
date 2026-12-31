@@ -20,69 +20,179 @@ Not requested: `POST_NOTIFICATIONS` (the media-session notification is exempt, P
 builds `audio_session` without microphone code, ARC-13), location, camera, contacts, health data, exact alarms.
 `serenity.yaml` keeps `permissions: {android: [], ios: []}`: every permission above is derived.
 
-## Google Play: Data safety
+## Google Play Console, step by step
 
-| Question | Answer |
+Checked against Google's Play Console help pages on 2026-12-31. Answer in this order; most forms live under
+**Policy → App content** (older menus: Monitor and improve → Policy and programs → App content). Where the live
+screen's wording differs from what's written here, go by the meaning and fix this file. **Verify** marks the few
+labels Google's help doesn't show.
+
+### 1. Create app (Home → Create app)
+
+| Field | Answer |
 | --- | --- |
-| Does your app collect or share any of the required user data types? | **No**: Breathe's own code collects and sends nothing. Google Play's billing library, used only for the optional purchase, sends diagnostics to Google under Google's own policies. **Verify at store setup** against Play's current Data safety guidance for the Play Billing Library; if Play asks apps to declare its diagnostics, declare exactly what that guidance names (e.g. App info and performance → Diagnostics, collected, not shared, required for the purchase) and change this row, as for units |
-| Is all of the user data collected by your app encrypted in transit? | Not applicable for the app; Google's library sends over HTTPS |
-| Do you provide a way for users to request that their data is deleted? | Not applicable (nothing leaves the phone from the app; uninstalling removes everything) |
-| Data shared with third parties | None by the app |
+| App name | `Breathe: Box Breathing Timer` (the store title; you can change it later, max 30 characters on the listing) |
+| Package name | `org.serenityapps.breathe` (permanent; must match the build exactly) |
+| Default language | English (United States) – en-US |
+| App or game | App |
+| Free or paid | **Free** (permanent: a free app can never become paid; the supporter purchase is an in-app product) |
+| Contact email | your support address (shown publicly on the listing) |
+| Declarations | tick all: Developer Program Policies, US export laws, Play App Signing Terms of Service |
 
-Notes: patterns, lengths, the last pattern and settings stay in the app's preferences on the phone (in Android Auto
-Backup, which the user controls); the running session's snapshot is in backup-excluded storage (SEC-12). The
-supporter card's counters (minutes of use, sessions, days) are kept the same way and never leave the phone. The
-purchase is handled by Google Play; the app only learns that it succeeded. No analytics, ads, crash reporting or
-account. The Play listing's org block says the same ("We collect no data … whose billing library sends diagnostics
-to Google", written by `serenity_tool store`, checked by `test/l10n/store_listing_test.dart`).
+### 2. Privacy policy
 
-## Google Play: other declarations
+`https://github.com/serenityapps/breathe/blob/main/PRIVACY.md`. The same policy is linked inside the app (Settings → Help and about).
 
-| Item | Answer |
+### 3. App access ("Sign-in details" on newer consoles)
+
+Nothing is restricted: no account, no login, no membership, no location lock. Pick the option that says all
+functionality is available without special access (some consoles show it as a **No** to "is any content restricted").
+**Verify** the label.
+
+### 4. Ads
+
+**No, my app does not contain ads.** The supporter card isn't an ad, and the app promotes no other apps.
+
+### 5. Content rating (IARC questionnaire)
+
+1. Email for IARC: your support address.
+2. Category: the one for apps that aren't games, social networks or news/reference (**verify** the exact label; it is
+   the general "all other app types / utility" category).
+3. Answers:
+
+| Question group | Answer |
 | --- | --- |
-| Ads | **No**, the app contains no ads |
-| App access | All functionality is available without special access (no login) |
-| Content rating (IARC questionnaire) | Category "Utility, productivity, communication or other" (**verify** whether the questionnaire offers a closer one for a wellness timer); every content question **No**: no violence, sexuality, language, controlled substances, gambling, user interaction or user-generated content, no sharing of location or personal info; the purchase is a digital tip, not gambling → expected **Everyone / PEGI 3 / USK 0 / ClassInd L** |
-| Target audience and content | General audience, age groups 13 and over only; not in the "Designed for Families" programme. **Verify:** selecting an age group under 13 makes Play's Families policy apply even without the programme, and the Play Billing transport libraries would then need review |
-| Health apps declaration | draft below |
-| Foreground service declaration | draft below |
-| News app / COVID-19 / Government app | No / No / No |
-| Financial features | None |
-| Privacy policy URL | `https://github.com/serenityapps/breathe/blob/main/PRIVACY.md` |
-| Category | Health & Fitness (**verify**: the category alone doesn't make it a health app under Play's policy; Tools is the fallback if review reads the category as a claim) |
-| Contact email | the maintainer's support address (set at store setup) |
+| Violence, sexuality, language, crude humor | No to every question |
+| Alcohol, tobacco, drugs; criminal instruction; hate symbols | No |
+| Gambling, simulated gambling, casinos | No |
+| Users can interact or exchange content (chat, comments, sharing photos, user-generated content) | No |
+| Shares the user's location with others | No |
+| **Digital purchases** (users can buy digital goods in the app) | **Yes**: the optional one-time supporter purchase |
+| Unrestricted internet access (browser, open web content) | No |
 
-### Health apps declaration (draft, R3)
+Expected result: the lowest ratings (ESRB Everyone, PEGI 3, USK All ages, ClassInd All ages), with an
+"In-app purchases" note. Submit, then check the summary.
 
-Play Console → App content → Health apps. The form's current categories could not be read from here; **verify at
-store setup** and pick the closest one, then keep these answers:
+### 6. Target audience and content
 
-- **Health features:** the app is a breathing timer. It paces a breathing pattern the user picks or makes (box
-  breathing, 4-7-8, resonant breathing, a double-inhale sigh, custom patterns) with a moving shape, sounds and a
-  light vibration. Pick the wellness or fitness-type category the form offers, never a medical one: it doesn't
-  diagnose, treat, monitor or manage any condition, and it isn't a medical device.
-- **Health data:** none. It reads no sensor, no heart rate, no Health Connect data, and stores nothing about the
-  user's body or health; only the patterns and settings the user chose.
-- **Claims:** none in the app, the listing or the screenshots (breathe.md §5; `test/l10n/arb_files_test.dart`
-  fails on health-claim words in every string and in the store text).
-- **Safety:** Help and tips opens with F18's line ("If you feel dizzy or short of breath, stop and breathe
-  normally. Breathe is a timer, not medical advice."). If the form or review asks for a disclaimer in the listing
-  too, add that same neutral sentence to `store/listing.yaml`, never a benefit.
+1. **Target age:** tick **13–15**, **16–17** and **18 and over**. Leave **5 and under**, **6–8** and **9–12**
+   unticked. Any group under 13 brings in Google's Families policy (only Families-certified SDKs, extra review),
+   and Google's billing library would then need that review too.
+2. **App details / appeal to children:** if asked whether the store listing could unintentionally appeal to
+   children, answer **No**: the listing has no cartoon characters, toys or child-directed wording. (Answering Yes
+   shows a "Not designed for children" label.)
+3. **Ads:** not shown (no ads).
+4. **Store presence:** Teacher Approved doesn't apply (not for under-13s).
 
-### Foreground service declaration (draft, F9)
+Don't tick "Restrict minor access": it only appears when 18 and over is the sole group.
 
-Play Console → App content → Foreground service permissions → `FOREGROUND_SERVICE_MEDIA_PLAYBACK`:
+### 7. News and magazine apps
 
-- **Task:** playing audio while the screen is off. During a breathing session with sound cues on, the app plays a
-  short tone at each phase (in, out, hold) and a chime at the end, so the user can keep breathing with the phone
-  locked or in a pocket. The media notification shows the pattern, the phase and the time left, with Pause, Resume
-  and Stop; headset buttons work too.
-- **Impact if deferred or interrupted:** the cues would stop or drift mid-session; the pacing is the feature.
-- **When it starts and stops:** only when the user starts, resumes or restarts a session with sound on, while the
-  app is visible; it ends when the session is stopped, finished or closed (1.5 s after the end, so the chime is
-  heard). With sound cues at 0 % no service starts (the screen stays on instead).
-- **Video:** the maintainer records one at store setup: start a 1-minute box breathing session with sound, lock the
-  phone, hear two cycles, show the lock-screen notification, pause and resume from it, stop.
+**No**, not a news app.
+
+### 8. COVID-19 contact tracing and status apps
+
+If the section is still listed: **my app is not a publicly available COVID-19 contact tracing or status app**.
+
+### 9. Data safety
+
+Google requires the form even for apps that collect nothing, and counts data sent by libraries inside the app.
+Breathe's own code sends nothing, but Google Play's billing library (kept for the supporter purchase on
+2026-12-27, "Keep billing, reword text") sends usage and connection diagnostics to Google. Google gives no guidance
+on whether that counts (its SDK Index entry says "Data safety section guidance: Not provided"), so declare it, which
+also matches the listing's line that the billing library sends diagnostics to Google:
+
+| Screen | Question | Answer |
+| --- | --- | --- |
+| Data collection and security | Does your app collect or share any of the required user data types? | **Yes** |
+| | Is all of the user data collected by your app encrypted in transit? | **Yes** |
+| | Which methods of account creation does your app support? | **My app does not allow users to create an account** |
+| | Do you provide a way for users to request that their data be deleted? | **No** (nothing of theirs is stored off the phone; uninstalling removes everything) |
+| Data types | Select the types | only **App info and performance → Diagnostics** |
+| Diagnostics | Collected, shared, or both? | **Collected** (not shared) |
+| | Processed ephemerally? | **No** |
+| | Required or optional? | **Data collection is required** (users can't turn it off) |
+| | Why is it collected? | **App functionality** |
+
+Leave every other type unticked: purchase details stay with Google Play (the payment-service exemption) and the
+app keeps favorites, settings and the purchase flag on the phone only. If Google ever confirms the billing
+library's logging needn't be declared, change the first answer to **No**.
+
+### 10. Government apps
+
+**No.**
+
+### 11. Financial features
+
+**My app doesn't provide any financial features.** (A one-time tip is not a financial feature.)
+
+### 12. Health apps
+
+Tick **Health and fitness → Stress Management, Relaxation, Mental Acuity** and nothing under Medical. On the
+follow-up page, if asked:
+
+- **What it does:** a breathing timer. It paces a breathing pattern the user picks or makes (box breathing, 4-7-8,
+  resonant breathing, a double-inhale sigh, custom patterns) with a moving shape, a full-screen colour, sounds and a
+  light vibration. It doesn't diagnose, treat, monitor or manage any condition and isn't a medical device.
+- **Health data:** none. No sensors, heart rate or Health Connect; it stores only the patterns and settings chosen.
+- **Claims:** none in the app, the listing or the screenshots (`test/l10n/arb_files_test.dart` fails on health-claim
+  words).
+- **Safety:** Help and tips opens with "If you feel dizzy or short of breath, stop and breathe normally. Breathe is a
+  timer, not medical advice." 
+
+### 13. Advertising ID
+
+**No**, the app doesn't use an advertising ID. CI's permission check fails the build if `AD_ID` ever enters the
+manifest, so this stays true.
+
+### 14. Foreground service permissions
+
+Breathe declares one type, **mediaPlayback** (`FOREGROUND_SERVICE_MEDIA_PLAYBACK`). No exact alarm, Health Connect
+or high-risk permission.
+
+| Field | Answer |
+| --- | --- |
+| Feature | Plays the breathing session's sound cues while the screen is off: a short tone at each phase (in, out, hold) and a chime at the end, so the user can keep breathing with the phone locked or in a pocket. The media notification shows the pattern, phase and time left with Pause, Resume and Stop; headset buttons work too |
+| Impact if deferred or interrupted | the cues stop or drift mid-session; the pacing is the feature |
+| When it runs | only when the user starts, resumes or restarts a session with sound on, while the app is visible; it ends when the session stops, finishes or is closed. With sound cues at 0 % no service starts |
+| Video link (required) | an unlisted YouTube video you record: start a 1-minute box breathing session with sound, lock the phone, hear two cycles, show the lock-screen notification, pause and resume from it, stop. Google's rule: playback must be started by the user |
+
+### 15. Store settings (Grow users → Store presence → Store settings)
+
+| Field | Answer |
+| --- | --- |
+| App or game / category | App / **Health and Fitness (Tools if review reads the category as a health claim)** |
+| Tags | up to five from Google's list that describe a breathing or relaxation timer |
+| Email | your support address (required, public) |
+| Website | `https://github.com/serenityapps/breathe` (optional, public) |
+| Phone | leave empty (optional, public) |
+
+### 16. Main store listing
+
+| Item | Where it is |
+| --- | --- |
+| App name, short and full description | `fastlane/metadata/android/<locale>/` (en-US, pt-BR, es-419), written by `serenity_tool store` from `store/listing.yaml`; add pt-BR and es-419 under "Manage translations" |
+| App icon, 512 × 512 PNG | `store/icon-512.png` |
+| Feature graphic, 1024 × 500 (required) | `store/feature-graphic.png` |
+| Phone screenshots (2–8; 4+ at 1080 × 1920 for promotion) | `store/screenshots/<locale>/` |
+
+### 17. In-app product and payments
+
+After the first bundle is uploaded: **Monetize → Products → In-app products → Create product**, ID
+`org.serenityapps.breathe.supporter` (permanent), name "Supporter", your price. Selling needs a **payments profile**
+(Play Console → Setup → Payments profile). On a personal developer account, selling makes Google show your full
+address on the listing; an organization account shows the company's.
+
+### 18. Testing and release
+
+- **Internal testing:** Testing → Internal testing → Testers: create an email list with your own address, save, and
+  open the opt-in link on your phone. The first bundle is uploaded by hand (the GitHub run keeps it as
+  `play-first-upload`); after that, a merged version bump uploads by itself and production waits for your approval
+  in the GitHub run.
+- **Personal account created after 13 Nov 2023:** production needs a closed test with at least **12 testers opted in
+  for 14 days in a row** first, then **Apply for production** on the Dashboard. Organization accounts skip this.
+- **Before production:** every App content section above complete, the listing with the feature graphic and
+  screenshots, and the in-app product active.
 
 ## App Store (when iOS ships)
 
