@@ -250,4 +250,56 @@ class PseudoCoreLocalizations extends CoreLocalizations {
   @override
   String textFieldCharactersLeft(int count) =>
       pseudo(_en.textFieldCharactersLeft(count));
+
+  @override
+  String get color => pseudo(_en.color);
+
+  @override
+  String get colorCustom => pseudo(_en.colorCustom);
+
+  @override
+  String colorCustomName(String color) => pseudo(_en.colorCustomName(color));
+
+  @override
+  String colorFamily(String family) => pseudo(_en.colorFamily(family));
+
+  @override
+  String get colorHue => pseudo(_en.colorHue);
+
+  @override
+  String get colorSaturation => pseudo(_en.colorSaturation);
+
+  @override
+  String get colorBrightness => pseudo(_en.colorBrightness);
+
+  @override
+  String colorDegrees(int degrees) => pseudo(_en.colorDegrees(degrees));
+
+  @override
+  String colorHueSpoken(int degrees, String color) =>
+      pseudo(_en.colorHueSpoken(degrees, color));
+
+  @override
+  String get colorOcean => pseudo(_en.colorOcean);
+
+  @override
+  String get colorLagoon => pseudo(_en.colorLagoon);
+
+  @override
+  String get colorSage => pseudo(_en.colorSage);
+
+  @override
+  String get colorSand => pseudo(_en.colorSand);
+
+  @override
+  String get colorSunset => pseudo(_en.colorSunset);
+
+  @override
+  String get colorRose => pseudo(_en.colorRose);
+
+  @override
+  String get colorLavender => pseudo(_en.colorLavender);
+
+  @override
+  String get colorSlate => pseudo(_en.colorSlate);
 }
