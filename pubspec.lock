@@ -520,8 +520,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/serenity_audio"
-      ref: b739b7b29426a7502255a3396378977d963f5610
-      resolved-ref: b739b7b29426a7502255a3396378977d963f5610
+      ref: c17964caf1c83dc95e3ee442d5992d522106df08
+      resolved-ref: c17964caf1c83dc95e3ee442d5992d522106df08
       url: "https://github.com/serenityapps/kit"
     source: git
     version: "0.3.0"
@@ -529,8 +529,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/serenity_billing"
-      ref: b739b7b29426a7502255a3396378977d963f5610
-      resolved-ref: b739b7b29426a7502255a3396378977d963f5610
+      ref: c17964caf1c83dc95e3ee442d5992d522106df08
+      resolved-ref: c17964caf1c83dc95e3ee442d5992d522106df08
       url: "https://github.com/serenityapps/kit"
     source: git
     version: "0.3.0"
@@ -538,8 +538,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/serenity_core"
-      ref: b739b7b29426a7502255a3396378977d963f5610
-      resolved-ref: b739b7b29426a7502255a3396378977d963f5610
+      ref: c17964caf1c83dc95e3ee442d5992d522106df08
+      resolved-ref: c17964caf1c83dc95e3ee442d5992d522106df08
       url: "https://github.com/serenityapps/kit"
     source: git
     version: "0.3.0"
@@ -547,8 +547,8 @@ packages:
     dependency: "direct dev"
     description:
       path: "packages/serenity_test"
-      ref: b739b7b29426a7502255a3396378977d963f5610
-      resolved-ref: b739b7b29426a7502255a3396378977d963f5610
+      ref: c17964caf1c83dc95e3ee442d5992d522106df08
+      resolved-ref: c17964caf1c83dc95e3ee442d5992d522106df08
       url: "https://github.com/serenityapps/kit"
     source: git
     version: "0.3.0"
@@ -556,8 +556,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/serenity_time"
-      ref: b739b7b29426a7502255a3396378977d963f5610
-      resolved-ref: b739b7b29426a7502255a3396378977d963f5610
+      ref: c17964caf1c83dc95e3ee442d5992d522106df08
+      resolved-ref: c17964caf1c83dc95e3ee442d5992d522106df08
       url: "https://github.com/serenityapps/kit"
     source: git
     version: "0.3.0"
@@ -565,8 +565,8 @@ packages:
     dependency: "direct dev"
     description:
       path: "packages/serenity_tool"
-      ref: b739b7b29426a7502255a3396378977d963f5610
-      resolved-ref: b739b7b29426a7502255a3396378977d963f5610
+      ref: c17964caf1c83dc95e3ee442d5992d522106df08
+      resolved-ref: c17964caf1c83dc95e3ee442d5992d522106df08
       url: "https://github.com/serenityapps/kit"
     source: git
     version: "0.3.0"
@@ -574,8 +574,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/serenity_ui"
-      ref: b739b7b29426a7502255a3396378977d963f5610
-      resolved-ref: b739b7b29426a7502255a3396378977d963f5610
+      ref: c17964caf1c83dc95e3ee442d5992d522106df08
+      resolved-ref: c17964caf1c83dc95e3ee442d5992d522106df08
       url: "https://github.com/serenityapps/kit"
     source: git
     version: "0.3.0"

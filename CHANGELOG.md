@@ -5,6 +5,9 @@ All notable changes to this app are recorded here, following
 
 ## [Unreleased]
 
+### Changed
+- Kit c17964c and workflows e246f9a: a `pubspec.yaml` version bump merged to main now goes to Google Play's internal track by itself, then waits for the maintainer to approve production in the run. No change in the app.
+
 ### Added
 - A third guide, Color: the whole session screen fills with a color you pick (eight calm presets or your own hue,
   saturation and brightness), getting brighter as you breathe in, staying the same while you hold and getting darker
