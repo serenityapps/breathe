@@ -7,6 +7,7 @@ Breathe paces a breathing pattern for you: a shape grows as you breathe in, rest
 • Lock your phone and keep going: the sounds keep the pace, over your music if you like, with pause and stop on the lock screen and your headset.
 • Pause, stop with Undo, or tap the shape to pause. If the phone closes the app mid-session, it comes back paused where you were.
 • A bar instead of the shape if you prefer, and always with Reduce Motion.
+• Or a color guide: pick a color and the whole screen brightens as you breathe in and darkens as you breathe out.
 
 Works with TalkBack, large text and Reduce Motion, in light, dark and system themes. In English, Portuguese and Spanish. Works offline.
 

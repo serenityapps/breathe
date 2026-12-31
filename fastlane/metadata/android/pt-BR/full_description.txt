@@ -7,6 +7,7 @@ O Respirar marca o ritmo da sua respiração: uma forma cresce enquanto você in
 • Bloqueie o celular e continue: os sons mantêm o ritmo, por cima da sua música se quiser, com pausar e parar na tela de bloqueio e no fone de ouvido.
 • Pause, pare com Desfazer, ou toque na forma para pausar. Se o celular fechar o app no meio de uma sessão, ela volta pausada onde você estava.
 • Uma barra no lugar da forma, se preferir, e sempre com Reduzir movimento.
+• Ou um guia de cor: escolha uma cor e a tela inteira clareia quando você inspira e escurece quando expira.
 
 Funciona com o TalkBack, texto grande e Reduzir movimento, nos temas claro, escuro e do sistema. Em português, inglês e espanhol. Funciona offline.
 
