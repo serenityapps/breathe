@@ -5,8 +5,8 @@ Date: 2026-12-31
 ## Status
 Accepted. Asked for by the maintainer on 2026-12-31 ("a third option called color, the person can use a
 colorpicker to choose a color, then when breathing the color gets brighter, when holding the color stays the same,
-when exhaling the color gets darker ... The color fills the entire screen."). The Reduce Motion choice below is the
-reversible default taken here; breathe.md F5 doesn't cover it.
+when exhaling the color gets darker ... The color fills the entire screen."). The Reduce Motion choice below was taken
+as a default and the maintainer confirmed it on 2026-12-31 ("Keep Color").
 
 ## Context
 Settings › Guide had Shape and Bar (F4, F5). The new Color guide fills the whole session screen with one colour the

@@ -193,9 +193,8 @@ and PR 2 (BRE-10, BRE-11, BRE-13) are merged.
   read. INPI, EUIPO and USPTO's own search weren't checked (`docs/store-answers.md`, Names).
 - **Store setup (maintainer):** the Data safety billing row, the Health apps category, the content-rating category
   and the store category are marked **verify** in `docs/store-answers.md`; the FGS declaration needs a video.
-- **Colour guide, for the maintainer (ADR 0005):** Reduce Motion keeps Color (steady changes) rather than switching
-  to the bar; say if you'd rather it switch. Whether the dark-scheme range (12 % to 55 %) feels calm in a dark room
-  is for a device check.
+- **Colour guide (ADR 0005):** the maintainer confirmed on 2026-12-31 that Reduce Motion keeps Color ("Keep
+  Color"). Whether the dark-scheme range (12 % to 55 %) feels calm in a dark room is for a device check.
 - **Supporter card below the fold:** at 320–360 dp the slot below Start is often off screen, yet showing it retires
   it (the platform's rule: shown = answered or ignored). Whether "shown" should wait until the card is on screen is
   a platform question (PLATFORM §7.5), not changed here.
