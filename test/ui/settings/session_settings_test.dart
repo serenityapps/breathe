@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:breathe/app.dart';
 import 'package:breathe/app_dependencies.dart';
 import 'package:breathe/domain/models/breathe_settings.dart';
 import 'package:breathe/ui/settings/view_models/session_settings_view_model.dart';
+import 'package:breathe/ui/settings/widgets/session_settings_rows.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:serenity_core/serenity_core.dart';
@@ -80,10 +83,17 @@ void main() {
       await d.settings.save(d.settings.settings.value.copyWith(volume: 0.2));
       expect(notified, 4);
       expect(vm.guide, GuideStyle.bar);
+      // The colour guide's colour, saved opaque.
+      expect(vm.guideColor, SerenityPresetColors.ocean);
+      vm.setGuideColor(const Color(0x80C97B94));
+      expect(d.settings.settings.value.guideColor, 0xFFC97B94);
+      expect(vm.guideColor, const Color(0xFFC97B94));
+      expect(notified, 5);
     });
   });
 
-  testWidgets('Settings has 4 Session rows and core’s 4: 8 rows (D15)', (
+  testWidgets('Settings has 5 Session rows (Guide color hidden until Color) '
+      'and core’s 4: 9 rows at most (D15)', (
     tester,
   ) async {
     await _openSettings(tester, fakeDependencies());
@@ -98,7 +108,8 @@ void main() {
     );
     expect(find.text('Keep screen on'), findsOneWidget);
     final screen = tester.widget<SettingsScreen>(find.byType(SettingsScreen));
-    expect(SettingsScreen.appRowCount(screen.appSections), 4);
+    expect(SettingsScreen.appRowCount(screen.appSections), 5);
+    expect(find.text('Guide color'), findsNothing);
     // Three of the app's rows and core's four are SettingsRows; Sound cues
     // is the volume slider.
     await tester.scrollUntilVisible(
@@ -139,7 +150,7 @@ void main() {
     expect(
       find.text(
         'Reduce Motion is on in your phone’s settings, so sessions show the '
-        'bar.',
+        'bar instead of the shape, and the color changes at a steady pace.',
       ),
       findsOneWidget,
     );
@@ -147,6 +158,81 @@ void main() {
     await _tap(tester, find.text('Bar'));
     expect(d.settings.settings.value.guide, GuideStyle.bar);
     expect(find.text('Bar (Reduce Motion is on)'), findsOneWidget);
+    // Color stays Color (ADR 0005), and the row says Reduce Motion is on.
+    await _tap(tester, find.text('Guide'));
+    await _tap(tester, find.text('Color'));
+    expect(d.settings.settings.value.guide, GuideStyle.color);
+    expect(find.text('Color (Reduce Motion is on)'), findsOneWidget);
+    expect(find.text('Guide color'), findsOneWidget);
+  });
+
+  testWidgets('Guide = Color shows Guide color; its sheet picks a preset or '
+      'a custom colour, saved when the change ends', (tester) async {
+    final d = fakeDependencies();
+    await _openSettings(tester, d);
+    await _tap(tester, find.text('Guide'));
+    expect(find.text('Color'), findsOneWidget);
+    await _tap(tester, find.text('Color'));
+    expect(d.settings.settings.value.guide, GuideStyle.color);
+    expect(find.text('Color'), findsOneWidget, reason: 'the row’s value');
+    expect(find.text('Guide color'), findsOneWidget);
+    expect(find.text('Ocean'), findsOneWidget, reason: 'the default');
+    final screen = tester.widget<SettingsScreen>(find.byType(SettingsScreen));
+    expect(SettingsScreen.appRowCount(screen.appSections), 5);
+    await tester.scrollUntilVisible(
+      find.text('Help and about'),
+      100,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.byType(SettingsRow, skipOffstage: false), findsNWidgets(8));
+    await tester.scrollUntilVisible(
+      find.text('Guide color'),
+      -100,
+      scrollable: find.byType(Scrollable).first,
+    );
+
+    await _tap(tester, find.text('Guide color'));
+    expect(find.byType(SerenityColorPicker), findsOneWidget);
+    expect(
+      find.text(
+        'The screen fills with this color: brighter as you breathe in, '
+        'darker as you breathe out.',
+      ),
+      findsOneWidget,
+    );
+    await expectAccessible(tester);
+    await tester.tap(find.bySemanticsLabel('Rose'));
+    await tester.pumpAndSettle();
+    expect(d.settings.settings.value.guideColor, 0xFFC97B94);
+    // A custom colour: one step of the hue slider, saved as it ends.
+    final hue = find.semantics.byLabel(RegExp('^Hue'));
+    tester.semantics.increase(hue);
+    await tester.pumpAndSettle();
+    final custom = d.settings.settings.value.guideColor;
+    expect(custom, isNot(0xFFC97B94));
+    expect(custom >> 24, 0xFF, reason: 'opaque');
+    await tester.tap(find.bySemanticsLabel('Close').last);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Custom ('), findsOneWidget);
+    // Back to Shape: the row goes; the colour is kept.
+    await _tap(tester, find.text('Guide'));
+    await _tap(tester, find.text('Shape'));
+    expect(find.text('Guide color'), findsNothing);
+    expect(d.settings.settings.value.guideColor, custom);
+  });
+
+  test('GuideColorRow names presets and custom colours', () async {
+    final core = await CoreLocalizations.delegate.load(const Locale('pt'));
+    expect(
+      GuideColorRow.nameOf(core, SerenityPresetColors.sage),
+      core.calmColors[2].name,
+    );
+    expect(
+      GuideColorRow.nameOf(core, const Color(0xFF1040E0)),
+      core.colorPickerLabels.customName(
+        core.colorPickerLabels.family(ColorFamily.blue),
+      ),
+    );
   });
 
   testWidgets('Lead-in off: Start goes straight to the first breath (F3)', (
@@ -264,6 +350,40 @@ void main() {
     act: (tester) async {
       await tester.tap(find.byType(SettingsButton));
       await tester.pumpAndSettle();
+    },
+  );
+  AppDependencies withColor() {
+    final d = fakeDependencies();
+    unawaited(
+      d.settings.save(
+        const BreatheSettings(
+          guide: GuideStyle.color,
+          guideColor: 0xFF2A8C82,
+        ),
+      ),
+    );
+    return d;
+  }
+
+  testAppGoldens(
+    'Settings with Guide = Color and its Guide color row',
+    file: 'settings_color',
+    variants: ValueVariant({GoldenVariant.light, GoldenVariant.dark}),
+    dependencies: withColor,
+    act: (tester) async {
+      await tester.tap(find.byType(SettingsButton));
+      await tester.pumpAndSettle();
+    },
+  );
+  testAppGoldens(
+    'the Guide color sheet',
+    file: 'guide_color_sheet',
+    variants: ValueVariant({GoldenVariant.light, GoldenVariant.dark}),
+    dependencies: withColor,
+    act: (tester) async {
+      await tester.tap(find.byType(SettingsButton));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Guide color'));
     },
   );
   testAppGoldens(

@@ -18,8 +18,14 @@ abstract final class BreathLevel {
   /// Ease-in-out (sine) on 0–1: 0.5 at the midpoint.
   static double ease(double t) => 0.5 - math.cos(math.pi * t.clamp(0, 1)) / 2;
 
-  /// The level at [position] of a run over [segments].
-  static double at(List<Segment> segments, ClockPosition position) {
+  /// The level at [position] of a run over [segments]. With [linear] the
+  /// inhale and exhale change at one steady rate instead of easing (the
+  /// colour guide with Reduce Motion on, ADR 0005).
+  static double at(
+    List<Segment> segments,
+    ClockPosition position, {
+    bool linear = false,
+  }) {
     final segment = segments[position.index];
     final tag = segment.tag;
     if (tag is! PhaseTag) return 0;
@@ -34,11 +40,12 @@ abstract final class BreathLevel {
         next is PhaseTag &&
         next.kind == BreathStepKind.topUp &&
         next.cycle == tag.cycle;
+    final e = linear ? t.clamp(0.0, 1.0) : ease(t);
     return switch (tag.kind) {
-      BreathStepKind.inhale => ease(t) * (toppedUp ? topUpFrom : 1),
-      BreathStepKind.topUp => topUpFrom + ease(t) * (1 - topUpFrom),
+      BreathStepKind.inhale => e * (toppedUp ? topUpFrom : 1),
+      BreathStepKind.topUp => topUpFrom + e * (1 - topUpFrom),
       BreathStepKind.holdFull => 1,
-      BreathStepKind.exhale => 1 - ease(t),
+      BreathStepKind.exhale => 1 - e,
       BreathStepKind.holdEmpty => 0,
     };
   }

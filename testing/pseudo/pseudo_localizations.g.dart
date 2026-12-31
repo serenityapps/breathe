@@ -293,10 +293,22 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   String get guideBar => pseudo(super.guideBar);
 
   @override
+  String get guideColor => pseudo(super.guideColor);
+
+  @override
   String get guideBarForced => pseudo(super.guideBarForced);
 
   @override
+  String get guideColorReduceMotion => pseudo(super.guideColorReduceMotion);
+
+  @override
   String get guideForcedNote => pseudo(super.guideForcedNote);
+
+  @override
+  String get settingsGuideColor => pseudo(super.settingsGuideColor);
+
+  @override
+  String get guideColorNote => pseudo(super.guideColorNote);
 
   @override
   String get settingsLeadIn => pseudo(super.settingsLeadIn);

@@ -548,13 +548,29 @@
   "@guideBar": {
     "description": "Guide choice: a progress bar per phase."
   },
+  "guideColor": "Color",
+  "@guideColor": {
+    "description": "Guide choice: the whole screen in one color, brighter while breathing in and darker while breathing out."
+  },
   "guideBarForced": "Bar (Reduce Motion is on)",
   "@guideBarForced": {
     "description": "Guide row value when the system's reduce-motion setting forces the bar."
   },
-  "guideForcedNote": "Reduce Motion is on in your phone’s settings, so sessions show the bar.",
+  "guideColorReduceMotion": "Color (Reduce Motion is on)",
+  "@guideColorReduceMotion": {
+    "description": "Guide row value when Color is picked and the system's reduce-motion setting is on: the color guide stays, with steady changes."
+  },
+  "guideForcedNote": "Reduce Motion is on in your phone’s settings, so sessions show the bar instead of the shape, and the color changes at a steady pace.",
   "@guideForcedNote": {
-    "description": "Under the Guide choices when the system's reduce-motion setting forces the bar."
+    "description": "Under the Guide choices when the system's reduce-motion setting is on: the shape becomes the bar; the color guide stays, with steady changes."
+  },
+  "settingsGuideColor": "Guide color",
+  "@settingsGuideColor": {
+    "description": "Settings row (shown only with Guide = Color) and sheet title: the color the session screen fills with."
+  },
+  "guideColorNote": "The screen fills with this color: brighter as you breathe in, darker as you breathe out.",
+  "@guideColorNote": {
+    "description": "Under the color picker in the Guide color sheet: what the color guide does."
   },
   "settingsLeadIn": "Lead-in",
   "@settingsLeadIn": {

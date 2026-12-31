@@ -65,9 +65,10 @@ abstract final class Routes {
   );
 
   /// Core's Settings screen (breathe.md §6 Settings) with the app's Session
-  /// section, four rows: Sound cues, Guide, Lead-in, Keep screen on; core
-  /// adds Appearance, Haptics, Support and rate, Help and about (8 rows,
-  /// D15), and Help and tips gets the app's [helpTips] (F18).
+  /// section: Sound cues, Guide, Guide color (only with Guide = Color),
+  /// Lead-in, Keep screen on; core adds Appearance, Haptics, Support and
+  /// rate, Help and about (9 rows at most, D15), and Help and tips gets the
+  /// app's [helpTips] (F18).
   static Route<void> settings(AppDependencies d, AppLocalizations l) =>
       SettingsScreen.route(
         services: d.shell(l.appTitle, tips: helpTips(l)),
@@ -81,6 +82,7 @@ abstract final class Routes {
                 builder: (_, viewModel) => SoundCuesRow(viewModel: viewModel),
               ),
               _sessionRow(d, (vm) => GuideRow(viewModel: vm)),
+              _sessionRow(d, (vm) => GuideColorRow(viewModel: vm)),
               _sessionRow(d, (vm) => LeadInRow(viewModel: vm)),
               _sessionRow(d, (vm) => KeepScreenOnRow(viewModel: vm)),
             ],
