@@ -58,13 +58,9 @@ void main() {
       final l = AppLocalizations.of(context);
       final core = CoreLocalizations.of(context);
       final broken = <String>[];
-      void check(
-        String where, {
-        bool toast = false,
-        Set<String> kit = const {},
-      }) {
-        for (final text in midWordBreaks(tester, skipToasts: toast)) {
-          if (!kit.contains(text)) broken.add('$where: "$text"');
+      void check(String where) {
+        for (final text in midWordBreaks(tester)) {
+          broken.add('$where: "$text"');
         }
       }
 
@@ -112,8 +108,7 @@ void main() {
       check('session, paused');
       await tester.tap(find.bySemanticsLabel(core.transportStop));
       await tester.pump(const Duration(milliseconds: 400));
-      // The Undo toast is the kit's (see midWordBreaks).
-      check('session, stopped', toast: true);
+      check('session, stopped');
       await tester.tap(find.text(l.againButton));
       await tester.pump();
       clock.elapse(const Duration(minutes: 4));
@@ -126,13 +121,39 @@ void main() {
       // Settings and Help and tips.
       await tester.tap(find.byType(SettingsButton));
       await tester.pumpAndSettle();
-      // Core's large Settings title is the kit's (pt "Configurações").
-      check('settings', kit: {core.settingsTitle});
+      check('settings');
+      // Guide: its sheet, then Color, its row and the Guide color sheet.
+      await tester.tap(find.text(l.settingsGuide));
+      await tester.pumpAndSettle();
+      check('guide sheet');
+      await tester.tap(find.text(l.guideColor).last);
+      await tester.pumpAndSettle();
+      check('settings, Guide = Color');
+      await tester.tap(find.text(l.settingsGuideColor));
+      await tester.pumpAndSettle();
+      check('guide color sheet');
+      await tester.tap(find.bySemanticsLabel(core.close).last);
+      await tester.pumpAndSettle();
       await tester.tap(find.text(core.helpAndAbout));
       await tester.pumpAndSettle();
       await tester.tap(find.text(core.helpAndTips));
       await tester.pumpAndSettle();
       check('help');
+
+      // The session with the colour guide, text on the fill.
+      while (find.byType(HomeScreen).hitTestable().evaluate().isEmpty) {
+        await tester.tap(find.bySemanticsLabel(core.back).last);
+        await tester.pumpAndSettle();
+      }
+      await tester.tap(find.byType(SerenityChip).first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(l.startButton));
+      for (var i = 0; i < 5; i++) {
+        await tester.pump(const Duration(milliseconds: 200));
+      }
+      clock.elapse(const Duration(seconds: 3));
+      await tester.pump();
+      check('session, colour guide');
       expect(broken, isEmpty, reason: tag);
     });
   }

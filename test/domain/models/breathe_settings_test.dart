@@ -1,5 +1,6 @@
 import 'package:breathe/domain/models/breathe_settings.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:serenity_ui/serenity_ui.dart';
 
 void main() {
   test(
@@ -12,6 +13,11 @@ void main() {
       expect(s.keepScreenOn, isTrue);
       expect(s.guide, GuideStyle.shape);
       expect(s.copyWith(volume: 0).soundOn, isFalse);
+      // The colour guide starts on Ocean, a calm preset.
+      expect(
+        s.guideColor,
+        SerenityPresetColors.ocean.toARGB32(),
+      );
     },
   );
 
@@ -21,7 +27,8 @@ void main() {
       volume: 0.3,
       leadIn: false,
       keepScreenOn: false,
-      guide: GuideStyle.bar,
+      guide: GuideStyle.color,
+      guideColor: 0xFFC97B94,
     );
     expect(
       changed,
@@ -29,15 +36,18 @@ void main() {
         volume: 0.3,
         leadIn: false,
         keepScreenOn: false,
-        guide: GuideStyle.bar,
+        guide: GuideStyle.color,
+        guideColor: 0xFFC97B94,
       ),
     );
+    expect(changed, isNot(changed.copyWith(guideColor: 0xFF000000)));
     expect(s.copyWith(), s);
     expect(s.hashCode, const BreatheSettings().hashCode);
     expect(changed, isNot(s));
     expect(
       s.toString(),
-      'BreatheSettings(volume 0.6, leadIn true, keepScreenOn true, shape)',
+      'BreatheSettings(volume 0.6, leadIn true, keepScreenOn true, shape, '
+      '#ff2f6f9f)',
     );
   });
 }

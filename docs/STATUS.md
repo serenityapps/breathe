@@ -1,11 +1,13 @@
 # Status
 
-Last update: 2026-12-30
+Last update: 2026-12-31
 
 Spec: `specs/breathe.md` (roadmap). Kit: `1b1c464` (kit main on 2026-12-29: `serenity_audio` with `CueScheduler`,
 `AudibleSession`, `BackgroundPlayback`; `serenity_tool sync` for `audio.background`; serenity_ui `SerenityTextField`;
-before it `71d5731` with `SegmentClock` and the W5 components); since PR 1, `a9835ee` (workflows `7d0898a`). The
-repo is `serenityapps/breathe`; PR 1 (BRE-1 to BRE-9, BRE-14) is merged.
+before it `71d5731` with `SegmentClock` and the W5 components); since PR 1, `a9835ee` (workflows `7d0898a`); since
+the colour guide, `b739b7b` (`SerenityColorPicker`, core's `calmColors`, the Stepper and toast that keep words
+whole at 2×, serenity_test's `expectWordSafe`). The repo is `serenityapps/breathe`; PR 1 (BRE-1 to BRE-9, BRE-14)
+and PR 2 (BRE-10, BRE-11, BRE-13) are merged.
 
 ## Done
 - BRE-1 scaffold: app-template (`0f3a45e`) copied and renamed by hand (`serenity_tool new-app`, PLT-14c, isn't
@@ -159,6 +161,20 @@ repo is `serenityapps/breathe`; PR 1 (BRE-1 to BRE-9, BRE-14) is merged.
   billing, content rating, audience, Health apps and foreground-service (`mediaPlayback`) declaration drafts, the
   App Store table, and what was and wasn't checked of the names (R4). `PrivacyInfo.xcprivacy` is sync's; no
   `store/review-note.md` until `ios` is in `stores`.
+- Colour guide (maintainer's ask, 2026-12-31; ADR 0005): Settings › Guide is Shape · Bar · Color. Color shows a
+  "Guide color" row (only then) with the colour's name ("Ocean", "Custom (blue)"); it opens a sheet with
+  serenity_ui's `SerenityColorPicker` (core's eight calm presets, hue/saturation/brightness sliders, saved when a
+  tap, step or drag ends) and a line on what the colour does. On the session screen `ColorGuide`
+  (`lib/ui/core/color_guide.dart`) fills the whole screen, title bar included: HSL lightness 20 % to 70 % (dark
+  schemes 12 % to 55 %) of the chosen hue, eased up on the inhale, flat on holds, down on the exhale, from
+  `SegmentClock.position` on a vsync Ticker; a tap on the upper area still pauses. Text and controls are black or
+  white per the fill (≥ 4.5:1, tested at every 1 % for every preset and ten custom colours, and every frame of a
+  run). Reduce Motion keeps Color with linear changes ("Color (Reduce Motion is on)"); Shape still becomes Bar.
+  `breathe.v1.settings` stays version 1 with `guide: "color"` and `guideColor: "#RRGGBB"` (frozen fixtures for
+  0.1.0's file and the new one). Goldens: the session at in/hold/out (light, dark), Settings with the row, the
+  sheet. Strings in en/pt/es. Kit moved to `b739b7b`: the local `WordSafeStepper` is gone (the kit's `Stepper`
+  stacks its label and takes `siblingLabels`), and the word-break test no longer excuses the toast or the Settings
+  title.
 
 ## Pending or blocked
 - **F13 on Android (decision for the maintainer to revisit, ADR 0004):** under the mixing `cues` profile the app
@@ -177,20 +193,21 @@ repo is `serenityapps/breathe`; PR 1 (BRE-1 to BRE-9, BRE-14) is merged.
   read. INPI, EUIPO and USPTO's own search weren't checked (`docs/store-answers.md`, Names).
 - **Store setup (maintainer):** the Data safety billing row, the Health apps category, the content-rating category
   and the store category are marked **verify** in `docs/store-answers.md`; the FGS declaration needs a video.
-- **Kit fixes found by BRE-11 (not in this repo):** serenity_ui's `Stepper` should stack its label above the buttons
-  when a word doesn't fit (then `WordSafeStepper` goes); `SerenityToast` squeezes its message beside the action and
-  close button at 2× ("Para / do" for pt "Parado" with Desfazer); core's large Settings title breaks "Configurações"
-  / "Configuración" at 2× on 320 dp. The word-break test excuses the toast and that title only.
+- **Colour guide, for the maintainer (ADR 0005):** Reduce Motion keeps Color (steady changes) rather than switching
+  to the bar; say if you'd rather it switch. Whether the dark-scheme range (12 % to 55 %) feels calm in a dark room
+  is for a device check.
 - **Supporter card below the fold:** at 320–360 dp the slot below Start is often off screen, yet showing it retires
   it (the platform's rule: shown = answered or ignored). Whether "shown" should wait until the card is on screen is
   a platform question (PLATFORM §7.5), not changed here.
 - `kit/apps.yaml` lists only units; adding `{repo: breathe, state: building}` is a kit PR for later.
 
 ## Decisions taken here (not in the spec)
-- BRE-11: serenity_ui's `Stepper` broke long labels inside a word ("Breath / e in") at 2× on 320 dp. Shorter labels
-  couldn't fix it (pt "Inspirar", es "Sostener" and Home's "Length" beside "200 cycles" don't fit either), so the app
-  wraps the kit's Stepper (`WordSafeStepper`) until the kit stacks labels itself. Stacked controls sit at the end, as
-  in the kit's row; a value too wide even alone scales down rather than overflow.
+- BRE-11: serenity_ui's `Stepper` broke long labels inside a word ("Breath / e in") at 2× on 320 dp. The app wrapped
+  it (`WordSafeStepper`) until kit `57db07c` stacked labels itself; since kit `b739b7b` the editor and Home use the
+  kit's `Stepper` (`siblingLabels` for the editor's four rows).
+- Colour guide: fixed lightness ends rather than ends relative to the chosen colour, so every colour swings the same
+  and stays recognisable; pausing freezes the fill (no dimming); the guide area stays as an empty tap-to-pause zone so
+  the text sits where it does with the other guides (ADR 0005).
 - BRE-10: once shown, the card stays for the rest of that visit to Home, also after Settings or a session on top
   (as in units); it is retired the moment it shows.
 - iOS: kit `1b1c464`'s sync needs `ios/Podfile` to write the `AUDIO_SESSION_MICROPHONE=0` switch once
@@ -203,7 +220,7 @@ repo is `serenityapps/breathe`; PR 1 (BRE-1 to BRE-9, BRE-14) is merged.
   then and starts again on Undo, which is in the app, so Android's rule that the service starts while visible holds.
 - The session keeps its own `ScreenAwake` hold and also passes the same listenable to `AudibleSession` (the spec's
   `keepScreenOnWhile`); core aggregates holds, so the screen follows one rule whichever starts first.
-- Settings' app section is titled "Session" and holds all four app rows.
+- Settings' app section is titled "Session" and holds the app's rows (four, five with Guide = Color).
 - BRE-14: the icon's accent is teal from `serenity_ui`'s chart tokens; the app's own UI keeps the shared blue
   `primary` (the kit has no per-app accent yet). The icon's teal is the store face's colour (PLATFORM §7.12 rule 4).
 - BRE-9: the safety line is the first Help tip (spec order puts it after the presets): it is the one tip a person

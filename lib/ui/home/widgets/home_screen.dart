@@ -5,7 +5,6 @@ import 'package:breathe/domain/models/session_length.dart';
 import 'package:breathe/domain/use_cases/breath_session.dart';
 import 'package:breathe/l10n/app_localizations.dart';
 import 'package:breathe/ui/core/pattern_labels.dart';
-import 'package:breathe/ui/core/word_safe_stepper.dart';
 import 'package:breathe/ui/editor/view_models/editor_view_model.dart';
 import 'package:breathe/ui/editor/widgets/pattern_editor_sheet.dart';
 import 'package:breathe/ui/editor/widgets/rename_sheet.dart';
@@ -348,7 +347,7 @@ class _LengthControl extends StatelessWidget {
           onChanged: viewModel.setMode,
         ),
         const SizedBox(height: SerenitySpacing.s),
-        WordSafeStepper(
+        Stepper(
           label: l.lengthLabel,
           value: length.value,
           min: viewModel.minValue,

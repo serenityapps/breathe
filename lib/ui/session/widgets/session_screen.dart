@@ -2,6 +2,7 @@ import 'package:breathe/domain/models/breathe_settings.dart';
 import 'package:breathe/domain/use_cases/breath_session.dart';
 import 'package:breathe/l10n/app_localizations.dart';
 import 'package:breathe/ui/core/breath_guide.dart';
+import 'package:breathe/ui/core/color_guide.dart';
 import 'package:breathe/ui/core/pattern_labels.dart';
 import 'package:breathe/ui/session/view_models/session_view_model.dart';
 import 'package:flutter/scheduler.dart';
@@ -13,7 +14,8 @@ import 'package:serenity_ui/serenity_ui.dart';
 /// the guide, the phase label (a polite live region, once per phase), the
 /// countdown, the cycle and the time left, the transport, and the end state
 /// inline. Low-luminance by design: the theme's background and soft
-/// surfaces, no pure white in dark.
+/// surfaces, no pure white in dark. With Guide = Color the whole screen is
+/// the guide ([ColorGuide]) and the text on it follows the fill.
 class SessionScreen extends StatefulWidget {
   const SessionScreen({
     super.key,
@@ -68,94 +70,113 @@ class _SessionScreenState extends State<SessionScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    final guide = _vm.settings.guide;
+    // Reduce Motion turns the shape into the bar (F5) and keeps the colour,
+    // with steady changes (ADR 0005).
+    final mode = switch (guide) {
+      GuideStyle.shape when !reduceMotion => BreathGuideMode.shape,
+      GuideStyle.shape || GuideStyle.bar => BreathGuideMode.bar,
+      GuideStyle.color => null,
+    };
+    final screen = SerenityScaffold(
+      title: l.patternName(_vm.pattern),
+      body: ListenableBuilder(
+        listenable: _vm,
+        builder: (context, _) => LayoutBuilder(
+          builder: (context, constraints) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SizedBox(
+                height: constraints.maxHeight * 0.42,
+                child: _GuideArea(viewModel: _vm, mode: mode),
+              ),
+              Expanded(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(SerenitySpacing.m),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _PhaseLabel(viewModel: _vm),
+                      const SizedBox(height: SerenitySpacing.s),
+                      _Readouts(viewModel: _vm),
+                      const SizedBox(height: SerenitySpacing.m),
+                      _StatusLine(viewModel: _vm),
+                      const SizedBox(height: SerenitySpacing.m),
+                      if (_vm.ended)
+                        _EndState(
+                          viewModel: _vm,
+                          onClose: () => Navigator.of(context).maybePop(),
+                        )
+                      else
+                        TransportControls(
+                          state: _vm.running
+                              ? TransportState.running
+                              : TransportState.paused,
+                          labels: CoreLocalizations.of(context).transportLabels,
+                          onPlay: _vm.resume,
+                          onPause: _vm.pause,
+                          onStop: _stop,
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
     return PopScope<void>(
       // Back ends the session; there is nothing to come back to.
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) _vm.close();
       },
-      child: SerenityScaffold(
-        title: l.patternName(_vm.pattern),
-        body: ListenableBuilder(
-          listenable: _vm,
-          builder: (context, _) => LayoutBuilder(
-            builder: (context, constraints) {
-              final bar = reduceMotion || _vm.settings.guide == GuideStyle.bar;
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  SizedBox(
-                    height: constraints.maxHeight * 0.42,
-                    child: _GuideArea(
-                      viewModel: _vm,
-                      mode: bar ? BreathGuideMode.bar : BreathGuideMode.shape,
-                    ),
-                  ),
-                  Expanded(
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.all(SerenitySpacing.m),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          _PhaseLabel(viewModel: _vm),
-                          const SizedBox(height: SerenitySpacing.s),
-                          _Readouts(viewModel: _vm),
-                          const SizedBox(height: SerenitySpacing.m),
-                          _StatusLine(viewModel: _vm),
-                          const SizedBox(height: SerenitySpacing.m),
-                          if (_vm.ended)
-                            _EndState(
-                              viewModel: _vm,
-                              onClose: () => Navigator.of(context).maybePop(),
-                            )
-                          else
-                            TransportControls(
-                              state: _vm.running
-                                  ? TransportState.running
-                                  : TransportState.paused,
-                              labels: CoreLocalizations.of(
-                                context,
-                              ).transportLabels,
-                              onPlay: _vm.resume,
-                              onPause: _vm.pause,
-                              onStop: _stop,
-                            ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              );
-            },
-          ),
-        ),
-      ),
+      child: mode != null
+          ? screen
+          : ListenableBuilder(
+              listenable: _vm,
+              builder: (context, child) => ColorGuide(
+                segments: _vm.plan.segments,
+                position: () => _vm.position,
+                animating: _vm.running,
+                color: Color(_vm.settings.guideColor),
+                linear: reduceMotion,
+                child: child!,
+              ),
+              child: screen,
+            ),
     );
   }
 }
 
-/// The guide; a tap on it pauses a running session (F6).
+/// The guide; a tap on it pauses a running session (F6). With the colour
+/// guide ([mode] null) the area draws nothing: the whole screen is the
+/// guide, and a tap here still pauses.
 class _GuideArea extends StatelessWidget {
   const _GuideArea({required this.viewModel, required this.mode});
 
   final SessionViewModel viewModel;
-  final BreathGuideMode mode;
+  final BreathGuideMode? mode;
 
   @override
   Widget build(BuildContext context) {
     final running = viewModel.running;
-    final guide = Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: SerenitySpacing.xl,
-        vertical: SerenitySpacing.m,
-      ),
-      child: BreathGuide(
-        segments: viewModel.plan.segments,
-        position: () => viewModel.position,
-        animating: running,
-        mode: mode,
-        dimmed: viewModel.status is SessionPaused,
-      ),
-    );
+    final mode = this.mode;
+    final guide = mode == null
+        ? const SizedBox.expand()
+        : Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: SerenitySpacing.xl,
+              vertical: SerenitySpacing.m,
+            ),
+            child: BreathGuide(
+              segments: viewModel.plan.segments,
+              position: () => viewModel.position,
+              animating: running,
+              mode: mode,
+              dimmed: viewModel.status is SessionPaused,
+            ),
+          );
     // One tree whether running or not, so the guide keeps its state (and
     // its ticker stops rather than being rebuilt) on pause.
     return Semantics(

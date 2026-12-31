@@ -7,7 +7,12 @@ import 'package:serenity_time/serenity_time.dart';
 import 'package:serenity_time/testing.dart';
 
 /// The level after [ms] of a run of [plan], from a real SegmentClock.
-double _levelAt(SessionPlan plan, int ms, {bool progress = false}) {
+double _levelAt(
+  SessionPlan plan,
+  int ms, {
+  bool progress = false,
+  bool linear = false,
+}) {
   final fake = FakeClock();
   final clock = SegmentClock(clock: fake, segments: plan.segments)..start();
   fake.elapse(Duration(milliseconds: ms));
@@ -15,7 +20,7 @@ double _levelAt(SessionPlan plan, int ms, {bool progress = false}) {
   final p = clock.position;
   final value = progress
       ? BreathLevel.progress(plan.segments, p)
-      : BreathLevel.at(plan.segments, p);
+      : BreathLevel.at(plan.segments, p, linear: linear);
   clock.dispose();
   return value;
 }
@@ -70,6 +75,22 @@ void main() {
     );
     expect(_levelAt(withLeadIn, 1500), 0);
     expect(_levelAt(withLeadIn, 5000), closeTo(0.5, 1e-9));
+  });
+
+  test('linear (the colour guide with Reduce Motion): a steady rate, the '
+      'same ends and rests', () {
+    expect(_levelAt(box, 0, linear: true), 0);
+    expect(_levelAt(box, 1000, linear: true), closeTo(0.25, 1e-9));
+    expect(_levelAt(box, 3000, linear: true), closeTo(0.75, 1e-9));
+    expect(_levelAt(box, 6000, linear: true), 1);
+    expect(_levelAt(box, 9000, linear: true), closeTo(0.75, 1e-9));
+    expect(_levelAt(box, 14000, linear: true), 0);
+    final sigh = SessionPlanner.plan(
+      Presets.sigh,
+      const SessionLength.cycles(2),
+    );
+    expect(_levelAt(sigh, 1000, linear: true), closeTo(0.4, 1e-9));
+    expect(_levelAt(sigh, 2500, linear: true), closeTo(0.9, 1e-9));
   });
 
   test('the bar fills once per phase (F5)', () {

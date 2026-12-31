@@ -6,6 +6,7 @@ import 'package:breathe/domain/models/breathe_settings.dart';
 import 'package:breathe/domain/models/presets.dart';
 import 'package:breathe/domain/models/session_length.dart';
 import 'package:breathe/ui/core/breath_guide.dart';
+import 'package:breathe/ui/core/color_guide.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:serenity_audio/serenity_audio.dart';
@@ -247,6 +248,99 @@ void main() {
     );
   });
 
+  group('Guide = Color', () {
+    const color = BreatheSettings(
+      leadIn: false,
+      guide: GuideStyle.color,
+      guideColor: 0xFF2A8C82,
+    );
+
+    Color fill(WidgetTester tester) {
+      final paint = tester.widget<CustomPaint>(
+        find.byWidgetPredicate(
+          (w) => w is CustomPaint && w.painter is ColorGuideFill,
+        ),
+      );
+      return (paint.painter! as ColorGuideFill).fill;
+    }
+
+    Color ink(WidgetTester tester, String text) =>
+        tester.widget<Text>(find.text(text)).style!.color!;
+
+    testWidgets('the whole screen is the guide: brighter in, flat holds, '
+        'darker out; the text follows and the phases are still spoken', (
+      tester,
+    ) async {
+      final d = await _startFromHome(tester, settings: color);
+      expect(find.byType(BreathGuide), findsNothing);
+      expect(find.byType(ColorGuide), findsOneWidget);
+      expect(ink(tester, 'Breathe in'), const Color(0xFFFFFFFF));
+      // The fill covers the whole screen, title bar included.
+      expect(
+        tester.getSize(
+          find.byWidgetPredicate(
+            (w) => w is CustomPaint && w.painter is ColorGuideFill,
+          ),
+        ),
+        tester.view.physicalSize / tester.view.devicePixelRatio,
+      );
+      final start = fill(tester).computeLuminance();
+      expect(_live(tester), 'Breathe in, 4 seconds');
+      await _elapse(tester, d, const Duration(seconds: 2));
+      final mid = fill(tester).computeLuminance();
+      expect(mid, greaterThan(start));
+      await _elapse(tester, d, const Duration(seconds: 3));
+      expect(_live(tester), 'Hold, 4 seconds');
+      final top = fill(tester).computeLuminance();
+      expect(top, greaterThan(mid));
+      await _elapse(tester, d, const Duration(seconds: 2));
+      expect(fill(tester).computeLuminance(), top);
+      await _elapse(tester, d, const Duration(seconds: 3));
+      expect(_live(tester), 'Breathe out, 4 seconds');
+      expect(fill(tester).computeLuminance(), lessThan(top));
+      await _elapse(tester, d, const Duration(seconds: 4));
+      expect(fill(tester).computeLuminance(), closeTo(start, 1e-9));
+      for (final text in ['Hold', 'Cycle 1 of 2']) {
+        final c = ink(tester, text);
+        expect(c, GuideTint.foreground(fill(tester)));
+        expect(GuideTint.contrast(c, fill(tester)), greaterThanOrEqualTo(4.5));
+      }
+      // Near the top of the next inhale the text is black: Lagoon near 70 %
+      // lightness is light.
+      await _elapse(tester, d, const Duration(milliseconds: 5500));
+      expect(ink(tester, 'Breathe in'), const Color(0xFF000000));
+      await expectAccessible(tester);
+    });
+
+    testWidgets('a tap anywhere above the label pauses; paused, the colour '
+        'holds still', (tester) async {
+      final d = await _startFromHome(tester, settings: color);
+      await _elapse(tester, d, const Duration(seconds: 1));
+      await tester.tapAt(const Offset(400, 200));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.text('Paused'), findsOneWidget);
+      final still = fill(tester);
+      await _elapse(tester, d, const Duration(seconds: 2));
+      expect(fill(tester), still);
+      await tester.tap(find.bySemanticsLabel('Resume'));
+      await tester.pump(const Duration(milliseconds: 400));
+      await _elapse(tester, d, const Duration(seconds: 1));
+      expect(fill(tester), isNot(still));
+    });
+
+    testWidgets('Reduce Motion keeps the colour, changing at a steady pace '
+        '(ADR 0005)', (tester) async {
+      tester.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(disableAnimations: true);
+      addTearDown(
+        tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+      );
+      await _startFromHome(tester, settings: color);
+      expect(find.byType(BreathGuide), findsNothing);
+      expect(tester.widget<ColorGuide>(find.byType(ColorGuide)).linear, isTrue);
+    });
+  });
+
   testWidgets('with system Reduce Motion on, no shape animation (F5)', (
     tester,
   ) async {
@@ -388,6 +482,27 @@ void main() {
     settle: false,
     act: startAt(const Duration(seconds: 6)),
   );
+  // The colour guide (Ocean) near the top of the inhale, in the hold and
+  // halfway out.
+  for (final (name, at) in [
+    ('session_color_in', const Duration(milliseconds: 3600)),
+    ('session_color_hold', const Duration(seconds: 6)),
+    ('session_color_out', const Duration(seconds: 10)),
+  ]) {
+    testAppGoldens(
+      name,
+      file: name,
+      variants: ValueVariant({GoldenVariant.light, GoldenVariant.dark}),
+      dependencies: () => noLeadIn(
+        settings: const BreatheSettings(
+          leadIn: false,
+          guide: GuideStyle.color,
+        ),
+      ),
+      settle: false,
+      act: startAt(at),
+    );
+  }
   testAppGoldens(
     'paused',
     file: 'session_paused',

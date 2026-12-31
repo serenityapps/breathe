@@ -7,15 +7,11 @@ import 'package:flutter_test/flutter_test.dart';
 /// of one word. A break after a space, a hyphen, a slash, a
 /// middle dot or a closing bracket (where two pseudo-locale strings meet) is
 /// a word boundary. Offstage and clipped-out paragraphs count too, so scroll
-/// nothing into view first.
-///
-/// [skipToasts] leaves out serenity_ui's toasts: at 2× text the kit's toast
-/// squeezes its message beside the action and the close button ("Para /
-/// do"), which only a kit change can fix (described in the BRE-11 PR).
-List<String> midWordBreaks(WidgetTester tester, {bool skipToasts = false}) {
+/// nothing into view first. The kit's toasts count too: since kit `57db07c`
+/// the toast stacks its action when the message has no room.
+List<String> midWordBreaks(WidgetTester tester) {
   final found = <String>[];
   for (final element in find.byType(RichText).evaluate()) {
-    if (skipToasts && _inToast(element)) continue;
     final paragraph = element.renderObject! as RenderParagraph;
     if (!paragraph.hasSize) continue;
     final text = paragraph.text.toPlainText(includeSemanticsLabels: false);
@@ -46,12 +42,3 @@ List<String> midWordBreaks(WidgetTester tester, {bool skipToasts = false}) {
 
 final _space = RegExp(r'\s');
 final _boundary = RegExp(r'[\s\-/–—·\]]');
-
-bool _inToast(Element element) {
-  var inToast = false;
-  element.visitAncestorElements((a) {
-    inToast = a.widget.runtimeType.toString().contains('Toast');
-    return !inToast;
-  });
-  return inToast;
-}

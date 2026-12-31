@@ -6,8 +6,13 @@ enum GuideStyle {
   shape,
 
   /// A static ring and a progress bar per phase; also what Reduce Motion
-  /// forces.
+  /// forces in place of [shape].
   bar,
+
+  /// The whole screen in [BreatheSettings.guideColor], brighter as you
+  /// breathe in and darker as you breathe out (ADR 0005). Reduce Motion
+  /// keeps it, with steady changes.
+  color,
 }
 
 /// The app's own settings (breathe.md §6 Settings, F7, F3, F11).
@@ -18,6 +23,7 @@ final class BreatheSettings {
     this.leadIn = true,
     this.keepScreenOn = true,
     this.guide = GuideStyle.shape,
+    this.guideColor = defaultGuideColor,
   });
 
   /// Sound cues on at 60 % (breathe.md Q2).
@@ -34,6 +40,13 @@ final class BreatheSettings {
 
   final GuideStyle guide;
 
+  /// The colour of the [GuideStyle.color] guide, opaque `0xFFRRGGBB`.
+  final int guideColor;
+
+  /// serenity_ui's `SerenityPresetColors.ocean`, a calm mid-tone (tested to
+  /// match; the domain stays free of the UI kit).
+  static const defaultGuideColor = 0xFF2F6F9F;
+
   bool get soundOn => volume > 0;
 
   BreatheSettings copyWith({
@@ -41,11 +54,13 @@ final class BreatheSettings {
     bool? leadIn,
     bool? keepScreenOn,
     GuideStyle? guide,
+    int? guideColor,
   }) => BreatheSettings(
     volume: volume ?? this.volume,
     leadIn: leadIn ?? this.leadIn,
     keepScreenOn: keepScreenOn ?? this.keepScreenOn,
     guide: guide ?? this.guide,
+    guideColor: guideColor ?? this.guideColor,
   );
 
   @override
@@ -54,13 +69,16 @@ final class BreatheSettings {
       other.volume == volume &&
       other.leadIn == leadIn &&
       other.keepScreenOn == keepScreenOn &&
-      other.guide == guide;
+      other.guide == guide &&
+      other.guideColor == guideColor;
 
   @override
-  int get hashCode => Object.hash(volume, leadIn, keepScreenOn, guide);
+  int get hashCode =>
+      Object.hash(volume, leadIn, keepScreenOn, guide, guideColor);
 
   @override
   String toString() =>
       'BreatheSettings(volume $volume, leadIn $leadIn, '
-      'keepScreenOn $keepScreenOn, ${guide.name})';
+      'keepScreenOn $keepScreenOn, ${guide.name}, '
+      '#${guideColor.toRadixString(16)})';
 }

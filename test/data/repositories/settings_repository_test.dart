@@ -12,6 +12,7 @@ void main() {
       samples: [
         const BreatheSettings(volume: 0, guide: GuideStyle.bar),
         const BreatheSettings(volume: 1, leadIn: false, keepScreenOn: false),
+        const BreatheSettings(guide: GuideStyle.color, guideColor: 0xFF0A0B0C),
       ],
       corrupt: ['[1]', '{"v":2}', 'not json', 3],
     );
@@ -50,7 +51,29 @@ void main() {
       'leadIn': true,
       'keepScreenOn': true,
       'guide': 'shape',
+      'guideColor': '#2F6F9F',
     });
+  });
+
+  test('the colour guide: "color" and "#RRGGBB"; a bad colour takes the '
+      'default', () {
+    BreatheSettings read(Object? color) => (settingsFromJson({
+      'v': 1,
+      'guide': 'color',
+      'guideColor': color,
+    }) as Ok<BreatheSettings>).value;
+    expect(read('#c97b94').guideColor, 0xFFC97B94);
+    expect(read('#000000').guideColor, 0xFF000000);
+    expect(read('#C97B94').guide, GuideStyle.color);
+    for (final bad in ['C97B94', '#C97B9', '#C97B94FF', '#GGGGGG', 12, null]) {
+      expect(read(bad).guideColor, BreatheSettings.defaultGuideColor);
+    }
+    expect(
+      settingsToJson(
+        const BreatheSettings(guide: GuideStyle.color, guideColor: 0xFF00000A),
+      ),
+      containsPair('guideColor', '#00000A'),
+    );
   });
 
   test(
