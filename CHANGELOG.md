@@ -5,6 +5,12 @@ All notable changes to this app are recorded here, following
 
 ## [Unreleased]
 
+### Added
+- A third guide, Color: the whole session screen fills with a color you pick (eight calm presets or your own hue,
+  saturation and brightness), getting brighter as you breathe in, staying the same while you hold and getting darker
+  as you breathe out. Settings › Session › Guide color picks it; the text on top switches between black and white so
+  it stays readable. With Reduce Motion on, the color stays and changes at a steady pace.
+
 ### Fixed
 - Settings now counts as covering Home: the supporter card can no longer be marked as seen (and so declined) while
   Settings is open on top of it (BRE-10).
@@ -16,7 +22,9 @@ All notable changes to this app are recorded here, following
   own patterns, length, Get ready, screen off, pause and Undo, the bar guide); still no health claims (BRE-13).
 - iOS plugins build through CocoaPods (`enable-swift-package-manager: false` in pubspec), as the kit's managed
   Podfile expects for audio_session's compile switch; the first CI iOS build failed with both mixed.
-- Kit moved to `a9835ee` (shared workflows 7d0898a, which judge an app's first PR with kit main as the base).
+- Kit moved to `a9835ee` (shared workflows 7d0898a, which judge an app's first PR with kit main as the base), then
+  to `b739b7b` (the color picker; the kit's Stepper and toast now keep words whole at 2× text, so the app's own
+  stepper workaround is gone).
 
 ### Added
 - The app, scaffolded from serenityapps/app-template on kit `71d5731`: names Breathe (en) and Respirar (pt, es),
