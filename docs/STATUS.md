@@ -1,6 +1,6 @@
 # Status
 
-Last update: 2026-12-31
+Last update: 2027-01-02
 
 Spec: `specs/breathe.md` (roadmap). Kit: `1b1c464` (kit main on 2026-12-29: `serenity_audio` with `CueScheduler`,
 `AudibleSession`, `BackgroundPlayback`; `serenity_tool sync` for `audio.background`; serenity_ui `SerenityTextField`;
@@ -175,6 +175,13 @@ and PR 2 (BRE-10, BRE-11, BRE-13) are merged.
   sheet. Strings in en/pt/es. Kit moved to `b739b7b`: the local `WordSafeStepper` is gone (the kit's `Stepper`
   stacks its label and takes `siblingLabels`), and the word-break test no longer excuses the toast or the Settings
   title.
+- BRE-15 (this PR): the DELIGHT run for 1.0 in `docs/release-checklist.md`, D01–D46 against `main` at `bdd370e`:
+  28 ✅, 3 N/A (D10, D20, D24), 4 protocol (D06, D09, D11, D37), 11 ✅ / protocol, no ❌. `docs/device-protocol.md`
+  now lists BRE-P1–P4 from the spec and BRE-P5–P14 for the DELIGHT rows (cold start, process death, TalkBack,
+  frames, look and feel, per-app language, airplane mode, notifications denied, download size, vitals).
+  `docs/a11y.md` covers every screen (which accessibility test and goldens check it) and names its small gaps.
+  `docs/perf.md` drops the template's size row for breathe's own (18,831 KB at PR 1, 18,959 KB on `main`) and
+  gets the budgets table. Size budget confirmed: 20,714 KB, CI green at 18,959 KB.
 
 ## Pending or blocked
 - **F13 on Android (decision for the maintainer to revisit, ADR 0004):** under the mixing `cues` profile the app
@@ -186,8 +193,10 @@ and PR 2 (BRE-10, BRE-11, BRE-13) are merged.
 - **BRE-P3 (feel check, maintainer):** the kit's tones are soft bells (in C5, out G4, hold E5), not sliding
   "rising" and "falling" tones as F7 words it; whether they feel calm is for the protocol run on a phone.
 - **Size budget:** 20,714 KB, the first measured arm64-v8a release APK (18,831 KB on CI, PR 1, Dec 30) + 10 %
-  (spec §8.4). The spec estimated 11,000 KB; SoLoud and Play Billing account for the difference.
-- **BRE-6 perf profile:** the scripted frame profile in `docs/perf.md` needs an emulator or device (none here).
+  (spec §8.4); confirmed at BRE-15 (18,959 KB on `main`, PR 7). The spec estimated 11,000 KB; SoLoud and Play
+  Billing account for the difference. D11 (download ≤ 15 MB per ABI) is for Play's figure, BRE-P13.
+- **BRE-6 perf profile:** the scripted frame profile in `docs/perf.md` needs an emulator or device (none here);
+  BRE-P8 is the phone version.
 - **Names (R4, maintainer, before publishing):** only USPTO records through Justia's mirror were looked at; a live
   `BREATHE` class 9 registration (4311581) shows there, and the status of one `COHERENT BREATHING` filing couldn't be
   read. INPI, EUIPO and USPTO's own search weren't checked (`docs/store-answers.md`, Names).
@@ -250,5 +259,5 @@ and PR 2 (BRE-10, BRE-11, BRE-13) are merged.
 ## Next
 - BRE-12: integration run per locale on the emulator and store screenshots (`SERENITY_LOCALE` with
   `delegatesForTag` from `testing/pseudo/pseudo.dart`, as units).
-- BRE-15 DELIGHT checklist, BRE-16 1.0.0 RC.
+- BRE-16 1.0.0 RC (copy the DELIGHT table from `docs/release-checklist.md` into its PR).
 - `docs/perf.md` frame profile (BRE-6 done-when; needs a device or emulator).
